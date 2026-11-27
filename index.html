@@ -2,8 +2,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <meta name="theme-color" content="#5D6E48">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" href="icon-192.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192-v2.png">
+<link rel="apple-touch-icon" href="apple-touch-icon-v2.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="La Herencia">
@@ -106,6 +106,11 @@ html.shell #v-libreta{position:fixed;inset:0;overflow-y:auto;-webkit-overflow-sc
 .gcon .fk{color:#FFF1D6}.gcon .fsub{color:#FFF1D6}.gcon .fpasos i{color:#8A5A2B}
 .gmini{flex:none;width:112px;height:74px;border-radius:12px;background:linear-gradient(150deg,#6C7F55,#4C5B3A);border:2px solid #EFDFAB;transform:rotate(-8deg);box-shadow:0 10px 18px rgba(60,30,10,.4);display:flex;flex-direction:column;justify-content:center;padding:0 10px;color:#EFDFAB}
 .gmini small{font:700 8.5px Montserrat;letter-spacing:1px}.gmini b{font:800 24px/1.05 Montserrat;color:#fff}.gmini i{font:600 9.5px Montserrat;font-style:normal;color:#E0AD73}
+.gelige{margin-top:16px}.gelige b{display:block;font:800 14px Montserrat;color:#fff;margin-bottom:8px}
+.gvals{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.gvals button{border:0;border-radius:14px;padding:11px 0;font:800 15px Montserrat;background:rgba(255,255,255,.18);color:#fff;cursor:pointer;box-shadow:inset 0 2px 3px rgba(255,255,255,.2)}
+.gvals button.on{background:#EFDFAB;color:#7A4E22;box-shadow:0 6px 12px rgba(60,30,10,.3)}
+.gvals button.otro{font-size:13px}
 .fcierra{margin-top:12px;font:700 13px Montserrat;color:#EFDFAB;text-align:center}
 .fconc .btn{margin-top:12px;background:#EFDFAB!important;color:#3E4A2E!important;box-shadow:0 10px 18px rgba(30,40,20,.35),inset 0 3px 4px rgba(255,255,255,.6),inset 0 -5px 8px rgba(120,100,50,.25)!important}
 .wa-txt{display:inline-flex;align-items:center;gap:8px;justify-content:center}.wa-txt svg{width:20px;height:20px}
@@ -336,7 +341,7 @@ textarea:focus{outline:none;box-shadow:var(--in),0 0 0 3px rgba(186,130,74,.35)}
    <div class="stt c"><div class="ci"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" data-i="amigo"></svg></div><b id="stA">0</b><span>Amigos invitados</span></div>
    <div class="stt d"><div class="ci"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="34" r="22"/><path d="M32 22v12l8 6M24 6h16"/></svg></div><b id="stR">15 <small>días</small></b><span>Tu reloj</span></div>
   </div>
-  <div id="instalar" class="card instalar oculto"><img src="icon-192.png" alt=""><div><b>Ten La Herencia en tu celular</b><span>Instálala como app: un toque y abres tu libreta.</span><div class="ib"><button class="btn peq" onclick="instalarApp()">Instalar</button><a href="#" onclick="noInstalar();return false">Ahora no</a></div></div></div>
+  <div id="instalar" class="card instalar oculto"><img src="icon-192-v2.png" alt=""><div><b>Ten La Herencia en tu celular</b><span>Instálala como app: un toque y abres tu libreta.</span><div class="ib"><button class="btn peq" onclick="instalarApp()">Instalar</button><a href="#" onclick="noInstalar();return false">Ahora no</a></div></div></div>
   <div class="clay lev"><h3>Tus premios</h3><div id="levs"></div></div>
   <div id="reloj"></div>
   <div id="msgL" class="msg"></div>
@@ -389,8 +394,9 @@ textarea:focus{outline:none;box-shadow:var(--in),0 0 0 3px rgba(186,130,74,.35)}
  <div id="t-regalar" class="cuerpo oculto">
   <div class="clay fconc gcon">
    <div class="fk">🎁 Gift card de regalo</div>
-   <div class="fmain"><div class="gmini"><small>LA HERENCIA</small><b>$20</b><i>Gift card</i></div>
+   <div class="fmain"><div class="gmini"><small>LA HERENCIA</small><b id="gVal">$20</b><i>Gift card</i></div>
     <div><div class="ft">Regala un momento en La Herencia</div><div class="fsub">Para un cumpleaños, un gracias o porque sí. Desde $<span id="gMin">10</span>, válida <span id="gDias">90</span> días.</div></div></div>
+   <div class="gelige"><b>¿Cuánto quieres regalar?</b><div class="gvals" id="gVals"></div></div>
    <div class="fpasos"><div><i>1</i>Elige el valor y escribe tu mensaje</div><div><i>2</i>Paga en caja o por transferencia</div><div><i>3</i>Envíala por WhatsApp</div></div>
    <button class="btn" onclick="document.getElementById('rForm').scrollIntoView({behavior:'smooth',block:'start'})">Crear mi regalo</button>
   </div>
@@ -719,7 +725,7 @@ function noInstalar(){guardarLS('taita_noinst',String(Date.now()));$('instalar')
 function instalarApp(){
  if(DIFERIDO){DIFERIDO.prompt();DIFERIDO.userChoice.then(function(r){if(r&&r.outcome=='accepted'){guardarLS('taita_app','1');$('instalar').className='card instalar oculto'}DIFERIDO=null});return}
  var safari=/safari/i.test(navigator.userAgent)&&!/crios|fxios|instagram|fban|fbav|whatsapp|line\//i.test(navigator.userAgent);
- abrirHoja('<div class="sh-simple"><img src="icon-192.png" alt="" style="width:84px;height:84px;border-radius:20px;display:block;margin:0 auto;box-shadow:var(--shs)"><h2 style="text-align:center;margin-top:16px">Instala La Herencia</h2>'+
+ abrirHoja('<div class="sh-simple"><img src="icon-192-v2.png" alt="" style="width:84px;height:84px;border-radius:20px;display:block;margin:0 auto;box-shadow:var(--shs)"><h2 style="text-align:center;margin-top:16px">Instala La Herencia</h2>'+
   (safari?'':'<p class="msg err" style="display:block">Primero abre esta página en <b>Safari</b> (copia el enlace y pégalo en Safari).</p>')+
   '<ol class="pasos"><li><span>Toca el botón <b>Compartir</b> de Safari (el cuadrito con una flecha hacia arriba).</span></li><li><span>Baja y elige <b>Agregar a inicio</b>.</span></li><li><span>Toca <b>Agregar</b>. Listo: el ícono de La Herencia queda en tu pantalla.</span></li></ol>'+
   '<button class="btn" onclick="cerrarHoja()">Entendido</button></div>')}
@@ -1031,7 +1037,7 @@ var RVAL=0,RMET='EFECTIVO',RCOMP=null;
 function textoRegalo(g,de){var m=(g.mensaje||'').trim();
  return g.para+', te tengo un regalo 🎁\n\n'+(m?m+'\n\n':'Dicen que lo que de verdad se hereda no son las cosas, sino los momentos.\nPor eso quiero regalarte uno: una mesa en La Herencia, un buen plato, un cafecito y tiempo para ti, con quien tú quieras.\n\nTu mesa te espera. Disfrútala por mí también. 🤍\n')+de+'\n\n─────────\n🎟️ Tu regalo: '+dinero(g.valor)+' · código *'+g.codigo+'*\nDilo en caja junto a tu celular, o actívalo aquí: '+g.link+'\n📍 Sucre entre Juan de Salinas y José Félix, Loja'}
 function pintarRegalos(){var min=L.regaloMin||10,vs=[min,20,30,50].filter(function(v,i,a){return a.indexOf(v)==i}).sort(function(a,b){return a-b});
- if(!$('rVals').dataset.ok){$('rVals').innerHTML=vs.map(function(v){return '<button onclick="rValor('+v+')" data-v="'+v+'">'+dinero(v)+'</button>'}).join('');$('rVals').dataset.ok=1;rValor(vs[1]||vs[0])}
+ if(!$('rVals').dataset.ok){$('rVals').innerHTML=vs.map(function(v){return '<button onclick="rValor('+v+')" data-v="'+v+'">'+dinero(v)+'</button>'}).join('');$('gVals').innerHTML=vs.map(function(v){return '<button onclick="gElegir('+v+')" data-v="'+v+'">'+dinero(v)+'</button>'}).join('')+'<button class="otro" data-v="otro" onclick="gElegir(\'otro\')">Otro</button>';$('rVals').dataset.ok=1;rValor(vs[1]||vs[0])}
  $('rDatos').textContent=L.transferencia||'';$('rDatos').style.display=L.transferencia?'':'none';$('rSinDatos').style.display=L.transferencia?'none':'';
  $('rNota').textContent='Mínimo '+dinero(min)+'. Vale '+L.regaloDias+' días desde que se confirma el pago.';$('gMin').textContent=min;$('gDias').textContent=L.regaloDias||90;
  var est={ESPERA_PAGO:'Esperando pago en caja',REVISION:'Revisando tu transferencia',PAGADO:'Listo para enviar',RECLAMADO:'¡Ya lo recibió!',VENCIDO:'Venció',ANULADO:'Anulado'};
@@ -1042,7 +1048,9 @@ function pintarRegalos(){var min=L.regaloMin||10,vs=[min,20,30,50].filter(functi
   if(g.estado=='RECLAMADO')x+='<p class="hint">'+h(g.para)+' ya tiene tu regalo en su libreta. 🤍</p>';
   return x+'</div>'}).join(''):'';
 }
-function rValor(v){if(v===null){RVAL=Number(String($('rOtro').value).replace(',','.'))||0;todos('#rVals button',function(b){b.className=''});return}RVAL=v;$('rOtro').value='';todos('#rVals button',function(b){b.className=Number(b.dataset.v)==v?'on':''})}
+function rValor(v){if(v===null){RVAL=Number(String($('rOtro').value).replace(',','.'))||0;todos('#rVals button',function(b){b.className=''});todos('#gVals button',function(b){b.className=b.dataset.v=='otro'?'otro on':'' });$('gVal').textContent=RVAL?dinero(RVAL):'$ ?';return}
+ RVAL=v;$('rOtro').value='';todos('#rVals button',function(b){b.className=Number(b.dataset.v)==v?'on':''});todos('#gVals button',function(b){b.className=(b.dataset.v=='otro'?'otro':'')+(Number(b.dataset.v)==v?' on':'')});$('gVal').textContent=dinero(v)}
+function gElegir(v){if(v=='otro'){rValor(null);$('rOtro').scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){$('rOtro').focus()},450);return}rValor(v);$('rForm').scrollIntoView({behavior:'smooth',block:'start'});setTimeout(function(){$('rPara').focus()},450)}
 function rMetodo(m){RMET=m;$('rmE').className=m=='EFECTIVO'?'on':'';$('rmT').className=m=='TRANSFERENCIA'?'on':'';$('rTrans').className=m=='TRANSFERENCIA'?'':'oculto';$('bRg').textContent=m=='EFECTIVO'?'Pedir mi regalo':'Enviar comprobante'}
 function rWaPedir(){var p=($('rPara').value||'').trim();$('rWa').href=waLink(WA_LH,'Hola, La Herencia 👋 Quiero pagar por transferencia una gift card de regalo de '+dinero(RVAL||0)+(p?' para '+p:'')+'. ¿Me envían los datos de la cuenta, por favor?')}
 function rComp(inp){var f=inp.files&&inp.files[0];if(!f)return;reducir(f,1400,.8).then(function(u){RCOMP=u;$('rVista').innerHTML='<img src="'+u+'" alt=""><b>Cambiar comprobante</b>';$('rSel').className='fotoSel con'}).catch(function(){msg('msgRg','No pudimos abrir esa imagen.')})}
