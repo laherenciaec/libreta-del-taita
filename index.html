@@ -102,6 +102,10 @@ html.shell #v-libreta{position:fixed;inset:0;overflow-y:auto;-webkit-overflow-sc
 .fpasos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
 .fpasos div{background:rgba(255,255,255,.12);border-radius:16px;padding:10px 8px;font:600 12px/1.3 Montserrat;color:#fff;text-align:center}
 .fpasos i{display:flex;width:24px;height:24px;margin:0 auto 6px;border-radius:50%;background:#EFDFAB;color:#4C5B3A;font:800 13px Montserrat;font-style:normal;align-items:center;justify-content:center}
+.gcon{background:linear-gradient(160deg,#C99460,#A8723F)!important;box-shadow:10px 12px 26px rgba(140,90,40,.35),inset 0 3px 5px rgba(255,255,255,.3),inset 0 -6px 10px rgba(90,50,20,.3)!important}
+.gcon .fk{color:#FFF1D6}.gcon .fsub{color:#FFF1D6}.gcon .fpasos i{color:#8A5A2B}
+.gmini{flex:none;width:112px;height:74px;border-radius:12px;background:linear-gradient(150deg,#6C7F55,#4C5B3A);border:2px solid #EFDFAB;transform:rotate(-8deg);box-shadow:0 10px 18px rgba(60,30,10,.4);display:flex;flex-direction:column;justify-content:center;padding:0 10px;color:#EFDFAB}
+.gmini small{font:700 8.5px Montserrat;letter-spacing:1px}.gmini b{font:800 24px/1.05 Montserrat;color:#fff}.gmini i{font:600 9.5px Montserrat;font-style:normal;color:#E0AD73}
 .fcierra{margin-top:12px;font:700 13px Montserrat;color:#EFDFAB;text-align:center}
 .fconc .btn{margin-top:12px;background:#EFDFAB!important;color:#3E4A2E!important;box-shadow:0 10px 18px rgba(30,40,20,.35),inset 0 3px 4px rgba(255,255,255,.6),inset 0 -5px 8px rgba(120,100,50,.25)!important}
 .wa-txt{display:inline-flex;align-items:center;gap:8px;justify-content:center}.wa-txt svg{width:20px;height:20px}
@@ -383,7 +387,13 @@ textarea:focus{outline:none;box-shadow:var(--in),0 0 0 3px rgba(186,130,74,.35)}
  </div>
 
  <div id="t-regalar" class="cuerpo oculto">
-  <div class="clay hero2 rg"><div class="tx"><div class="k">Gift card de regalo</div><div class="v" style="font-size:24px">Regala un momento en La Herencia</div><div class="hint">Elige el valor, paga en caja o por transferencia y tú mismo la envías por WhatsApp a quien quieras.</div></div><img class="taita" data-img="taita" alt=""></div>
+  <div class="clay fconc gcon">
+   <div class="fk">🎁 Gift card de regalo</div>
+   <div class="fmain"><div class="gmini"><small>LA HERENCIA</small><b>$20</b><i>Gift card</i></div>
+    <div><div class="ft">Regala un momento en La Herencia</div><div class="fsub">Para un cumpleaños, un gracias o porque sí. Desde $<span id="gMin">10</span>, válida <span id="gDias">90</span> días.</div></div></div>
+   <div class="fpasos"><div><i>1</i>Elige el valor y escribe tu mensaje</div><div><i>2</i>Paga en caja o por transferencia</div><div><i>3</i>Envíala por WhatsApp</div></div>
+   <button class="btn" onclick="document.getElementById('rForm').scrollIntoView({behavior:'smooth',block:'start'})">Crear mi regalo</button>
+  </div>
   <div class="card" id="rForm">
    <label for="rPara">¿Para quién es?</label><input id="rPara" maxlength="40" placeholder="Nombre de quien recibe">
    <label>Valor del regalo</label><div class="vals" id="rVals"></div>
@@ -1023,7 +1033,7 @@ function textoRegalo(g,de){var m=(g.mensaje||'').trim();
 function pintarRegalos(){var min=L.regaloMin||10,vs=[min,20,30,50].filter(function(v,i,a){return a.indexOf(v)==i}).sort(function(a,b){return a-b});
  if(!$('rVals').dataset.ok){$('rVals').innerHTML=vs.map(function(v){return '<button onclick="rValor('+v+')" data-v="'+v+'">'+dinero(v)+'</button>'}).join('');$('rVals').dataset.ok=1;rValor(vs[1]||vs[0])}
  $('rDatos').textContent=L.transferencia||'';$('rDatos').style.display=L.transferencia?'':'none';$('rSinDatos').style.display=L.transferencia?'none':'';
- $('rNota').textContent='Mínimo '+dinero(min)+'. Vale '+L.regaloDias+' días desde que se confirma el pago.';
+ $('rNota').textContent='Mínimo '+dinero(min)+'. Vale '+L.regaloDias+' días desde que se confirma el pago.';$('gMin').textContent=min;$('gDias').textContent=L.regaloDias||90;
  var est={ESPERA_PAGO:'Esperando pago en caja',REVISION:'Revisando tu transferencia',PAGADO:'Listo para enviar',RECLAMADO:'¡Ya lo recibió!',VENCIDO:'Venció',ANULADO:'Anulado'};
  $('rMios').innerHTML=(L.regalos||[]).length?'<div class="sec"><h3>Mis regalos</h3></div>'+L.regalos.map(function(g,i){var x='<div class="card rgi"><div class="rgt"><div><b>'+h(g.para)+'</b><small>'+h(g.fecha)+' · '+(est[g.estado]||g.estado)+'</small></div><span class="rv">'+dinero(g.valor)+'</span></div>';
   if(g.estado=='ESPERA_PAGO')x+='<p class="hint">Paga '+dinero(g.valor)+' en caja y muestra este código:</p><div class="ped">'+h(g.pedido)+'</div>';
