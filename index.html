@@ -2,8 +2,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <meta name="theme-color" content="#5D6E48">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" href="icon-192-v2.png">
-<link rel="apple-touch-icon" href="apple-touch-icon-v2.png">
+<link rel="icon" type="image/png" href="icon-192-v3.png">
+<link rel="apple-touch-icon" href="apple-touch-icon-v3.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="La Herencia">
@@ -341,7 +341,7 @@ textarea:focus{outline:none;box-shadow:var(--in),0 0 0 3px rgba(186,130,74,.35)}
    <div class="stt c"><div class="ci"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" data-i="amigo"></svg></div><b id="stA">0</b><span>Amigos invitados</span></div>
    <div class="stt d"><div class="ci"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="34" r="22"/><path d="M32 22v12l8 6M24 6h16"/></svg></div><b id="stR">15 <small>días</small></b><span>Tu reloj</span></div>
   </div>
-  <div id="instalar" class="card instalar oculto"><img src="icon-192-v2.png" alt=""><div><b>Ten La Herencia en tu celular</b><span>Instálala como app: un toque y abres tu libreta.</span><div class="ib"><button class="btn peq" onclick="instalarApp()">Instalar</button><a href="#" onclick="noInstalar();return false">Ahora no</a></div></div></div>
+  <div id="instalar" class="card instalar oculto"><img src="icon-192-v3.png" alt=""><div><b>Ten La Herencia en tu celular</b><span>Instálala como app: un toque y abres tu libreta.</span><div class="ib"><button class="btn peq" onclick="instalarApp()">Instalar</button><a href="#" onclick="noInstalar();return false">Ahora no</a></div></div></div>
   <div class="clay lev"><h3>Tus premios</h3><div id="levs"></div></div>
   <div id="reloj"></div>
   <div id="msgL" class="msg"></div>
@@ -725,7 +725,7 @@ function noInstalar(){guardarLS('taita_noinst',String(Date.now()));$('instalar')
 function instalarApp(){
  if(DIFERIDO){DIFERIDO.prompt();DIFERIDO.userChoice.then(function(r){if(r&&r.outcome=='accepted'){guardarLS('taita_app','1');$('instalar').className='card instalar oculto'}DIFERIDO=null});return}
  var safari=/safari/i.test(navigator.userAgent)&&!/crios|fxios|instagram|fban|fbav|whatsapp|line\//i.test(navigator.userAgent);
- abrirHoja('<div class="sh-simple"><img src="icon-192-v2.png" alt="" style="width:84px;height:84px;border-radius:20px;display:block;margin:0 auto;box-shadow:var(--shs)"><h2 style="text-align:center;margin-top:16px">Instala La Herencia</h2>'+
+ abrirHoja('<div class="sh-simple"><img src="icon-192-v3.png" alt="" style="width:84px;height:84px;border-radius:20px;display:block;margin:0 auto;box-shadow:var(--shs)"><h2 style="text-align:center;margin-top:16px">Instala La Herencia</h2>'+
   (safari?'':'<p class="msg err" style="display:block">Primero abre esta página en <b>Safari</b> (copia el enlace y pégalo en Safari).</p>')+
   '<ol class="pasos"><li><span>Toca el botón <b>Compartir</b> de Safari (el cuadrito con una flecha hacia arriba).</span></li><li><span>Baja y elige <b>Agregar a inicio</b>.</span></li><li><span>Toca <b>Agregar</b>. Listo: el ícono de La Herencia queda en tu pantalla.</span></li></ol>'+
   '<button class="btn" onclick="cerrarHoja()">Entendido</button></div>')}
