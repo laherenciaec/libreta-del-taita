@@ -671,9 +671,13 @@ function h(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{
 function svg(inner,cls){return '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"'+(cls?' class="'+cls+'"':'')+'>'+inner+'</svg>'}
 function ver(v){['carga','registro','libreta','personal','admin'].forEach(function(x){$('v-'+x).className=x==v?'':'oculto'}); if(v=='carga')$('v-carga').className='carga';
  document.documentElement.classList.toggle('shell',v=='libreta');
- var f=$('waFab');if(f){f.href=WA_LH+'?text='+encodeURIComponent('Hola, La Herencia 👋 Les escribo desde la Libreta del Taita.');f.className='wafab'+(v=='registro'?'':' oculto');var w=$('waHd');if(w)w.href=f.href}
+ var f=$('waFab');if(f){f.href=waLink(WA_LH,'Hola, La Herencia 👋 Les escribo desde la Libreta del Taita.');f.className='wafab'+(v=='registro'?'':' oculto');var w=$('waHd');if(w)w.href=f.href}
  arriba()}
-var WA_LH='https://wa.me/593997466476';
+var WA_LH='593997466476';
+/* abre el WhatsApp normal (no Business) en Android; en los demás celulares, el enlace estándar */
+function waLink(tel,txt){var q=(tel?'phone='+tel+'&':'')+'text='+encodeURIComponent(txt),web='https://wa.me/'+(tel||'')+'?text='+encodeURIComponent(txt),ua=navigator.userAgent;
+ if(/android/i.test(ua)&&!/; wv\)|fban|fbav|instagram/i.test(ua))return 'intent://send?'+q+'#Intent;scheme=whatsapp;package=com.whatsapp;S.browser_fallback_url='+encodeURIComponent(web)+';end';
+ return web}
 /* ===== instalar como app (ícono de La Herencia en el celular) ===== */
 var DIFERIDO=null;
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();DIFERIDO=e;mostrarInstalar()});
@@ -818,7 +822,7 @@ function pintarLibreta(anim){
  pintarHist();
  // invitar
  var txt='Te invito a La Herencia (Loja). Únete a La Libreta del Taita, tu primera visita vale doble: '+L.invitar;
- $('wa').href='https://wa.me/?text='+encodeURIComponent(txt);
+ $('wa').href=waLink('',txt);
  $('refs').textContent=L.referidosTotal?('Amigos que ya vinieron por ti: '+L.referidosTotal):'';
  $('hist').innerHTML=L.historial.length?L.historial.map(function(x){return '<tr><td>'+h(x.fecha)+'</td><td>'+h(x.tipo)+'</td><td style="text-align:right;font-weight:700;color:'+(x.cantidad>0?'#5D6E48':'#BA824A')+'">'+(x.cantidad>0?'+':'')+x.cantidad+'</td></tr>'}).join(''):'<tr><td>Aún no tienes movimientos.</td></tr>';
  pintarFotos(); pintarRegalos();
@@ -1011,7 +1015,7 @@ function pintarRegalos(){var min=L.regaloMin||10,vs=[min,20,30,50].filter(functi
 }
 function rValor(v){if(v===null){RVAL=Number(String($('rOtro').value).replace(',','.'))||0;todos('#rVals button',function(b){b.className=''});return}RVAL=v;$('rOtro').value='';todos('#rVals button',function(b){b.className=Number(b.dataset.v)==v?'on':''})}
 function rMetodo(m){RMET=m;$('rmE').className=m=='EFECTIVO'?'on':'';$('rmT').className=m=='TRANSFERENCIA'?'on':'';$('rTrans').className=m=='TRANSFERENCIA'?'':'oculto';$('bRg').textContent=m=='EFECTIVO'?'Pedir mi regalo':'Enviar comprobante'}
-function rWaPedir(){var p=($('rPara').value||'').trim();$('rWa').href=WA_LH+'?text='+encodeURIComponent('Hola, La Herencia 👋 Quiero pagar por transferencia una gift card de regalo de '+dinero(RVAL||0)+(p?' para '+p:'')+'. ¿Me envían los datos de la cuenta, por favor?')}
+function rWaPedir(){var p=($('rPara').value||'').trim();$('rWa').href=waLink(WA_LH,'Hola, La Herencia 👋 Quiero pagar por transferencia una gift card de regalo de '+dinero(RVAL||0)+(p?' para '+p:'')+'. ¿Me envían los datos de la cuenta, por favor?')}
 function rComp(inp){var f=inp.files&&inp.files[0];if(!f)return;reducir(f,1400,.8).then(function(u){RCOMP=u;$('rVista').innerHTML='<img src="'+u+'" alt=""><b>Cambiar comprobante</b>';$('rSel').className='fotoSel con'}).catch(function(){msg('msgRg','No pudimos abrir esa imagen.')})}
 function rPedir(){var b=$('bRg');msg('msgRg','');cargando(b,true);
  llamar('regaloCrear',{t:T,para:$('rPara').value,valor:RVAL,mensaje:$('rMsg').value,metodo:RMET,comprobante:RMET=='TRANSFERENCIA'?RCOMP:''}).then(function(r){cargando(b,false);
@@ -1038,7 +1042,7 @@ function tarjetaRegalo(g){var fn=(document.fonts&&document.fonts.ready)?document
 function enviarRegalo(i,b){var g=L.regalos[i],txt=textoRegalo(g,L.nombre);cargando(b,true);
  tarjetaRegalo(g).then(function(bl){cargando(b,false);var f=null;try{f=new File([bl],'regalo-la-herencia.png',{type:'image/png'})}catch(e){}
   if(f&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],text:txt}).catch(function(){})}
-  else{window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank');var a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='regalo-la-herencia.png';document.body.appendChild(a);a.click();a.remove()}})}
+  else{var wl=waLink('',txt);if(wl.indexOf('intent:')==0)setTimeout(function(){location.href=wl},600);else window.open(wl,'_blank');var a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='regalo-la-herencia.png';document.body.appendChild(a);a.click();a.remove()}})}
 function verTarjeta(i){tarjetaRegalo(L.regalos[i]).then(function(bl){abrirHoja('<div class="sh-simple"><img src="'+URL.createObjectURL(bl)+'" style="width:100%;border-radius:24px;display:block" alt=""><button class="btn sec peq" onclick="cerrarHoja()">Cerrar</button></div>')})}
 /* quien recibe el regalo */
 function verRegalo(){llamar('regaloVer',{c:P.c}).then(function(r){var b=$('regBox');if(!r.ok)return;
