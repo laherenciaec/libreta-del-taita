@@ -58,8 +58,8 @@ table.t{width:100%;border-collapse:collapse;font-size:13px}table.t td,table.t th
 /* registro */
 .hero{position:relative;height:240px;margin:12px 12px 0;border-radius:34px;overflow:hidden;background:#000 center/cover no-repeat;box-shadow:var(--sh)}
 .hero:after{content:'';position:absolute;inset:0;background:rgba(0,0,0,.62)}
-.hero .in{position:absolute;left:0;right:0;bottom:22px;z-index:1;text-align:center}
-.hero img{width:120px}
+.hero .in{position:absolute;left:0;right:0;top:50%;transform:translateY(-58%);z-index:1;text-align:center}
+.hero img{width:150px}
 .hero .t{font:700 16px 'Playfair Display',Georgia,serif;color:var(--cr);margin-top:6px}
 .titR{display:flex;gap:6px;align-items:center;margin-top:18px;background:var(--sage);border-radius:28px;padding:14px 10px 14px 18px;box-shadow:var(--sh)}
 .titR>div{flex:1}
@@ -205,17 +205,36 @@ textarea:focus{outline:none;box-shadow:var(--in),0 0 0 3px rgba(186,130,74,.35)}
 .rgi{padding:16px}.rgt{display:flex;justify-content:space-between;align-items:center}.rgt small{display:block;font:600 12px Montserrat;color:var(--mu);margin-top:2px}.rv{font:800 22px Montserrat;color:var(--c2)}
 .ped{text-align:center;font:800 30px 'Courier New',monospace;letter-spacing:4px;background:#F1E7D2;border-radius:18px;padding:12px;box-shadow:var(--in);color:var(--tx)}
 .nav button{padding:7px 2px;font-size:10.5px}
+
+/* entrar con celular + fecha */
+.card.entrar{margin-top:18px}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dos input{min-width:0}
+.sep{display:flex;align-items:center;gap:10px;margin:22px 0 6px;color:var(--mu);font-size:13px;font-weight:600}
+.sep:before,.sep:after{content:'';flex:1;height:1px;background:rgba(93,110,72,.25)}
+.f3{display:grid;grid-template-columns:1fr 1.7fr 1.25fr;gap:8px}
+.f3 input,.f3 select{padding:15px 12px;min-width:0;text-align:center}
+.f3 select{appearance:none;-webkit-appearance:none;text-align-last:center}
 </style></head><body>
 
 <div id="v-carga" class="carga"><span class="spin"></span>Abriendo tu libreta…</div>
 
 <!-- ===================== REGISTRO ===================== -->
 <div id="v-registro" class="oculto">
- <div class="hero" data-bg="salon"><div class="in"><img data-img="logo" alt="La Herencia"><div class="t">La Libreta del Taita</div></div></div>
+ <div class="hero" data-bg="salon"><div class="in"><img data-img="logo" alt="La Herencia"></div></div>
  <div class="wrap">
   <div id="msgTop" class="msg"></div>
   <div id="yaTengo" class="card oculto" style="margin-top:18px"><b>Ya tienes tu libreta en este celular.</b><a class="btn peq" id="aMia">Abrir mi libreta</a></div>
   <div id="form">
+   <div class="card entrar" id="entrarBox">
+    <h3 style="margin:0 0 2px">¿Ya tienes tu libreta?</h3>
+    <div class="hint" style="margin-top:0">Entra con tu celular y tu fecha de nacimiento.</div>
+    <label for="eCel">Celular</label><input id="eCel" inputmode="numeric" autocomplete="tel" placeholder="09xxxxxxxx" maxlength="13">
+    <label for="eNac">Fecha de nacimiento</label><input id="eNac" type="date" max="2020-12-31" min="1915-01-01">
+    <div id="msgE" class="msg"></div>
+    <button class="btn" id="bEntrar" onclick="entrar()">Entrar a mi libreta</button>
+   </div>
+   <div class="sep"><span>¿Eres nuevo? Únete gratis</span></div>
    <div id="regBox" class="oculto"></div>
    <div class="titR"><img data-img="taita" alt="El Taita"><div><h1 style="margin:0 0 4px;font-size:30px;line-height:1.1">Junta sellos,<br><span class="ac">gana premios</span></h1></div></div>
    <p style="color:var(--mu);font-size:14.5px;margin-top:12px">Cada visita te da un sello y una historia de Loja contada por El Taita. <b style="color:var(--tx)">Tu primera visita vale doble.</b></p>
@@ -228,7 +247,7 @@ textarea:focus{outline:none;box-shadow:var(--in),0 0 0 3px rgba(186,130,74,.35)}
     <label for="nombres">Nombres y apellidos</label><input id="nombres" autocomplete="name" maxlength="80">
     <label for="celular">Celular</label><input id="celular" inputmode="numeric" autocomplete="tel" placeholder="09xxxxxxxx" maxlength="13">
     <label for="correo">Correo</label><input id="correo" type="email" autocomplete="email" maxlength="100">
-    <div class="hint">Te enviaremos un correo para confirmarlo y abrir tu libreta.</div>
+    <div class="hint">Para avisarte de tus premios y códigos.</div>
     <label for="nac">Fecha de nacimiento</label><input id="nac" type="date" max="2020-12-31" min="1915-01-01">
     <div class="hint">Para regalarte un postre en tu cumpleaños.</div>
     <div id="invCampo"><label for="invito">¿Quién te invitó? <span style="font-weight:400">(opcional)</span></label><input id="invito" inputmode="numeric" placeholder="Celular de tu amigo" maxlength="13"></div>
@@ -244,7 +263,7 @@ textarea:focus{outline:none;box-shadow:var(--in),0 0 0 3px rgba(186,130,74,.35)}
     <p><b>Base:</b> tu consentimiento, conforme a la Ley Orgánica de Protección de Datos Personales del Ecuador. Puedes retirarlo cuando quieras.</p>
     <p><b>Tus derechos:</b> puedes pedir ver, corregir o eliminar tus datos, u oponerte a recibir correos, respondiendo a cualquiera de nuestros correos o escribiendo al 099 746 6476. Guardamos tus datos mientras participes en el programa.</p>
    </details>
-   <details id="rec" style="margin-top:10px"><summary>¿Ya estás registrado? Recupera tu libreta</summary>
+   <details id="rec" style="margin-top:10px"><summary>¿No recuerdas tu fecha de nacimiento? Te enviamos el enlace a tu correo</summary>
     <label for="celRec">Tu celular</label><input id="celRec" inputmode="numeric" placeholder="09xxxxxxxx">
     <div id="msgR" class="msg"></div>
     <button class="btn sec peq" id="bRec" onclick="recuperar()">Enviar el enlace a mi correo</button>
@@ -352,6 +371,7 @@ textarea:focus{outline:none;box-shadow:var(--in),0 0 0 3px rgba(186,130,74,.35)}
    <p>• Si usas un código, los demás códigos que tengas se anulan.</p>
    <p>• Cada sello te cuenta una historia de Loja. Tus historias se quedan para siempre.</p>
   </details>
+  <p style="text-align:center;margin-top:18px"><a href="#" onclick="salirLibreta();return false" class="hint">¿Este celular no es tuyo? Salir de la libreta</a></p>
   <div class="pie">La Herencia · Sucre entre Juan de Salinas y José Félix, Loja<br>099 746 6476 · 096 850 3419 · Lunes a sábado 9:00–22:00</div>
  </div>
 
@@ -630,7 +650,25 @@ function ojos(){todos('.pw',function(w){if(w.querySelector('button'))return;var 
 function urlCon(q){return BASE+(BASE.indexOf('?')<0?'?':'&')+q}
 
 /* ===== arranque ===== */
+/* fecha de nacimiento fácil: Día / Mes / Año en vez del calendario del celular */
+var MESES=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+function fecha3(inp){
+ if(inp.dataset.f3)return; inp.dataset.f3=1; inp.type='hidden';
+ var w=document.createElement('div'); w.className='f3';
+ w.innerHTML='<input inputmode="numeric" maxlength="2" placeholder="Día" aria-label="Día de nacimiento"><select aria-label="Mes de nacimiento"><option value="">Mes</option>'+MESES.map(function(m,i){return '<option value="'+('0'+(i+1)).slice(-2)+'">'+m+'</option>'}).join('')+'</select><input inputmode="numeric" maxlength="4" placeholder="Año" aria-label="Año de nacimiento">';
+ inp.parentNode.insertBefore(w,inp.nextSibling);
+ var d=w.children[0], m=w.children[1], a=w.children[2];
+ function upd(){d.value=d.value.replace(/\D/g,'');a.value=a.value.replace(/\D/g,'');var dd=+d.value,aa=+a.value,mm=+m.value;
+  var ok=dd>=1&&mm>=1&&a.value.length==4&&aa>1900&&dd<=new Date(aa,mm,0).getDate();
+  inp.value=ok?a.value+'-'+m.value+'-'+('0'+dd).slice(-2):''}
+ d.oninput=function(){upd();if(d.value.length==2)m.focus()};
+ m.onchange=function(){upd();a.focus()};
+ a.oninput=upd;
+ inp._limpiar=function(){d.value='';m.value='';a.value='';inp.value=''};
+}
+function fechas3(){todos('input[type=date]',fecha3)}
 function arrancar(){
+ fechas3(); try{new MutationObserver(fechas3).observe(document.body,{childList:true,subtree:true})}catch(e){}
  ojos(); todos('[data-i]',function(s){s.innerHTML=ICO_UI[s.dataset.i]}); todos('[data-img]',function(i){i.src=i.dataset.img=='logo'?IMG_LOGO:IMG_TAITA});todos('[data-bg]',function(e){e.style.backgroundImage='url('+(e.dataset.bg=='plato'?IMG_PLATO:IMG_SALON)+')'});
  try{['icon','apple-touch-icon'].forEach(function(r){var l=document.createElement('link');l.rel=r;l.href=IMG_TAITA;document.head.appendChild(l)})}catch(e){}
  var p=P.p||'';
@@ -638,7 +676,7 @@ function arrancar(){
  if(p=='admin'){ver('admin');aIniciar();return}
  if(p=='regalo'&&P.c){iniciarRegistro();verRegalo();return}
  if((p=='confirmar'||p=='libreta')&&P.t){abrirLibreta(P.t,p=='confirmar');return}
- if(p=='mi'&&leerLS('taita_t')){abrirLibreta(leerLS('taita_t'),false);return}
+ if((p=='mi'||!p)&&leerLS('taita_t')){abrirLibreta(leerLS('taita_t'),false);return}
  iniciarRegistro();
 }
 
@@ -666,10 +704,13 @@ function registrar(){
  llamar('registrar',d).then(function(r){
   cargando(b,false);
   if(!r.ok){msg('msgF',r.error);return}
+  if(r.t){guardarLS('taita_t',r.t);P.nuevo=1;if(P.p=='regalo'&&P.c){reclamarAqui();return}abrirLibreta(r.t,false);return}
   $('form').className='oculto';$('listo').className='';
   $('lt').textContent='¡Listo, '+r.nombre+'!';if(P.p=='regalo')$('lp').textContent='Te enviamos un correo a '+r.correo+'. Al confirmarlo, tu regalo aparece en tu libreta.';else $('lp').textContent='Te enviamos un correo a '+r.correo+'.';window.scrollTo(0,0);
  });
 }
+function entrar(){var b=$('bEntrar');msg('msgE','');cargando(b,true);llamar('entrar',{celular:$('eCel').value,nacimiento:$('eNac').value}).then(function(r){cargando(b,false);if(!r.ok){msg('msgE',r.error);return}guardarLS('taita_t',r.t);if(P.p=='regalo'&&P.c){reclamarAqui();return}abrirLibreta(r.t,false)})}
+function salirLibreta(){guardarLS('taita_t',null);location.href=location.href.split('?')[0]}
 function recuperar(){var b=$('bRec');cargando(b,true);llamar('reenviarEnlace',{celular:$('celRec').value}).then(function(r){cargando(b,false);msg('msgR',r.ok?r.mensaje:r.error,r.ok?'ok':'err')})}
 
 /* ===== MI LIBRETA ===== */
@@ -682,6 +723,7 @@ function abrirLibreta(t,conf){
   todos('#nav button',function(b){b.onclick=function(){ir(b.dataset.t)}});
   pintarLibreta(true); cargarGaleria();
   if(conf) msg('msgL','¡Correo confirmado! Bienvenido a tu libreta.','ok');
+  else if(P.nuevo){P.nuevo=0;msg('msgL','¡Bienvenido! Esta es tu libreta. La próxima vez se abre sola en este celular. En tu primera factura de $10 o más di tu celular en caja: vale doble.','ok')}
   setInterval(tic,1000);
   setInterval(function(){llamar('libreta',{t:T}).then(function(r){if(r.ok&&$('hoja').className.indexOf(' on')<0&&!$('modalUsar')){var antes=L.totalSellos;L=r.libreta;desfase=Date.now()-L.ahora;pintarLibreta(r.libreta.totalSellos>antes)}})},120000);
  });
@@ -968,7 +1010,7 @@ function aRegalo(id,op){accion('adminRegalo',{id:id,op:op},function(){aRegalos()
 function pNuevo(){var b=$('bPN');msg('msgPN','');cargando(b,true);
  llamar('staffRegistrar',{s:S,nombres:$('nNom').value,celular:$('nCel').value,correo:$('nCor').value,nacimiento:$('nNac').value,acepto:$('nAce').checked}).then(function(r){cargando(b,false);if(!pRev(r))return;
   if(!r.ok){msg('msgPN',r.error);return}msg('msgPN','Listo: '+r.nombre+' ya tiene su libreta. Ahora súmale su sello en "Sumar sello" (su primera visita vale doble).','ok');
-  $('sCel').value=$('nCel').value;['nNom','nCel','nCor','nNac'].forEach(function(k){$(k).value=''});$('nAce').checked=false})}
+  $('sCel').value=$('nCel').value;['nNom','nCel','nCor','nNac'].forEach(function(k){$(k).value=''});if($('nNac')._limpiar)$('nNac')._limpiar();$('nAce').checked=false})}
 function pSinCodigo(cel){var n=$('scNac').value,f=$('scFac').value;if(!n||!f){msg('msgS','Escribe su fecha de nacimiento y el n.º de factura.');return}
  llamar('staffSinCodigo',{s:S,celular:cel,nacimiento:n,factura:f}).then(function(r){if(!pRev(r))return;if(!r.ok){msg('msgS',r.error);return}
   if(r.valido){$('rS').innerHTML='VÁLIDO<b>'+dinero(r.valor)+'</b>Aplica el descuento de '+dinero(r.valor)+' a '+h(r.nombre)+' en la factura.';$('rS').className='res si';msg('msgS','');pBuscar()}
