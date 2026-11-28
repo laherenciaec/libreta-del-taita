@@ -731,10 +731,11 @@ function instalarApp(){
   '<ol class="pasos"><li><span>Toca los <b>tres puntitos ⋮</b> arriba a la derecha de Chrome.</span></li><li><span>Elige <b>Instalar app</b> o <b>Agregar a pantalla principal</b>.</span></li><li><span>Toca <b>Instalar</b>. Listo: el ícono de La Herencia queda en tu pantalla.</span></li></ol>'+
   '<p class="hint" style="text-align:center">Si ya la instalaste antes, búscala entre tus aplicaciones con el ícono verde de La Herencia.</p>'+
   '<button class="btn" onclick="cerrarHoja()">Entendido</button></div>');return}
- var safari=/safari/i.test(navigator.userAgent)&&!/crios|fxios|instagram|fban|fbav|whatsapp|line\//i.test(navigator.userAgent);
+ var ua=navigator.userAgent,app=/instagram|fban|fbav|fb_iab|whatsapp|line\/|tiktok|musical_ly/i.test(ua)||!/safari/i.test(ua),chrome=/crios|edgios/i.test(ua);
  abrirHoja('<div class="sh-simple"><img src="icon-192-v3.png" alt="" style="width:84px;height:84px;border-radius:20px;display:block;margin:0 auto;box-shadow:var(--shs)"><h2 style="text-align:center;margin-top:16px">Instala La Herencia</h2>'+
-  (safari?'':'<p class="msg err" style="display:block">Primero abre esta página en <b>Safari</b> (copia el enlace y pégalo en Safari).</p>')+
-  '<ol class="pasos"><li><span>Toca el botón <b>Compartir</b> de Safari (el cuadrito con una flecha hacia arriba).</span></li><li><span>Baja y elige <b>Agregar a inicio</b>.</span></li><li><span>Toca <b>Agregar</b>. Listo: el ícono de La Herencia queda en tu pantalla.</span></li></ol>'+
+  (app?'<p class="msg err" style="display:block">Estás dentro de otra app. Primero abre esta página en <b>Safari</b>: toca los puntitos <b>•••</b> o el ícono de brújula y elige <b>Abrir en Safari</b>.</p>':'')+
+  (chrome?'<ol class="pasos"><li><span>Toca el botón <b>Compartir</b> que está en la barra de la dirección (cuadrito con flecha hacia arriba).</span></li><li><span>Elige <b>Agregar a pantalla de inicio</b>. Si no aparece, desliza la lista hacia abajo.</span></li><li><span>Toca <b>Agregar</b>. Listo: el ícono de La Herencia queda en tu pantalla.</span></li></ol>':
+  '<ol class="pasos"><li><span>Toca el botón <b>Compartir</b> de Safari (cuadrito con flecha hacia arriba). En los iPhone más nuevos está dentro de los puntitos <b>•••</b> de abajo.</span></li><li><span>Elige <b>Agregar a pantalla de inicio</b>. Si no aparece, toca <b>Ver más</b> o desliza la lista hacia abajo.</span></li><li><span>Toca <b>Agregar</b>. Listo: el ícono de La Herencia queda en tu pantalla.</span></li></ol>')+
   '<button class="btn" onclick="cerrarHoja()">Entendido</button></div>')}
 if(!CONFIG.gas&&'serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js').catch(function(){})}catch(e){}}
 function arriba(){window.scrollTo(0,0);var l=$('v-libreta');if(l)l.scrollTop=0}
