@@ -431,18 +431,18 @@ textarea:focus{outline:none;box-shadow:var(--in),0 0 0 3px rgba(186,130,74,.35)}
    <p>• Si usas un código, los demás códigos que tengas se anulan.</p>
    <p>• Cada sello te cuenta una historia de Loja. Tus historias se quedan para siempre.</p>
   </details>
-  <p style="text-align:center;margin-top:18px"><a href="#" onclick="salirLibreta();return false" class="hint">¿Este celular no es tuyo? Salir de la libreta</a></p>
+  <p style="text-align:center;margin-top:18px"><a href="#" id="instLink" onclick="instalarApp();return false" class="hint oculto">📲 Instalar la app en mi celular</a><br><br><a href="#" onclick="salirLibreta();return false" class="hint">¿Este celular no es tuyo? Salir de la libreta</a></p>
   <div class="pie">La Herencia · Sucre entre Juan de Salinas y José Félix, Loja<br>099 746 6476 · 096 850 3419 · Lunes a sábado 9:00–22:00</div>
  </div>
 
- <div class="nav" id="nav">
+</div>
+ <div class="nav oculto" id="nav">
   <button data-t="libreta" class="on"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" data-i="casa"></svg>Libreta</button>
   <button data-t="historias"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" data-i="libro"></svg>Sellos</button>
   <button data-t="fotos"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" data-i="camara"></svg>Fotos</button>
   <button data-t="regalar"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" data-i="regalo"></svg>Regalar</button>
   <button data-t="invitar"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" data-i="amigo"></svg>Invitar</button>
  </div>
-</div>
 <a id="waFab" class="wafab oculto" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp" title="Escríbenos por WhatsApp"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.9-1.7l-.4-.3-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.9-3.9-1.9-6.1C4.9 9.8 9.9 4.9 16 4.9s11.1 4.9 11.1 10.9S22.1 26.4 16 26.4zm6.1-8.1c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.7-1.7-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1.1-2.5c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 .8.3 1.4.5 1.9.7.8.3 1.6.2 2.2.1.7-.1 2-.8 2.3-1.6.3-.8.3-1.5.2-1.6-.1-.2-.3-.3-.7-.4z"/></svg></a>
 <div id="dim" class="dim oculto" onclick="cerrarHoja()"></div>
 <div id="hoja" class="sheet"><div id="hojaC"></div></div>
@@ -705,6 +705,7 @@ function h(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{
 function svg(inner,cls){return '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"'+(cls?' class="'+cls+'"':'')+'>'+inner+'</svg>'}
 function ver(v){['carga','registro','libreta','personal','admin'].forEach(function(x){$('v-'+x).className=x==v?'':'oculto'}); if(v=='carga')$('v-carga').className='carga';
  document.documentElement.classList.toggle('shell',v=='libreta');
+ var nv=$('nav');if(nv)nv.className='nav'+(v=='libreta'?'':' oculto');
  var f=$('waFab');if(f){f.href=waLink(WA_LH,'Hola, La Herencia 👋 Les escribo desde la Libreta del Taita.');f.className='wafab'+(v=='registro'?'':' oculto');var w=$('waHd');if(w)w.href=f.href}
  arriba()}
 var WA_LH='593997466476';
@@ -718,12 +719,18 @@ window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();DIF
 window.addEventListener('appinstalled',function(){guardarLS('taita_app','1');var b=$('instalar');if(b)b.className='card instalar oculto'});
 function esApp(){try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}}
 function esIOS(){return /iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1)}
-function mostrarInstalar(){var b=$('instalar');if(!b||CONFIG.gas||esApp()||leerLS('taita_app'))return;
+function mostrarInstalar(){var b=$('instalar'),l=$('instLink');if(CONFIG.gas||esApp())return;if(l)l.className='hint';if(!b)return;
  if(Date.now()-(+leerLS('taita_noinst')||0)<4*864e5)return;
- if(DIFERIDO||esIOS())b.className='card instalar'}
+ b.className='card instalar'}
 function noInstalar(){guardarLS('taita_noinst',String(Date.now()));$('instalar').className='card instalar oculto'}
 function instalarApp(){
  if(DIFERIDO){DIFERIDO.prompt();DIFERIDO.userChoice.then(function(r){if(r&&r.outcome=='accepted'){guardarLS('taita_app','1');$('instalar').className='card instalar oculto'}DIFERIDO=null});return}
+ if(!esIOS()){var wv=/; wv\)|instagram|fban|fbav|whatsapp|line\//i.test(navigator.userAgent);
+  abrirHoja('<div class="sh-simple"><img src="icon-192-v3.png" alt="" style="width:84px;height:84px;border-radius:20px;display:block;margin:0 auto;box-shadow:var(--shs)"><h2 style="text-align:center;margin-top:16px">Instala La Herencia</h2>'+
+  (wv?'<p class="msg err" style="display:block">Primero abre esta página en <b>Chrome</b>: toca los tres puntitos y elige <b>Abrir en el navegador</b>.</p>':'')+
+  '<ol class="pasos"><li><span>Toca los <b>tres puntitos ⋮</b> arriba a la derecha de Chrome.</span></li><li><span>Elige <b>Instalar app</b> o <b>Agregar a pantalla principal</b>.</span></li><li><span>Toca <b>Instalar</b>. Listo: el ícono de La Herencia queda en tu pantalla.</span></li></ol>'+
+  '<p class="hint" style="text-align:center">Si ya la instalaste antes, búscala entre tus aplicaciones con el ícono verde de La Herencia.</p>'+
+  '<button class="btn" onclick="cerrarHoja()">Entendido</button></div>');return}
  var safari=/safari/i.test(navigator.userAgent)&&!/crios|fxios|instagram|fban|fbav|whatsapp|line\//i.test(navigator.userAgent);
  abrirHoja('<div class="sh-simple"><img src="icon-192-v3.png" alt="" style="width:84px;height:84px;border-radius:20px;display:block;margin:0 auto;box-shadow:var(--shs)"><h2 style="text-align:center;margin-top:16px">Instala La Herencia</h2>'+
   (safari?'':'<p class="msg err" style="display:block">Primero abre esta página en <b>Safari</b> (copia el enlace y pégalo en Safari).</p>')+
