@@ -458,6 +458,52 @@ textarea:focus{outline:none;box-shadow:var(--in),0 0 0 3px rgba(186,130,74,.35)}
 .rvL{gap:6px}.rvL button{width:40px;height:46px;font-size:20px}
 
 .nuevaver{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translateX(-50%);z-index:300;border:0;border-radius:999px;background:#5D6E48;color:#fff;font:700 13px Montserrat;padding:10px 18px;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+
+/* pistas */
+.pista{display:flex;align-items:center;justify-content:center;gap:8px;margin:12px auto 0;background:#fff;border:1.5px dashed var(--lb);color:var(--lk);border-radius:999px;padding:9px 18px;font:700 13px Montserrat;box-shadow:none;width:auto}
+.pista svg{width:18px;height:18px}.pista em{font-style:normal;font-weight:600;opacity:.75}
+.pista:disabled{opacity:.55;border-style:solid}
+.sp button.pi{animation:brilla 1.1s ease-in-out infinite;box-shadow:inset 0 0 0 3px #BA824A}
+@keyframes brilla{50%{background:#F3DDB7}}
+.cc.pi input{background:#F3E6CC}
+.rvS i.fij{background:#F3E6CC}
+.retoM .ok{color:var(--lk);font-weight:600}
+.sp.n8{gap:3px;max-width:320px}.sp.n8 button{font-size:14.5px;border-radius:7px}
+.sp.n6{max-width:270px}.sp.n6 button{font-size:18px}
+.cru input.fij{background:#F3E6CC;color:var(--lk)}
+.rvS{flex-wrap:nowrap;gap:5px}.rvS i{flex:0 1 34px;min-width:0;width:auto}
+.rvL{max-width:300px;margin:0 auto}
+
+/* guía cómo funciona */
+.ayuda{width:42px;height:42px;border-radius:50%;border:0;background:#fff;color:#5D6E48;font:800 20px Montserrat;box-shadow:0 6px 14px rgba(60,70,40,.18);flex:none}
+.guia{padding:4px 2px 6px}
+.gTop{display:flex;justify-content:space-between;align-items:center;font:700 13px Montserrat;color:var(--mu);margin-bottom:10px}
+.gCard{background:#FBF6EA;border-radius:22px;padding:22px 20px 20px;text-align:center;box-shadow:inset 0 0 0 1px rgba(122,92,52,.12);min-height:330px}
+.gIco{display:flex;width:78px;height:78px;margin:0 auto 10px;border-radius:50%;background:#5D6E48;color:#EFDFAB;align-items:center;justify-content:center}
+.gIco svg{width:44px;height:44px}
+.gNum{font:700 12px Montserrat;color:#BA824A;letter-spacing:.06em;text-transform:uppercase}
+.gCard h2{margin:6px 0 10px;font-size:24px;line-height:1.15}
+.gP{font-size:16px;line-height:1.45;color:var(--tx)}
+.gX{margin-top:14px;background:#EFDFAB;border-radius:14px;padding:10px 12px;font-size:14px;color:#3a2e20}
+.gNiv{display:flex;gap:8px;justify-content:center}.gNiv div{flex:1;background:#fff;border-radius:14px;padding:12px 4px;box-shadow:0 2px 6px rgba(58,46,32,.08)}
+.gNiv b{display:block;font:800 22px Montserrat;color:#5D6E48}.gNiv span{font-size:12.5px;color:var(--mu)}
+.gExtra{text-align:left;margin:0;padding:0;list-style:none}.gExtra li{padding:8px 0;border-bottom:1px solid rgba(122,92,52,.12);font-size:14.5px}.gExtra li:last-child{border:0}
+.gDots{display:flex;gap:7px;justify-content:center;margin:14px 0}.gDots i{width:8px;height:8px;border-radius:50%;background:rgba(122,92,52,.25)}.gDots i.on{width:22px;border-radius:5px;background:#5D6E48}
+.gBtns{display:flex;gap:10px}.gBtns .btn{margin:0;flex:1}
+.tres{list-style:none;counter-reset:t;margin:14px 0 6px;padding:0}
+.tres li{counter-increment:t;position:relative;padding:10px 0 10px 50px;border-bottom:1px solid rgba(122,92,52,.12)}.tres li:last-child{border:0}
+.tres li:before{content:counter(t);position:absolute;left:0;top:10px;width:36px;height:36px;border-radius:50%;background:#5D6E48;color:#fff;font:800 17px Montserrat;display:flex;align-items:center;justify-content:center}
+.tres b{display:block;font-size:15.5px}.tres span{font-size:13.5px;color:var(--mu)}
+.guia{padding:6px 18px 10px}
+.tres+.btn{justify-content:center;width:auto;padding:10px 22px}
+.guiaC{display:flex;align-items:center;gap:12px;margin-top:16px;cursor:pointer}
+.guiaC i{flex:none;width:44px;height:44px;border-radius:50%;background:#5D6E48;color:#EFDFAB;font:800 22px Montserrat;font-style:normal;display:flex;align-items:center;justify-content:center}
+.guiaC div{flex:1}.guiaC b{display:block;font-size:15px}.guiaC span{font-size:13px;color:var(--mu)}
+.guiaC em{font:700 13px Montserrat;font-style:normal;color:#5D6E48;background:#EFDFAB;border-radius:999px;padding:7px 14px}
+.gGana{background:#BA824A;color:#fff;border-radius:999px;padding:3px 9px;margin-right:4px}
+.gX.gold{background:#F6E7C8;box-shadow:inset 0 0 0 1.5px #BA824A;text-align:left;line-height:1.5}
+.gCard .lnk{color:#5D6E48;font-size:14px;margin-top:12px}
+.gCard{min-height:455px}
 </style></head><body>
 
 <div id="v-carga" class="carga"><span class="spin"></span>Abriendo tu libreta…</div>
@@ -481,7 +527,8 @@ textarea:focus{outline:none;box-shadow:var(--in),0 0 0 3px rgba(186,130,74,.35)}
    <div class="sep"><span>¿Eres nuevo? Únete gratis</span></div>
    <div id="regBox" class="oculto"></div>
    <div class="titR"><img data-img="taita" alt="El Taita"><div><h1 style="margin:0 0 4px;font-size:30px;line-height:1.1">Junta sellos,<br><span class="ac">gana premios</span></h1></div></div>
-   <p style="color:var(--mu);font-size:14.5px;margin-top:12px">Cada visita te da un sello, y cada sello trae un juego corto de Loja. <b style="color:var(--tx)">Tu primera visita vale doble.</b></p>
+   <ol class="tres"><li><b>Regístrate gratis</b><span>Aquí abajo, en 1 minuto.</span></li><li><b>Al pagar, comparte tu celular</b><span>Cada cuenta de <span class="mn">$10</span> o más te da 1 sello. La primera vale doble.</span></li><li><b>Canjea tu premio</b><span>Junta sellos y gana dinero para consumir en La Herencia.</span></li></ol>
+   <button class="btn sec peq" style="margin:4px auto 0;display:flex" onclick="guia()">Ver cómo funciona</button>
    <div class="card" style="padding:14px">
     <div class="nivs" id="niv"></div>
     <div class="hint" style="margin-top:10px">1 sello por cada factura de <b class="mn">$10</b> o más. Cada sello trae un juego opcional. El tercer premio se desbloquea al traer a un amigo que consume.</div>
@@ -518,7 +565,7 @@ textarea:focus{outline:none;box-shadow:var(--in),0 0 0 3px rgba(186,130,74,.35)}
    <h1 id="lt">¡Listo!</h1>
    <p id="lp"></p>
    <div class="card"><p style="margin:0"><b>Revisa tu correo</b> (también la carpeta de spam o promociones) y toca <b>"Confirmar mi correo"</b> para abrir tu libreta.</p></div>
-   <p>En tu próxima factura de <span class="mn">$10</span> o más, di tu número de celular en caja. <b>Esa primera visita vale doble.</b></p>
+   <p>En tu próxima factura de <span class="mn">$10</span> o más, comparte tu número de celular en caja. <b>Esa primera visita vale doble.</b></p>
   </div>
   <div class="pie">La Herencia · Sucre entre Juan de Salinas y José Félix, Loja<br>099 746 6476 · 096 850 3419 · Lunes a sábado 9:00–22:00<br>🔒 Nunca te pediremos claves, datos bancarios ni pagos por mensaje.</div>
  </div>
@@ -526,7 +573,7 @@ textarea:focus{outline:none;box-shadow:var(--in),0 0 0 3px rgba(186,130,74,.35)}
 
 <!-- ===================== MI LIBRETA ===================== -->
 <div id="v-libreta" class="oculto">
- <div class="top"><div class="row"><img class="l" data-img="logo" alt="La Herencia"><div class="der"><a id="waHd" class="wahd" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.9-1.7l-.4-.3-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.9-3.9-1.9-6.1C4.9 9.8 9.9 4.9 16 4.9s11.1 4.9 11.1 10.9S22.1 26.4 16 26.4zm6.1-8.1c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.7-1.7-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1.1-2.5c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 .8.3 1.4.5 1.9.7.8.3 1.6.2 2.2.1.7-.1 2-.8 2.3-1.6.3-.8.3-1.5.2-1.6-.1-.2-.3-.3-.7-.4z"/></svg><span>WhatsApp</span></a><div class="av" id="av"></div></div></div></div>
+ <div class="top"><div class="row"><img class="l" data-img="logo" alt="La Herencia"><div class="der"><button class="ayuda" onclick="guia()" aria-label="¿Cómo funciona?">?</button><a id="waHd" class="wahd" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.9-1.7l-.4-.3-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.9-3.9-1.9-6.1C4.9 9.8 9.9 4.9 16 4.9s11.1 4.9 11.1 10.9S22.1 26.4 16 26.4zm6.1-8.1c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.7-1.7-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1.1-2.5c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 .8.3 1.4.5 1.9.7.8.3 1.6.2 2.2.1.7-.1 2-.8 2.3-1.6.3-.8.3-1.5.2-1.6-.1-.2-.3-.3-.7-.4z"/></svg><span>WhatsApp</span></a><div class="av" id="av"></div></div></div></div>
  <div class="cuerpo"><div class="hi" id="hola"></div></div>
 
  <div id="t-libreta" class="cuerpo">
@@ -999,7 +1046,7 @@ function iniciarRegistro(){
  pintarNiv();
  llamar('inicio',{inv:P.inv||'',vf:P.vf||''}).then(function(r){
   if(!r.ok)return;
-  NIV=r.niveles||NIV; pintarNiv(); todos('.mn',function(e){e.textContent=dinero(r.minimo)});
+  NIV=r.niveles||NIV; NIVR=NIV; MINR=r.minimo||MINR; pintarNiv(); todos('.mn',function(e){e.textContent=dinero(r.minimo)});
   if(r.inv){P.invId=r.inv;$('invBox').textContent='Te invitó '+r.invNombre+'. ¡Bienvenido!';$('invBox').className='msg ok';$('invCampo').className='oculto';
   if(r.vf){$('invBox').className='oculto';$('vfBox').className='card vfcard';$('vfBox').innerHTML='<img src="'+r.vf.mini+'" alt=""><div><div class="fk">📸 Foto del mes</div><b>Ayuda a '+h(r.invNombre)+' a ganar</b>'+(r.vf.texto?'<em>“'+h(r.vf.texto)+'”</em>':'')+'<span>Únete gratis a La Libreta del Taita. Desde tu primera visita puedes votar por su foto y empiezas a juntar sellos para tus premios.</span><button class="btn peq" style="margin-top:10px" onclick="document.querySelector(\'.sep\').scrollIntoView({behavior:\'smooth\'})">Unirme gratis</button></div>'}}
  });
@@ -1015,7 +1062,7 @@ function registrar(){
   cargando(b,false);
   if(!r.ok){msg('msgF',r.error);return}
   if(r.t){guardarLS('taita_t',r.t);P.nuevo=1;if(P.p=='regalo'&&P.c){reclamarAqui();return}abrirLibreta(r.t,false);return}
-  $('form').className='oculto';$('listo').className='';
+  $('form').className='oculto';$('listo').className='';if(!leerLS('taita_guia'))setTimeout(guia,900);
   $('lt').textContent='¡Listo, '+r.nombre+'!';if(P.p=='regalo')$('lp').textContent='Te enviamos un correo a '+r.correo+'. Al confirmarlo, tu regalo aparece en tu libreta.';else $('lp').textContent='Te enviamos un correo a '+r.correo+'.';arriba();
  });
 }
@@ -1031,10 +1078,10 @@ function abrirLibreta(t,conf){
   if(!r.ok){ if(leerLS('taita_t')==t)guardarLS('taita_t',null); P.aviso=r.error; iniciarRegistro(); return }
   guardarLS('taita_t',t); L=r.libreta; desfase=Date.now()-L.ahora; ver('libreta');
   todos('#nav button',function(b){b.onclick=function(){ir(b.dataset.t)}});
-  pintarLibreta(true); cargarGaleria(); revisarNuevos();
+  pintarLibreta(true); cargarGaleria(); revisarNuevos(); guiaPrimeraVez();
   if(P.vf){ir('fotos');P.vf=''}
   if(conf) msg('msgL','¡Correo confirmado! Bienvenido a tu libreta.','ok');
-  else if(P.nuevo){P.nuevo=0;msg('msgL','¡Bienvenido! Esta es tu libreta. La próxima vez se abre sola en este celular. En tu primera factura de $10 o más di tu celular en caja: vale doble.','ok')}
+  else if(P.nuevo){P.nuevo=0;msg('msgL','¡Bienvenido! Esta es tu libreta. La próxima vez se abre sola en este celular. Al pagar tu primera cuenta de $10 o más, comparte tu número de celular en caja: esa visita vale doble.','ok')}
   mostrarInstalar();
   setInterval(tic,1000);
   setInterval(function(){llamar('libreta',{t:T}).then(function(r){if(r.ok&&$('hoja').className.indexOf(' on')<0&&!$('modalUsar')){var antes=L.totalSellos;L=r.libreta;desfase=Date.now()-L.ahora;pintarLibreta(r.libreta.totalSellos>antes);revisarNuevos()}})},120000);
@@ -1060,7 +1107,7 @@ function pintarLibreta(anim){
  if(sig){var fl=sig.s-s;$('pK').textContent='Te falta'+(fl==1?'':'n')+' '+fl+' sello'+(fl==1?'':'s')+' para';$('pV').innerHTML=dinero(sig.v)+' <span>de consumo</span>';var sigs=niv.filter(function(l){return l.s>sig.s});$('pM').textContent=(sig.n==3&&l3.bloqueado)?'y traer a 1 amigo':'Cada factura de '+dinero(L.minimo)+' o más = 1 sello'}
  else{$('pK').textContent='¡Libreta llena!';$('pV').innerHTML=dinero(niv[niv.length-1].v)+' <span>para ti</span>';$('pM').textContent='Úsalo cuando quieras'}
  if(L.vence){var urg=(L.vence-ahora())<3*864e5;$('reloj').innerHTML='<div class="clock'+(urg?' urg':'')+'"><div><span id="rd">0</span><small>DÍAS</small></div><div><span id="rh">0</span><small>HORAS</small></div><div><span id="rm">0</span><small>MIN</small></div><div><span id="rs">0</span><small>SEG</small></div></div><div class="relojtx">Tu reloj se reinicia con cada visita · ven antes del '+h(L.venceTxt)+'</div>'}
- else $('reloj').innerHTML=L.asegurado?'<div class="relojtx" style="margin-top:14px">Tu premio está asegurado. Con tu próximo sello arranca tu reloj de '+L.diasReloj+' días.</div>':(!s?'<div class="relojtx" style="margin-top:14px">Tu reloj empieza con tu primer sello: di tu celular en caja con una factura de '+dinero(L.minimo)+' o más.</div>':'');
+ else $('reloj').innerHTML=L.asegurado?'<div class="relojtx" style="margin-top:14px">Tu premio está asegurado. Con tu próximo sello arranca tu reloj de '+L.diasReloj+' días.</div>':(!s?'<div class="relojtx" style="margin-top:14px">Tu reloj empieza con tu primer sello: comparte tu número de celular en caja al pagar una cuenta de '+dinero(L.minimo)+' o más.</div>':'');
  // premio ganado
  if(L.ganado){$('nivelGanado').innerHTML='<div class="card ganado"><h2>¡Ganaste '+dinero(L.valorGanado)+' de consumo!</h2><p style="margin:0 0 4px">¿Lo usas ahora o sigues juntando para el siguiente premio?</p><button class="btn cobre" onclick="preguntar()">Usar mis '+dinero(L.valorGanado)+'</button><button class="btn sec peq" onclick="this.parentNode.style.display=\'none\'">Seguir juntando</button><div class="hint" style="text-align:center">Si sigues, este premio queda asegurado.</div></div>'}else $('nivelGanado').innerHTML='';
  $('codigos').innerHTML=L.codigos.map(function(k,i){return '<div class="gc"><img src="'+IMG_LOGO+'" style="width:70px;display:block;margin-bottom:10px;position:relative" alt=""><div class="v">'+dinero(k.valor)+'</div><div class="l">'+(k.regalo?'Regalo de '+h(k.regalo===true?'un amigo':k.regalo):'Gift card de consumo')+'</div>'+(k.bloqueado?'<div class="vv" style="color:#fff;font-weight:700">Bloqueada por intentos fallidos. Habla con el administrador.</div>':'<div class="cod">'+h(k.codigo)+'</div>')+'<div class="vv">Muéstrala en caja con tu celular.<br>Vence el '+h(k.venceTxt)+' · <b id="cc'+i+'"></b></div></div>'}).join('');
@@ -1089,7 +1136,7 @@ function pintarLibreta(anim){
  $('levs').innerHTML=niv.map(function(l){var f=Math.min(1,s/l.s);return '<div class="lv"><div class="n">'+dinero(l.v)+'<small>'+l.s+' sellos</small></div><div class="bar'+(s?'':' cero')+'"><i style="width:'+Math.round(f*100)+'%"></i></div>'+(f>=1?'<span class="ok">✓</span>':'')+'</div>'}).join('');
  tic();
 }
-var NIV=[{n:'Sabores del Taita',d:'Adivina los platos de La Herencia'},{n:'Caminos de Loja',d:'Lugares y leyendas de Loja'},{n:'Heredero de Loja',d:'Canciones, crucigramas y desafíos'}];
+var NIV=[{n:'Sabores del Taita',d:'Café y sabores de La Herencia'},{n:'Caminos de Loja',d:'Lugares y leyendas de Loja'},{n:'Heredero de Loja',d:'Historia, música y cultura'}];
 var JUG=(function(){try{return JSON.parse(localStorage.getItem('taita_jug')||'{}')}catch(e){return {}}})();
 function cruciK(k){return (L.crucis||{})[k]}
 function retoOk(k){var r=cruciK(k);return !!r&&(L.jugados||[]).indexOf(r.g)>=0}
@@ -1122,23 +1169,40 @@ function hojaHistoria(k){var n=Math.floor((k%30)/10),f=L.coleccion[k]?L.coleccio
  '<div class="sh-meta"><span>'+(f?'Ganado el '+h(f):'')+'</span><b>Sello '+(k%30+1)+' de 30</b></div>'+bloqueReto(k)+'</div>'+
  '<div class="glass sh-bar"><button class="btn sec" onclick="cerrarHoja()">Cerrar</button></div>')}
 var JI={cruci:'<path d="M10 10h16v16H10zM26 10h16v16H26zM26 26h16v16H26zM26 42h16v12H26z"/>',sopa:'<circle cx="28" cy="28" r="14"/><path d="M38 38l14 14"/>',revuelta:'<path d="M8 20h30l-6-6M8 20l6 6M56 44H26l6 6M56 44l-6-6"/>'};
-var JT={cruci:'Completa las 3 palabras con las pistas.',sopa:'Encuentra las 3 palabras: toca la primera letra y luego la última.',revuelta:'Ordena las letras para formar la palabra.'};
+var JT={cruci:'Completa las 3 palabras con sus definiciones.',sopa:'Encuentra las palabras: toca la primera letra y luego la última.',revuelta:'Ordena las letras para formar la palabra.'};
 function bloqueReto(k){var r=cruciK(k);if(!r)return '';var n=Math.floor((k%30)/10);
  if(retoOk(k))return '<div class="reto ok"><b>✓ '+JN[r.tipo]+' resuelto</b><p>¡El Taita está orgulloso, mijo! Con tu próximo sello viene otro juego.</p></div>';
- var o='<div class="reto L'+n+'" id="reto" data-k="'+k+'"><div class="retoH"><i class="ji"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">'+JI[r.tipo]+'</svg></i><div style="flex:1"><b>'+JN[r.tipo]+'</b><small>'+NIV[n].n+'</small></div><span>Opcional</span></div><p>'+JT[r.tipo]+'</p>';
- if(r.tipo=='sopa')o+=sopaH(r)+'<div class="retoM" id="retoM"></div>';
- else if(r.tipo=='revuelta')o+=revH(r)+'<button class="btn" style="margin-top:14px" onclick="responderRev('+k+',this)">Comprobar</button><div class="retoM" id="retoM"></div>';
- else o+=cruciH(r)+'<button class="btn" style="margin-top:14px" onclick="responderCruci('+k+',this)">Comprobar</button><div class="retoM" id="retoM"></div>';
+ var o='<div class="reto L'+n+'" id="reto" data-k="'+k+'"><div class="retoH"><i class="ji"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">'+JI[r.tipo]+'</svg></i><div style="flex:1"><b>'+JN[r.tipo]+'</b><small>'+NIV[n].n+'</small></div><span>Opcional</span></div><p>'+(r.tipo=='sopa'&&r.grid.length>=8?'Encuentra las palabras. Pueden ir en diagonal, hacia arriba o al revés: toca la primera letra y luego la última.':r.tipo=='sopa'&&r.grid.length==7?'Encuentra las palabras (también en diagonal): toca la primera letra y luego la última.':JT[r.tipo])+'</p>';
+ if(r.tipo=='sopa')o+=sopaH(r)+'<div class="retoM" id="retoM"></div>'+botonPista(k)+'';
+ else if(r.tipo=='revuelta')o+=revH(r)+'<button class="btn" style="margin-top:14px" onclick="responderRev('+k+',this)">Comprobar</button><div class="retoM" id="retoM"></div>'+botonPista(k)+'';
+ else o+=cruciH(r)+'<button class="btn" style="margin-top:14px" onclick="responderCruci('+k+',this)">Comprobar</button><div class="retoM" id="retoM"></div>'+botonPista(k)+'';
  return o+'</div>'}
 /* palabra revuelta */
-function revH(r){return '<div class="rvP">'+h(r.c)+'</div><div class="rvS" id="rvS">'+Array(r.n+1).join('<i></i>')+'</div><div class="rvL">'+r.letras.map(function(l,i){return '<button data-i="'+i+'" onclick="revTap(this)">'+l+'</button>'}).join('')+'</div><button class="lnk" onclick="revBorrar()">Borrar</button>'}
+function revH(r){REVFIJ='';REV=[];return '<div class="rvP">'+h(r.c)+'</div><div class="rvS" id="rvS">'+Array(r.n+1).join('<i></i>')+'</div><div class="rvL">'+r.letras.map(function(l,i){return '<button data-i="'+i+'" onclick="revTap(this)">'+l+'</button>'}).join('')+'</div><button class="lnk" onclick="revBorrar()">Borrar</button>'}
 var REV=[];
+/* pistas: 2 por juego (Fabricio 28-nov). crucigrama: completa una palabra; sopa: marca inicio y fin; revuelta: primeras letras */
+var MAXP=2;
+function pistasUsadas(g){return Math.min(MAXP,Number(leerLS('taita_pista_'+g))||0)}
+function botonPista(k){var u=pistasUsadas(cruciK(k).g);return '<button class="pista" id="bPista" onclick="pedirPista('+k+',this)"'+(u>=MAXP?' disabled':'')+'><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 46h16M26 54h12M32 8a16 16 0 0 0-9 29c2 2 3 4 3 7h12c0-3 1-5 3-7a16 16 0 0 0-9-29z"/></svg>'+(u>=MAXP?'Ya usaste tus '+MAXP+' pistas':'Pedir una pista <em>· quedan '+(MAXP-u)+'</em>')+'</button>'}
+function pedirPista(k,b){var r=cruciK(k),u=pistasUsadas(r.g);if(u>=MAXP)return;var i;
+ if(r.tipo=='sopa'){i=r.palabras.map(function(w,j){return SOPA.hall.indexOf(w)<0?j:-1}).filter(function(j){return j>=0})[0];if(i===undefined)return}
+ else if(r.tipo=='revuelta')i=u+1;
+ else i=u;
+ cargando(b,true);llamar('pista',{t:T,g:r.g,i:i}).then(function(x){guardarLS('taita_pista_'+r.g,String(u+1));
+  if(x.tipo=='sopa'){var p=x.pos;[[p[0],p[1]],[p[2],p[3]]].forEach(function(c){var e=document.querySelector('.sp button[data-x="'+c[1]+'"][data-y="'+c[0]+'"]');if(e)e.classList.add('pi')});
+   $('retoM').innerHTML='<span class="ok">Pista: <b>'+h(x.palabra)+'</b> empieza y termina en las letras que brillan.</span>'}
+  else if(x.tipo=='revuelta'){REVFIJ=x.letras;revBorrar();$('retoM').innerHTML='<span class="ok">Pista: la palabra empieza con <b>'+h(x.letras)+'</b>.</span>'}
+  else{var ins=[].slice.call(document.querySelectorAll('#reto .cc input'));x.palabra.split('').forEach(function(l,j){ins.forEach(function(e){if((' '+e.dataset.w+' ').indexOf(' '+x.i+':'+j+' ')>=0){e.value=l;e.parentNode.classList.add('pi')}})});
+   $('retoM').innerHTML='<span class="ok">Pista: te completamos la palabra '+(x.i+1)+'.</span>'}
+  b.outerHTML=botonPista(k)}).catch(function(e){cargando(b,false);$('retoM').textContent=e.message||'No se pudo pedir la pista.'})}
 function revTap(b){if(b.disabled)return;var sl=document.querySelectorAll('#rvS i');if(REV.length>=sl.length)return;REV.push(b);b.disabled=true;sl[REV.length-1].textContent=b.textContent;sl[REV.length-1].className='on'}
-function revBorrar(){REV.forEach(function(b){b.disabled=false});REV=[];todos('#rvS i',function(x){x.textContent='';x.className=''})}
+function revBorrar(){REV.forEach(function(b){b.disabled=false});REV=[];todos('#rvS i',function(x){x.textContent='';x.className=''});
+ REVFIJ.split('').forEach(function(l){var b=[].slice.call(document.querySelectorAll('.rvL button')).filter(function(e){return !e.disabled&&e.textContent==l})[0];if(b){revTap(b);document.querySelectorAll('#rvS i')[REV.length-1].className='on fij'}})}
+var REVFIJ='';
 function responderRev(k,b){var w=REV.map(function(x){return x.textContent}).join('');if(w.length<cruciK(k).n){$('retoM').textContent='Usa todas las letras.';return}enviarJuego(k,w,b,function(){revBorrar()})}
 /* sopa de letras */
 var SOPA={a:null,hall:[],lin:[]};
-function sopaH(r){SOPA={a:null,hall:[],lin:[]};var o='<div class="sp">';r.grid.forEach(function(f,y){f.split('').forEach(function(l,x){o+='<button data-x="'+x+'" data-y="'+y+'" onclick="sopaTap(this)">'+l+'</button>'})});
+function sopaH(r){SOPA={a:null,hall:[],lin:[]};var o='<div class="sp n'+r.grid.length+'" style="grid-template-columns:repeat('+r.grid.length+',1fr)">';r.grid.forEach(function(f,y){f.split('').forEach(function(l,x){o+='<button data-x="'+x+'" data-y="'+y+'" onclick="sopaTap(this)">'+l+'</button>'})});
  return o+'</div><div class="spW">'+r.palabras.map(function(w){return '<span data-w="'+w+'">'+w+'</span>'}).join('')+'</div>'}
 function sopaTap(b){var k=Number($('reto').dataset.k),r=cruciK(k),x=Number(b.dataset.x),y=Number(b.dataset.y);
  if(!SOPA.a){SOPA.a=[y,x];b.classList.add('sel');return}
@@ -1148,12 +1212,12 @@ function sopaTap(b){var k=Number($('reto').dataset.k),r=cruciK(k),x=Number(b.dat
  if(r.palabras.indexOf(w)>=0&&SOPA.hall.indexOf(w)<0){SOPA.hall.push(w);SOPA.lin.push([a[0],a[1],y,x].join(','));cs.forEach(function(e){e.classList.add('ok')});document.querySelector('.spW span[data-w="'+w+'"]').className='ok';
   if(SOPA.hall.length==r.palabras.length)enviarJuego(k,SOPA.lin.join(';'),null)}
  else{cs.forEach(function(e){e.classList.add('mal');setTimeout(function(){e.classList.remove('mal')},500)})}}
-function enviarJuego(k,resp,b,siMal){if(b)cargando(b,true);llamar('reto',{t:T,g:cruciK(k).g,resp:resp}).then(function(x){if(b)cargando(b,false);
+function enviarJuego(k,resp,b,siMal){if(b)cargando(b,true);llamar('reto',{t:T,g:cruciK(k).g,resp:resp,pistas:pistasUsadas(cruciK(k).g)}).then(function(x){if(b)cargando(b,false);
   if(x.correcto){if(x.libreta){L=x.libreta;pintarHist()}$('reto').className='reto ok';$('reto').innerHTML='<b>🎉 ¡Lo lograste!</b><p>Sabes de Loja como un lojano de cepa. Con tu próximo sello viene otro juego.</p>'}
   else{$('retoM').textContent='Casi… inténtalo otra vez, mijo.';if(siMal)siMal()}}).catch(function(e){if(b)cargando(b,false);$('retoM').textContent=e.message||'No se pudo enviar.'})}
-function cruciH(r){var G={},num={};r.w.forEach(function(q,wi){num[q.x+','+q.y]=wi+1;for(var i=0;i<q.n;i++){var x=q.d=='h'?q.x+i:q.x,y=q.d=='v'?q.y+i:q.y;G[x+','+y]=(G[x+','+y]||[]).concat([wi+':'+i])}});
+function cruciH(r){var G={},num={},FIJ={};r.w.forEach(function(q,wi){num[q.x+','+q.y]=wi+1;if(q.l)FIJ[q.x+','+q.y]=q.l;for(var i=0;i<q.n;i++){var x=q.d=='h'?q.x+i:q.x,y=q.d=='v'?q.y+i:q.y;G[x+','+y]=(G[x+','+y]||[]).concat([wi+':'+i])}});
  var o='<div class="cru" style="grid-template-columns:repeat('+r.ancho+',1fr)">';
- for(var y=0;y<r.alto;y++)for(var x=0;x<r.ancho;x++){var c=G[x+','+y];o+=c?'<label class="cc">'+(num[x+','+y]?'<sup>'+num[x+','+y]+'</sup>':'')+'<input maxlength="1" autocapitalize="characters" autocomplete="off" data-w="'+c.join(' ')+'" oninput="cruciSig(this)"></label>':'<i></i>'}
+ for(var y=0;y<r.alto;y++)for(var x=0;x<r.ancho;x++){var c=G[x+','+y];o+=c?'<label class="cc">'+(num[x+','+y]?'<sup>'+num[x+','+y]+'</sup>':'')+'<input maxlength="1" autocapitalize="characters" autocomplete="off" data-w="'+c.join(' ')+'"'+(FIJ[x+','+y]?' value="'+FIJ[x+','+y]+'" readonly class="fij"':'')+' oninput="cruciSig(this)"></label>':'<i></i>'}
  o+='</div><ol class="pistas">'+r.w.map(function(q,i){return '<li><b>'+(i+1)+' '+(q.d=='h'?'→':'↓')+'</b> '+h(q.c)+' <em>('+q.n+')</em></li>'}).join('')+'</ol>';return o}
 var CDIR=null;
 function cruciSig(e){e.value=e.value.toUpperCase();if(!e.value)return;var ws=e.dataset.w.split(' '),w=ws[0];if(ws.length>1&&CDIR)ws.forEach(function(x){if(x.split(':')[0]==CDIR)w=x});
@@ -1461,7 +1525,7 @@ function pEnlace(cel){llamar('staffEnlace',{s:S,celular:cel}).then(function(r){i
  window.open('https://wa.me/'+r.wa+'?text='+encodeURIComponent('Hola, le saluda La Herencia. Esta es su Libreta del Taita, donde puede ver sus sellos y premios: '+r.url+'\nGuárdela. Nunca le pediremos claves ni pagos por mensaje.'),'_blank')})}
 
 /* ===== actualización casi en vivo: si publicamos una versión nueva, el celular la carga solo ===== */
-var APP_VER='1795880344';
+var APP_VER='1795884304';
 function revisarVersion(){if(CONFIG.gas||APP_VER.indexOf('@')==0||APP_VER.indexOf('%')==0)return;
  fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(!v||v==APP_VER)return;
   var ocupado=($('hoja')&&$('hoja').className.indexOf(' on')>=0)||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
@@ -1469,5 +1533,37 @@ function revisarVersion(){if(CONFIG.gas||APP_VER.indexOf('@')==0||APP_VER.indexO
   if(!$('nuevaVer')){var d=document.createElement('button');d.id='nuevaVer';d.className='nuevaver';d.textContent='Hay una versión nueva · Actualizar';d.onclick=function(){location.reload()};document.body.appendChild(d)}}).catch(function(){})}
 setInterval(revisarVersion,120000);
 document.addEventListener('visibilitychange',function(){if(document.visibilityState=='visible')revisarVersion()});
+
+/* ===== GUÍA "¿CÓMO FUNCIONA?" (Fabricio 28-nov: que cualquiera entienda la app sin explicación) ===== */
+var GI={caja:'<rect x="10" y="22" width="44" height="30" rx="4"/><path d="M18 22V12h28v10M22 34h20M22 42h12"/>',
+ sello:'<circle cx="32" cy="30" r="18"/><path d="M24 30l6 6 11-12M22 46l-4 12 14-6 14 6-4-12"/>',
+ regalo:'<rect x="10" y="26" width="44" height="28" rx="3"/><path d="M8 18h48v8H8zM32 18v36M32 18c-4-10-16-10-14-2 1 3 8 2 14 2 6 0 13 1 14-2 2-8-10-8-14 2"/>',
+ reloj:'<circle cx="32" cy="34" r="22"/><path d="M32 22v12l8 6M24 6h16"/>',
+ estrella:'<path d="M32 8l7 15 16 2-12 11 3 16-14-8-14 8 3-16L9 25l16-2z"/>',
+ pastel:'<path d="M12 54h40V34H12zM12 42c5 4 9-4 13 0s9 4 14 0 9-4 13 0M20 34v-8h24v8M32 26V16M32 10v2"/>',
+ amigo:'<circle cx="24" cy="22" r="9"/><path d="M8 52c0-9 7-15 16-15s16 6 16 15M46 20v14M39 27h14"/>',
+ camara:'<rect x="8" y="18" width="48" height="34" rx="5"/><circle cx="32" cy="35" r="10"/><path d="M22 18l4-7h12l4 7"/>',
+ regalo2:'<rect x="10" y="26" width="44" height="28" rx="3"/><path d="M8 18h48v8H8zM32 18v36M32 18c-4-10-16-10-14-2 1 3 8 2 14 2 6 0 13 1 14-2 2-8-10-8-14 2"/>'};
+function guiaDatos(){var n=(typeof L!='undefined'&&L&&L.niveles)?L.niveles.map(function(l){return [l.n,l.s,l.v]}):NIVR;
+ var hayL=(typeof L!='undefined'&&L&&L.niveles),m=(hayL&&L.minimo)||MINR||10,d=(hayL&&L.diasReloj)||15;return {n:n,m:m,d:d,pf:(hayL&&L.premioFoto)||3,fs:(hayL&&L.fotos&&L.fotos.semana)||3,enL:!!hayL}}
+var NIVR=[[1,10,5],[2,20,12],[3,30,20]],MINR=10;
+function guiaPasos(){var g=guiaDatos();return [
+ {i:'caja',t:'Al pagar, comparte tu celular',p:'Cada vez que tu cuenta en La Herencia sea de <b>'+dinero(g.m)+' o más</b>, comparte tu número de celular en caja y recibes <b>1 sello</b>.',x:'Tu primera visita vale <b>doble</b>: empiezas con 2 sellos.'},
+ {i:'sello',t:'Junta sellos',p:'Tus sellos aparecen solitos aquí, en tu libreta. No necesitas tarjeta de papel ni descargar nada.',x:'Cada sello nuevo trae un juego corto de Loja. Es <b>opcional</b>, solo si te animas.'},
+ {i:'regalo',t:'Gana dinero para consumir',p:'<div class="gNiv">'+g.n.map(function(l){return '<div><b>'+dinero(l[2])+'</b><span>'+l[1]+' sellos'+(l[0]==3?'<br>+ 1 amigo':'')+'</span></div>'}).join('')+'</div>',x:'Cuando llegues a un premio, lo pides aquí y te damos un <b>código</b> para usar en caja.'},
+ {i:'reloj',t:'Vuelve antes de '+g.d+' días',p:'Cada visita reinicia tu reloj de <b>'+g.d+' días</b>. Si se acaba, bajas al último premio que alcanzaste (nunca lo pierdes).',x:'Te avisamos por correo antes de que se acabe.'},
+ {i:'pastel',e:'Gana más',t:'Tu cumpleaños',p:'El día de tu cumpleaños te regalamos un <b>postre</b> con tu consumo. Ese día te llega un correo para recordártelo.',x:'<b>Ganas:</b> un postre de regalo. Si tu cumpleaños cae domingo (cerramos), vale el lunes.'},
+ {i:'amigo',e:'Gana más',t:'Invita a tus amigos',p:'Comparte tu enlace por WhatsApp. Cuando tu amigo se registra y paga su propia cuenta de <b>'+dinero(g.m)+' o más</b>, los dos ganan.',x:'<b>Tú ganas:</b> 1 sello extra (sello Compadre) por cada amigo. Además, un amigo desbloquea tu premio de <b>'+dinero((g.n[2]||[0,0,20])[2])+'</b>.<br><b>Tu amigo gana:</b> su primera visita vale doble.',ir:'invitar',b:'Invitar a un amigo'},
+ {i:'camara',e:'Gana más',t:'La Foto del mes',p:'Después de tu visita tienes 7 días para subir tus fotos en La Herencia. Cuando la aprobamos, entra a la votación del mes y tus amigos pueden votar por ella.',x:'<b>Ganas:</b> el día 1 de cada mes, la foto más votada gana <b>'+g.pf+' sellos</b>.',ir:'fotos',b:'Ver las fotos'},
+ {i:'regalo2',e:'Gana más',t:'Regala una gift card',p:'¿Un cumpleaños o un detalle? Elige el valor, paga en caja o por transferencia y tú mismo la envías por WhatsApp a quien quieras.',x:'<b>Quien la recibe</b> la usa en La Herencia y, si es nuevo, empieza su propia libreta.',ir:'regalar',b:'Regalar una gift card'}]}
+var GPASO=0;
+function guia(){GPASO=0;abrirHoja('<div class="guia" id="guia"></div>');pintarGuia()}
+function pintarGuia(){var P=guiaPasos(),q=P[GPASO],ult=GPASO==P.length-1;
+ $('guia').innerHTML='<div class="gTop"><span>¿Cómo funciona?</span><button class="lnk" style="margin:0" onclick="cerrarGuia()">'+(ult?'':'Saltar')+'</button></div>'+
+ '<div class="gCard"><i class="gIco"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">'+GI[q.i]+'</svg></i><div class="gNum">'+(q.e?'<span class="gGana">'+q.e+'</span> ':'')+'Paso '+(GPASO+1)+' de '+P.length+'</div><h2>'+q.t+'</h2><div class="gP">'+q.p+'</div>'+(q.x?'<div class="gX'+(q.e?' gold':'')+'">'+q.x+'</div>':'')+(q.ir&&guiaDatos().enL?'<button class="lnk" onclick="cerrarGuia();ir(\''+q.ir+'\')">'+q.b+' →</button>':'')+'</div>'+
+ '<div class="gDots">'+P.map(function(_,i){return '<i class="'+(i==GPASO?'on':'')+'"></i>'}).join('')+'</div>'+
+ '<div class="gBtns">'+(GPASO?'<button class="btn sec" onclick="GPASO--;pintarGuia()">Atrás</button>':'')+'<button class="btn" onclick="'+(ult?'cerrarGuia()':'GPASO++;pintarGuia()')+'">'+(ult?'¡Entendido!':'Siguiente')+'</button></div>'}
+function cerrarGuia(){guardarLS('taita_guia','1');cerrarHoja()}
+function guiaPrimeraVez(){if(!leerLS('taita_guia'))setTimeout(guia,700)}
 
 </script></body></html>
