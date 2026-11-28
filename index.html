@@ -668,6 +668,8 @@ textarea:focus{outline:none;box-shadow:var(--in),0 0 0 3px rgba(186,130,74,.35)}
  </div>
 </div>
 <script>
+/* Mudanza de dirección: la página vieja manda aquí los datos guardados del cliente (#migrar=...) */
+(function(){try{var m=location.hash.match(/^#migrar=(.+)$/);if(!m)return;var d=JSON.parse(decodeURIComponent(m[1]));for(var k in d){if(/^taita_/.test(k)&&localStorage.getItem(k)===null)localStorage.setItem(k,d[k])}history.replaceState(null,'',location.pathname+location.search)}catch(e){}})();
 var CONFIG={api:'https://script.google.com/macros/s/AKfycbwHmud9ZqpUGcHUogZzi-6kjkKLyG8PRFjWwGBilY098f9o4i5pJhMMaFeWlP6gLMU/exec'};
 /* Íconos de las 30 Historias del Taita (viewBox 0 0 64 64, trazo crema sobre el sello) */
 var ICO={
