@@ -512,6 +512,7 @@ textarea:focus{outline:none;box-shadow:var(--in),0 0 0 3px rgba(186,130,74,.35)}
 .gan2 .hint{margin:0}
 .gtag{display:inline-block;align-self:flex-start;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:#F3E6CF;color:#8A5A2B}
 .gtag.lh{background:#E4EADC;color:#3F4F2E}
+.pkBtn{margin-top:10px}
 </style></head><body>
 
 <div id="v-carga" class="carga"><span class="spin"></span>Abriendo tu libreta…</div>
@@ -531,6 +532,7 @@ textarea:focus{outline:none;box-shadow:var(--in),0 0 0 3px rgba(186,130,74,.35)}
     <label for="eNac">Fecha de nacimiento</label><input id="eNac" type="date" max="2020-12-31" min="1915-01-01">
     <div id="msgE" class="msg"></div>
     <button class="btn" id="bEntrar" onclick="entrar()">Entrar a mi libreta</button>
+    <button class="btn sec pkBtn oculto" id="bPkC" onclick="pkEntrar('cliente')">👆 Entrar con huella o cara</button>
    </div>
    <div class="sep"><span>¿Eres nuevo? Únete gratis</span></div>
    <div id="regBox" class="oculto"></div>
@@ -593,6 +595,7 @@ textarea:focus{outline:none;box-shadow:var(--in),0 0 0 3px rgba(186,130,74,.35)}
   <div class="clay ruta"><div class="rt"><b>Tu camino de premios</b><span id="rTxt"></span></div><div class="track"><div class="fill" id="rFill"></div><div class="yo" id="rYo"></div><div id="rHitos"></div></div></div>
   <div id="instalar" class="card instalar oculto"><img src="icon-192-v3.png" alt=""><div><b>Ten La Herencia en tu celular</b><span>Instálala como app: un toque y abres tu libreta.</span><div class="ib"><button class="btn peq" onclick="instalarApp()">Instalar</button><a href="#" onclick="noInstalar();return false">Ahora no</a></div></div></div>
   <div id="avisos" class="card instalar oculto"><div style="font-size:30px;line-height:1">🔔</div><div><b>Activa los avisos en tu celular</b><span id="avTxt">Te avisamos cuando sumes un sello, cuando estés cerca de tu premio y antes de que venza tu reloj.</span><div class="ib"><button class="btn peq" id="bAv" onclick="activarAvisos()">Activar avisos</button><a href="#" onclick="noAvisos();return false">Ahora no</a></div></div></div>
+  <div id="huellaC" class="card instalar oculto"><div style="font-size:30px;line-height:1">👆</div><div><b>Entra con tu huella o cara</b><span id="hcTxt">Si cambias de celular o se borra la app, entras a tu libreta con tu huella, sin escribir nada.</span><div class="ib"><button class="btn peq" id="bHc" onclick="pkRegistrar('cliente')">Activar</button><a href="#" onclick="noHuella();return false">Ahora no</a></div></div></div>
   <div class="oculto"><div id="levs"></div><b id="stH"></b><b id="stA"></b><b id="stR"></b><span id="ringN"></span><span id="ringD"></span><svg><circle id="ringV"/></svg></div>
   <div id="reloj"></div>
   <div id="msgL" class="msg"></div>
@@ -779,6 +782,7 @@ textarea:focus{outline:none;box-shadow:var(--in),0 0 0 3px rgba(186,130,74,.35)}
     <div id="aCodBox" class="oculto"><label for="aCod">Código de Google Authenticator</label><input id="aCod" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="6 números que cambian cada 30 segundos" onkeydown="if(event.key=='Enter')aEntrar()"></div>
     <div id="msgAL" class="msg"></div>
     <button class="btn" id="bAL" onclick="aEntrar()">Entrar</button>
+    <button class="btn sec pkBtn oculto" id="bPkA" onclick="pkEntrar('admin')">👆 Entrar con huella o cara</button>
     <p style="text-align:center;margin:12px 0 0"><a href="#" id="lOlv" onclick="aOlvido();return false">¿Olvidaste tu clave?</a></p>
     <div id="aRec" class="oculto">
      <p class="hint">Te enviamos un código de 6 números al correo del administrador. Con ese código creas una clave nueva.</p>
@@ -863,6 +867,8 @@ textarea:focus{outline:none;box-shadow:var(--in),0 0 0 3px rgba(186,130,74,.35)}
     <button class="btn" onclick="accion('adminCambiarClave',{actual:$('cA').value,nueva:$('cN').value},function(){$('cA').value='';$('cN').value='';})">Cambiar clave</button>
     <h2>Verificación en 2 pasos</h2>
     <div id="tf"></div>
+    <h2>Entrar con huella o cara</h2>
+    <div id="hfA"></div>
    </div>
   </div>
  </div>
@@ -1108,7 +1114,7 @@ function abrirLibreta(t,conf){
   if(P.vf){ir('fotos');P.vf=''}
   if(conf) msg('msgL','¡Correo confirmado! Bienvenido a tu libreta.','ok');
   else if(P.nuevo){P.nuevo=0;msg('msgL','¡Bienvenido! Esta es tu libreta. La próxima vez se abre sola en este celular. Al pagar tu primera cuenta de $10 o más, comparte tu número de celular en caja: esa visita vale doble.','ok')}
-  mostrarInstalar(); mostrarAvisos();
+  mostrarInstalar(); mostrarAvisos(); mostrarHuella();
   setInterval(tic,1000);
   vivo('cliente');
  });
@@ -1427,7 +1433,7 @@ function aPintar(){var s=DAT.stats,A=DAT.ajustes;
   '<button onclick="var c=document.getElementById(\'nc'+p.id+'\');c.style.display=c.style.display==\'block\'?\'none\':\'block\'">Clave</button> <button onclick="accion(\'adminTrabajador\',{op:\'activar\',id:\''+p.id+'\'})">'+(p.activo?'Desactivar':'Activar')+'</button></span></div>'+
   '<div id="nc'+p.id+'" style="display:none"><div class="pw"><input id="ncv'+p.id+'" type="password" inputmode="numeric" maxlength="8" placeholder="Clave nueva (4 a 8 números)" autocomplete="off"></div><button class="btn peq" onclick="accion(\'adminTrabajador\',{op:\'clave\',id:\''+p.id+'\',clave:document.getElementById(\'ncv'+p.id+'\').value})">Guardar clave</button></div>'}).join(''):'<p>Aún no hay trabajadores.</p>';
  ojos();
- $('uReg').textContent=DAT.url;$('uPer').textContent=urlDe(DAT.url,'p=personal');$('uAdm').textContent=urlDe(DAT.url,'p=admin');$('ver').textContent='Versión '+DAT.version;aTotpPintar()}
+ $('uReg').textContent=DAT.url;$('uPer').textContent=urlDe(DAT.url,'p=personal');$('uAdm').textContent=urlDe(DAT.url,'p=admin');$('ver').textContent='Versión '+DAT.version;aTotpPintar();aHuellaPintar()}
 function urlDe(u,q){return u+(u.indexOf('?')<0?'?':'&')+q}
 function pct(){var m=Number(String($('margen_por_10').value).replace(',','.')),c=Number(String($('costo_pct').value).replace(',','.'))/100,A=DAT.ajustes;
  [1,2,3].forEach(function(n){var v=Number(String($('valor_n'+n).value).replace(',','.')),s=A['sellos_n'+n],g=s*m,costo=v*c;
@@ -1554,6 +1560,44 @@ function pEnlace(cel){llamar('staffEnlace',{s:S,celular:cel}).then(function(r){i
 
 
 
+
+/* ===== entrar con huella o cara (llaves de acceso) ===== */
+function pkPosible(){return !CONFIG.gas&&window.PublicKeyCredential&&navigator.credentials&&location.hostname=='laherenciaec.github.io'}
+function pkDec(s){s=String(s).replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
+function pkEnc(buf){var u=new Uint8Array(buf),s='';for(var i=0;i<u.length;i++)s+=String.fromCharCode(u[i]);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function pkEquipo(){var u=navigator.userAgent;return /iPhone/.test(u)?'iPhone':/iPad/.test(u)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':'Otro'}
+function pkError(e){var n=e&&e.name;return n=='NotAllowedError'?'Se canceló o no se confirmó la huella. Intenta de nuevo.':n=='InvalidStateError'?'Este celular ya tiene la huella activada.':n=='NotSupportedError'?'Este celular no permite entrar con huella o cara.':'No se pudo usar la huella. Intenta de nuevo.'}
+function mostrarHuella(){var b=$('huellaC');if(!b)return;if(!pkPosible()||leerLS('taita_huella')=='1'||Number(leerLS('taita_huella_no')||0)>Date.now())return;
+ PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable().then(function(ok){if(ok)b.className='card instalar'}).catch(function(){})}
+function noHuella(){guardarLS('taita_huella_no',String(Date.now()+14*864e5));$('huellaC').className='card instalar oculto'}
+function pkRegistrar(modo){var adm=modo=='admin',b=$(adm?'bHfA':'bHc');
+ var fin=function(t,ok){if(b)cargando(b,false);if(adm){msg('msgA',t,ok?'ok':'err');arriba();if(ok)cargar()}else{$('hcTxt').textContent=t;if(ok){guardarLS('taita_huella','1');setTimeout(function(){$('huellaC').className='card instalar oculto'},4000)}}};
+ if(!pkPosible()){fin('Este navegador no permite entrar con huella.');return}
+ if(b)cargando(b,true);
+ llamar(adm?'adminPkOpciones':'clientePkOpciones',adm?{s:AS}:{t:T}).then(function(o){if(!o.ok){fin(o.error);return}
+  return navigator.credentials.create({publicKey:{challenge:pkDec(o.reto),rp:o.rp,user:{id:pkDec(o.user.id),name:o.user.name,displayName:o.user.displayName},pubKeyCredParams:[{type:'public-key',alg:-7}],authenticatorSelection:{authenticatorAttachment:'platform',residentKey:'required',requireResidentKey:true,userVerification:'required'},timeout:60000,attestation:'none'}}).then(function(c){
+   var r=c.response;if(!r.getPublicKey){fin('Actualiza tu navegador para usar la huella.');return}
+   var d={id:c.id,clientData:pkEnc(r.clientDataJSON),authData:pkEnc(r.getAuthenticatorData()),llave:pkEnc(r.getPublicKey()),alg:r.getPublicKeyAlgorithm(),equipo:pkEquipo()};
+   if(adm)d.s=AS;else d.t=T;
+   return llamar(adm?'adminPkGuardar':'clientePkGuardar',d).then(function(x){fin(x.ok?x.mensaje:x.error,x.ok)})})
+ }).catch(function(e){fin(pkError(e))})}
+function pkEntrar(modo){var adm=modo=='admin',b=$(adm?'bPkA':'bPkC'),m=adm?'msgAL':'msgE';msg(m,'');
+ if(!pkPosible()){msg(m,'Este navegador no permite entrar con huella.');return}
+ cargando(b,true);
+ llamar('pkRetoEntrar',{}).then(function(o){if(!o.ok){cargando(b,false);msg(m,o.error);return}
+  return navigator.credentials.get({publicKey:{challenge:pkDec(o.reto),rpId:o.rp,userVerification:'required',timeout:60000}}).then(function(c){var r=c.response;
+   return llamar('pkEntrar',{id:c.id,clientData:pkEnc(r.clientDataJSON),authData:pkEnc(r.authenticatorData),firma:pkEnc(r.signature)}).then(function(x){cargando(b,false);
+    if(!x.ok){msg(m,x.error);return}
+    if(x.admin){if(!adm){msg(m,'Esa huella es del administrador. Entra desde el panel.');return}AS=x.s;$('aClave').value='';$('aLogin').className='oculto';$('aApp').className='';cargar();return}
+    if(adm){msg(m,'Esa huella es de una libreta de cliente, no del administrador.');return}
+    guardarLS('taita_t',x.t);guardarLS('taita_huella','1');if(P.p=='regalo'&&P.c){reclamarAqui();return}abrirLibreta(x.t,false)})})
+ }).catch(function(e){cargando(b,false);msg(m,pkError(e))})}
+function aHuellaPintar(){var e=$('hfA');if(!e)return;var n=DAT&&DAT.huellas||0;
+ e.innerHTML=(n?'<p class="msg ok" style="display:block">✔ '+n+' celular'+(n==1?'':'es')+' registrado'+(n==1?'':'s')+'. En la pantalla de entrada toca "Entrar con huella o cara".</p>':'<p class="hint">Entra al panel con la huella o la cara de tu celular, sin escribir clave. Tu huella nunca sale de tu celular. La clave queda como respaldo.</p>')+
+  (pkPosible()?'<button class="btn peq" id="bHfA" onclick="pkRegistrar(\'admin\')">Registrar la huella de este celular</button>':'<p class="hint">Ábrelo desde tu celular para registrar la huella.</p>')+
+  (n?'<button class="btn sec peq" onclick="if(confirmarQuitar(this))accion(\'adminPkBorrar\',{})">Borrar todas las huellas</button>':'')}
+(function(){if(pkPosible()){var a=$('bPkA'),c=$('bPkC');if(a)a.className='btn sec pkBtn';if(c)c.className='btn sec pkBtn'}})();
+
 /* ===== verificación en 2 pasos (Google Authenticator) ===== */
 function aTotpPintar(){var e=$('tf');if(!e||$('tfQr'))return;
  e.innerHTML=DAT&&DAT.totp?'<p class="msg ok" style="display:block">✔ Activa. Para entrar se pide tu clave y el código de Google Authenticator.</p><label for="tfOff">Para desactivarla, escribe el código actual</label><input id="tfOff" inputmode="numeric" maxlength="6"><button class="btn sec peq" onclick="accion(\'adminTotpDesactivar\',{codigo:$(\'tfOff\').value})">Desactivar</button>'
@@ -1593,7 +1637,7 @@ function activarAvisos(modo){var b=$(modo=='admin'?'bAvA':'bAv');
  }).catch(function(e){fin('No se pudo activar los avisos. Revisa tu conexión e intenta de nuevo.')})}
 
 /* ===== actualización casi en vivo: si publicamos una versión nueva, el celular la carga solo ===== */
-var APP_VER='1796052400';
+var APP_VER='1796053237';
 function revisarVersion(){if(CONFIG.gas||APP_VER.indexOf('@')==0||APP_VER.indexOf('%')==0)return;
  fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(!v||v==APP_VER)return;
   var ocupado=($('hoja')&&$('hoja').className.indexOf(' on')>=0)||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
