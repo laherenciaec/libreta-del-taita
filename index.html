@@ -776,6 +776,7 @@ textarea:focus{outline:none;box-shadow:var(--in),0 0 0 3px rgba(186,130,74,.35)}
     <div id="crear" class="oculto"><p>Primera vez: crea tu clave de administrador (mínimo 8 caracteres). Solo tú la debes saber.</p></div>
     <label for="aClave">Clave de administrador</label><div class="pw"><input id="aClave" type="password" autocomplete="current-password"></div>
     <div id="crear2" class="oculto"><label for="aClave2">Repite la clave</label><div class="pw"><input id="aClave2" type="password"></div></div>
+    <div id="aCodBox" class="oculto"><label for="aCod">Código de Google Authenticator</label><input id="aCod" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="6 números que cambian cada 30 segundos" onkeydown="if(event.key=='Enter')aEntrar()"></div>
     <div id="msgAL" class="msg"></div>
     <button class="btn" id="bAL" onclick="aEntrar()">Entrar</button>
     <p style="text-align:center;margin:12px 0 0"><a href="#" id="lOlv" onclick="aOlvido();return false">¿Olvidaste tu clave?</a></p>
@@ -784,6 +785,7 @@ textarea:focus{outline:none;box-shadow:var(--in),0 0 0 3px rgba(186,130,74,.35)}
      <button class="btn sec" id="bRec1" onclick="aPedirCodigo()">Enviarme el código</button>
      <div id="aRec2" class="oculto">
       <label for="rCod">Código del correo</label><input id="rCod" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="6 números">
+      <div id="rTotpBox" class="oculto"><label for="rTotp">Código de Google Authenticator</label><input id="rTotp" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="6 números"></div>
       <label for="rCla">Clave nueva (mínimo 8 caracteres)</label><div class="pw"><input id="rCla" type="password" autocomplete="new-password"></div>
       <label for="rCla2">Repite la clave nueva</label><div class="pw"><input id="rCla2" type="password" autocomplete="new-password"></div>
       <button class="btn" id="bRec2" onclick="aRestablecer()">Guardar clave nueva y entrar</button>
@@ -859,6 +861,8 @@ textarea:focus{outline:none;box-shadow:var(--in),0 0 0 3px rgba(186,130,74,.35)}
     <h2 style="margin-top:0">Cambiar mi clave</h2>
     <label>Clave actual</label><div class="pw"><input id="cA" type="password"></div><label>Clave nueva (mín. 8)</label><div class="pw"><input id="cN" type="password"></div>
     <button class="btn" onclick="accion('adminCambiarClave',{actual:$('cA').value,nueva:$('cN').value},function(){$('cA').value='';$('cN').value='';})">Cambiar clave</button>
+    <h2>Verificación en 2 pasos</h2>
+    <div id="tf"></div>
    </div>
   </div>
  </div>
@@ -1407,10 +1411,10 @@ function pReenviar(cel){llamar('reenviarBienvenida',{s:S,celular:cel}).then(func
 var AS=null, DAT=null, CREAR=false;
 function aIniciar(){
  todos('.menu button',function(b){b.onclick=function(){todos('.menu button',function(x){x.className=''});b.className='on';todos('.secA',function(x){x.className=x.className.replace(' on','')});$('s-'+b.dataset.s).className+=' on';msg('msgA','');if(b.dataset.s=='fotos')aFotos();if(b.dataset.s=='regalos')aRegalos();if(b.dataset.s=='insignias')aInsignias()}});
- llamar('adminEstado').then(function(r){if(r.ok&&!r.creada&&r.abierta){CREAR=true;$('crear').className='';$('crear2').className='';$('bAL').textContent='Crear clave y entrar'}else if(r.ok&&!r.creada){msg('msgAL','No hay clave de administrador. Ejecuta resetearClaveAdmin() en el editor de Apps Script.')}});
+ llamar('adminEstado').then(function(r){if(r.ok&&r.totp){$('aCodBox').className='';$('rTotpBox').className=''}if(r.ok&&!r.creada&&r.abierta){CREAR=true;$('crear').className='';$('crear2').className='';$('bAL').textContent='Crear clave y entrar'}else if(r.ok&&!r.creada){msg('msgAL','No hay clave de administrador. Ejecuta resetearClaveAdmin() en el editor de Apps Script.')}});
 }
 function aEntrar(){var b=$('bAL');msg('msgAL','');if(CREAR&&$('aClave').value!==$('aClave2').value){msg('msgAL','Las claves no coinciden.');return}
- cargando(b,true);llamar(CREAR?'adminCrear':'adminLogin',{clave:$('aClave').value}).then(function(r){cargando(b,false);if(!r.ok){msg('msgAL',r.error);return}AS=r.s;$('aClave').value='';$('aLogin').className='oculto';$('aApp').className='';cargar()})}
+ cargando(b,true);llamar(CREAR?'adminCrear':'adminLogin',{clave:$('aClave').value,codigo:$('aCod').value}).then(function(r){cargando(b,false);if(!r.ok){if(r.necesitaCodigo){$('aCodBox').className='';$('rTotpBox').className='';$('aCod').value='';$('aCod').focus()}msg('msgAL',r.error);return}AS=r.s;$('aClave').value='';$('aCod').value='';$('aLogin').className='oculto';$('aApp').className='';cargar()})}
 function chk(r){if(r&&r.sesion){AS=null;$('aLogin').className='';$('aApp').className='oculto';CREAR=false;$('crear').className='oculto';$('crear2').className='oculto';$('bAL').textContent='Entrar';msg('msgAL',r.error);return false}return true}
 function accion(a,d,despues){d.s=AS;msg('msgA','');llamar(a,d).then(function(r){if(!chk(r))return;msg('msgA',r.ok?(r.mensaje||'Listo.'):r.error,r.ok?'ok':'err');arriba();if(r.ok){if(despues)despues(r);cargar()}})}
 function cargar(){llamar('adminDatos',{s:AS}).then(function(r){if(!chk(r))return;if(!r.ok){msg('msgA',r.error);return}DAT=r;aPintar()})}
@@ -1423,7 +1427,7 @@ function aPintar(){var s=DAT.stats,A=DAT.ajustes;
   '<button onclick="var c=document.getElementById(\'nc'+p.id+'\');c.style.display=c.style.display==\'block\'?\'none\':\'block\'">Clave</button> <button onclick="accion(\'adminTrabajador\',{op:\'activar\',id:\''+p.id+'\'})">'+(p.activo?'Desactivar':'Activar')+'</button></span></div>'+
   '<div id="nc'+p.id+'" style="display:none"><div class="pw"><input id="ncv'+p.id+'" type="password" inputmode="numeric" maxlength="8" placeholder="Clave nueva (4 a 8 números)" autocomplete="off"></div><button class="btn peq" onclick="accion(\'adminTrabajador\',{op:\'clave\',id:\''+p.id+'\',clave:document.getElementById(\'ncv'+p.id+'\').value})">Guardar clave</button></div>'}).join(''):'<p>Aún no hay trabajadores.</p>';
  ojos();
- $('uReg').textContent=DAT.url;$('uPer').textContent=urlDe(DAT.url,'p=personal');$('uAdm').textContent=urlDe(DAT.url,'p=admin');$('ver').textContent='Versión '+DAT.version}
+ $('uReg').textContent=DAT.url;$('uPer').textContent=urlDe(DAT.url,'p=personal');$('uAdm').textContent=urlDe(DAT.url,'p=admin');$('ver').textContent='Versión '+DAT.version;aTotpPintar()}
 function urlDe(u,q){return u+(u.indexOf('?')<0?'?':'&')+q}
 function pct(){var m=Number(String($('margen_por_10').value).replace(',','.')),c=Number(String($('costo_pct').value).replace(',','.'))/100,A=DAT.ajustes;
  [1,2,3].forEach(function(n){var v=Number(String($('valor_n'+n).value).replace(',','.')),s=A['sellos_n'+n],g=s*m,costo=v*c;
@@ -1549,12 +1553,21 @@ function pEnlace(cel){llamar('staffEnlace',{s:S,celular:cel}).then(function(r){i
 
 
 
+
+/* ===== verificación en 2 pasos (Google Authenticator) ===== */
+function aTotpPintar(){var e=$('tf');if(!e||$('tfQr'))return;
+ e.innerHTML=DAT&&DAT.totp?'<p class="msg ok" style="display:block">✔ Activa. Para entrar se pide tu clave y el código de Google Authenticator.</p><label for="tfOff">Para desactivarla, escribe el código actual</label><input id="tfOff" inputmode="numeric" maxlength="6"><button class="btn sec peq" onclick="accion(\'adminTotpDesactivar\',{codigo:$(\'tfOff\').value})">Desactivar</button>'
+ :'<p class="hint">La opción más segura y gratis: además de tu clave, para entrar se pide un código de 6 números que <b>cambia cada 30 segundos</b> en la app <b>Google Authenticator</b> de tu celular. Aunque alguien sepa tu clave, sin tu celular no entra.</p><button class="btn peq" onclick="aTotpIniciar(this)">Activar verificación en 2 pasos</button>'}
+function aTotpIniciar(b){cargando(b,true);llamar('adminTotpIniciar',{s:AS}).then(function(r){cargando(b,false);if(!chk(r))return;if(!r.ok){msg('msgA',r.error);arriba();return}
+ $('tf').innerHTML='<ol class="hint" style="padding-left:18px"><li>Instala <b>Google Authenticator</b> en tu celular (gratis, Play Store o App Store).</li><li>Toca <b>+</b> › <b>Escanear un código QR</b> y escanea este código.</li><li>Escribe abajo el código de 6 números que aparece.</li></ol><div id="tfQr" style="background:#fff;padding:12px;border-radius:16px;width:max-content;margin:8px auto"></div><p class="hint" style="text-align:center">¿No puedes escanear? Escribe esta clave en la app:<br><b style="letter-spacing:1px;user-select:all">'+h(r.secreto)+'</b></p><label for="tfCod">Código de la app</label><input id="tfCod" inputmode="numeric" maxlength="6"><button class="btn" onclick="accion(\'adminTotpActivar\',{codigo:$(\'tfCod\').value},function(){$(\'tf\').innerHTML=\'\'})">Confirmar y activar</button>';
+ cargarJS('https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js').then(function(){var q=qrcode(0,'M');q.addData(r.uri);q.make();$('tfQr').innerHTML=q.createSvgTag({cellSize:5,margin:2})}).catch(function(){$('tfQr').textContent='No se pudo dibujar el QR: usa la clave de abajo.'})})}
+
 /* ===== recuperar la clave del administrador con un código al correo ===== */
 function aOlvido(){$('aRec').className='';$('lOlv').style.display='none'}
 function aPedirCodigo(){var b=$('bRec1');msg('msgRec','');cargando(b,true);llamar('adminRecuperar',{}).then(function(r){cargando(b,false);if(!r.ok){msg('msgRec',r.error);return}msg('msgRec',r.mensaje,'ok');b.textContent='Enviar otro código';$('aRec2').className='';$('rCod').focus()})}
 function aRestablecer(){var b=$('bRec2');msg('msgRec','');if($('rCla').value!==$('rCla2').value){msg('msgRec','Las claves no coinciden.');return}
- cargando(b,true);llamar('adminRestablecer',{codigo:$('rCod').value,clave:$('rCla').value}).then(function(r){cargando(b,false);if(!r.ok){msg('msgRec',r.error);return}
-  AS=r.s;['rCod','rCla','rCla2','aClave'].forEach(function(k){$(k).value=''});$('aRec').className='oculto';$('lOlv').style.display='';$('aLogin').className='oculto';$('aApp').className='';cargar();setTimeout(function(){msg('msgA',r.mensaje,'ok')},800)})}
+ cargando(b,true);llamar('adminRestablecer',{codigo:$('rCod').value,clave:$('rCla').value,totp:$('rTotp').value}).then(function(r){cargando(b,false);if(!r.ok){msg('msgRec',r.error);return}
+  AS=r.s;['rCod','rCla','rCla2','aClave','rTotp','aCod'].forEach(function(k){$(k).value=''});$('aRec').className='oculto';$('lOlv').style.display='';$('aLogin').className='oculto';$('aApp').className='';cargar();setTimeout(function(){msg('msgA',r.mensaje,'ok')},800)})}
 
 /* ===== avisos en el celular (Firebase Cloud Messaging, gratis) ===== */
 var FCM={apiKey:"AIzaSyC8CgpL-Y6g9VX5tI0A9aex-HNuMsYcZQQ",authDomain:"libreta-del-taita.firebaseapp.com",projectId:"libreta-del-taita",storageBucket:"libreta-del-taita.firebasestorage.app",messagingSenderId:"922197026297",appId:"1:922197026297:web:ab2379afcf170502400928"};
@@ -1580,7 +1593,7 @@ function activarAvisos(modo){var b=$(modo=='admin'?'bAvA':'bAv');
  }).catch(function(e){fin('No se pudo activar los avisos. Revisa tu conexión e intenta de nuevo.')})}
 
 /* ===== actualización casi en vivo: si publicamos una versión nueva, el celular la carga solo ===== */
-var APP_VER='1796051393';
+var APP_VER='1796052400';
 function revisarVersion(){if(CONFIG.gas||APP_VER.indexOf('@')==0||APP_VER.indexOf('%')==0)return;
  fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(!v||v==APP_VER)return;
   var ocupado=($('hoja')&&$('hoja').className.indexOf(' on')>=0)||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
