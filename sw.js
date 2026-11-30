@@ -13,7 +13,7 @@ self.addEventListener('push', function (e) {
   var d = {};
   try { var j = e.data ? e.data.json() : {}; d = j.data || (j.notification ? { titulo: j.notification.title, cuerpo: j.notification.body } : j); } catch (x) { d = { cuerpo: e.data ? e.data.text() : '' }; }
   var titulo = d.titulo || 'La Herencia', url = d.url || self.registration.scope;
-  e.waitUntil(self.registration.showNotification(titulo, { body: d.cuerpo || '', icon: 'icon-192-v3.png', badge: 'icon-192-v3.png', data: { url: url }, tag: 'lh-' + titulo.slice(0, 20) }));
+  e.waitUntil(self.registration.showNotification(titulo, { body: d.cuerpo || '', icon: 'icon-192-v4.png', badge: 'icon-192-v4.png', data: { url: url }, tag: 'lh-' + titulo.slice(0, 20) }));
 });
 self.addEventListener('notificationclick', function (e) {
   e.notification.close();
