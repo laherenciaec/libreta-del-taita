@@ -591,6 +591,8 @@ textarea:focus{outline:none;box-shadow:var(--in),0 0 0 3px rgba(186,130,74,.35)}
 .car>div{flex:0 0 42%;scroll-snap-align:start}
 .fconc .pz>div{color:var(--tx)}
 
+.menu4{display:grid;grid-template-columns:1fr 1fr;gap:8px}.menu4 button{padding:12px 8px}
+.secA.on+.secA.on{margin-top:14px}
 </style></head><body>
 
 <div id="v-carga" class="carga"><span class="spin"></span>Abriendo tu libreta…</div>
@@ -653,7 +655,7 @@ textarea:focus{outline:none;box-shadow:var(--in),0 0 0 3px rgba(186,130,74,.35)}
    <h1 id="lt">¡Listo!</h1>
    <p id="lp"></p>
    <div class="card"><p style="margin:0"><b>Revisa tu correo</b> (también la carpeta de spam o promociones) y toca <b>"Confirmar mi correo"</b> para abrir tu libreta.</p></div>
-   <p>En tu próxima factura de <span class="mn">$10</span> o más, comparte tu número de celular en caja. <b>Esa primera visita vale doble.</b></p>
+   <p>En tu próxima factura de <span class="mn">$10</span> o más, da tu número de celular al facturar. <b>Esa primera visita vale doble.</b></p>
   </div>
   <div class="pie">La Herencia · Sucre entre Juan de Salinas y José Félix, Loja<br>099 746 6476 · 096 850 3419 · Lunes a sábado 9:00–22:00<br>🔒 Nunca te pediremos claves, datos bancarios ni pagos por mensaje.</div>
  </div>
@@ -828,27 +830,27 @@ textarea:focus{outline:none;box-shadow:var(--in),0 0 0 3px rgba(186,130,74,.35)}
    <div id="instP" class="card instalar oculto"><img src="icon-192-personal-v4.png" alt=""><div><b>Instala la app del personal</b><span>Un ícono en el celular del local para abrir esta pantalla en un toque.</span><div class="ib"><button class="btn peq" onclick="if(!/\/personal\/$/.test(location.pathname)){location.href='personal/?p=personal';return}instalarApp()">Instalar</button></div></div></div>
   </div>
   <div id="pApp" class="oculto">
-   <div class="barra"><span>Atiende: <b id="yo"></b></span><span><a href="#" id="bPkPR" class="oculto" onclick="pkRegistrar('personal');return false">👆 Mi huella</a> &nbsp; <a href="#" onclick="pSalir();return false">Salir</a></span></div>
+   <div class="barra"><span>Atiende: <b id="yo"></b></span><span><a href="#" id="bPkPR" class="oculto" onclick="pkRegistrar('personal');return false">👆 Mi huella</a> &nbsp; <a href="#" id="bInstPR" onclick="if(!/\/personal\/$/.test(location.pathname)){location.href='personal/?p=personal';return false}instalarApp();return false">📲 Instalar</a> &nbsp; <a href="#" onclick="pSalir();return false">Salir</a></span></div>
    <div id="msgHP" class="msg"></div>
-   <div class="tabs" style="margin-top:12px"><button id="tS" class="on" onclick="pTab('S')">Sumar sello</button><button id="tC" onclick="pTab('C')">Canjear</button><button id="tR" onclick="pTab('R')">Regalo</button><button id="tN" onclick="pTab('N')">Nuevo</button></div>
+   <div class="tabs" style="margin-top:12px"><button id="tS" class="on" onclick="pTab('S')">Atender cliente</button><button id="tN" onclick="pTab('N')">Registrar cliente</button></div>
    <div id="pS" class="card">
+    <div class="hint" style="margin-top:0;background:#dfe7d2;border-radius:12px;padding:8px 10px;color:#3f4d2e">🧾 Los sellos se suman <b>solos</b> cuando el cliente da su celular al facturar. Aquí solo atiendes premios, gift cards y cumpleaños.</div>
     <label for="sCel">Celular del cliente</label><input id="sCel" inputmode="numeric" placeholder="09xxxxxxxx" maxlength="13" onblur="pBuscar()">
     <div id="sCli" class="cli"></div>
-    <label for="sFac">N.º de factura</label><input id="sFac" inputmode="numeric" placeholder="Ej. 12345">
-    <div class="hint">El número secuencial (los últimos dígitos). Cada factura suma una sola vez.</div>
-    <label for="sMon">Monto de la factura ($)</label><input id="sMon" inputmode="decimal" placeholder="Ej. 18,50">
-    <div class="hint">Si usó gift card, escribe lo que pagó después del descuento.</div>
-    <div id="msgS" class="msg"></div>
-    <button class="btn" id="bS" onclick="pSumar()">Sumar sello</button>
-    <div id="rS" class="res"></div>
-   </div>
-   <div id="pC" class="card oculto">
-    <label for="cCel">Celular del cliente</label><input id="cCel" inputmode="numeric" placeholder="09xxxxxxxx" maxlength="13">
-    <label for="cCod">Código de la gift card</label><input id="cCod" placeholder="Ej. 7KX4-M9PQ" maxlength="10" style="text-transform:uppercase;letter-spacing:2px;font-weight:700">
+    <h3 style="margin:16px 0 4px">Canjear premio o gift card</h3>
+    <label for="cCod">Código que muestra el cliente</label><input id="cCod" placeholder="Ej. 7KX4-M9PQ" maxlength="10" style="text-transform:uppercase;letter-spacing:2px;font-weight:700">
     <label for="cFac">N.º de factura</label><input id="cFac" inputmode="numeric" placeholder="Ej. 12345">
     <div id="msgC" class="msg"></div>
     <button class="btn cobre" id="bC" onclick="pCanjear()">Validar y canjear</button>
     <div id="rC" class="res"></div>
+    <details style="margin-top:14px"><summary>Sello manual (solo si la factura no sumó el sello)</summary>
+     <p class="hint">Úsalo solo si la facturación falló. Se avisa al administrador.</p>
+     <label for="sFac">N.º de factura</label><input id="sFac" inputmode="numeric" placeholder="Ej. 12345">
+     <label for="sMon">Monto de la factura ($)</label><input id="sMon" inputmode="decimal" placeholder="Ej. 18,50">
+     <div id="msgS" class="msg"></div>
+     <button class="btn sec" id="bS" onclick="pSumar()">Sumar sello manual</button>
+     <div id="rS" class="res"></div>
+    </details>
    </div>
    <div id="pN" class="card oculto">
     <p class="hint" style="margin-top:0">Para clientes que no pueden registrarse solos (por ejemplo, adultos mayores). El correo es opcional.</p>
@@ -861,16 +863,8 @@ textarea:focus{outline:none;box-shadow:var(--in),0 0 0 3px rgba(186,130,74,.35)}
     <div id="msgPN" class="msg"></div>
     <button class="btn" id="bPN" onclick="pNuevo()">Registrar cliente</button>
    </div>
-   <div id="pR" class="card oculto">
-    <p class="hint" style="margin-top:0">Cuando un cliente paga en efectivo una gift card de regalo, escribe el código de pedido que le aparece en su libreta.</p>
-    <label for="rPed">Código de pedido</label><input id="rPed" placeholder="Ej. P-4K7Q" maxlength="7" style="text-transform:uppercase;letter-spacing:2px;font-weight:700" onblur="pRegalo(false)">
-    <div id="rInfo" class="cli"></div>
-    <label for="rFac">N.º de factura o recibo del pago</label><input id="rFac" inputmode="numeric" placeholder="Ej. 12345">
-    <div id="msgPR" class="msg"></div>
-    <button class="btn" id="bPR" onclick="pRegalo(true)">Confirmar pago en efectivo</button>
-   </div>
-   <p class="hint" style="text-align:center">Para usar una gift card de regalo, ve a <b>Canjear</b> con el celular de quien la recibió y el código: si aún no la activó, se activa sola.</p>
-   <p class="hint" style="text-align:center">¿Cliente nuevo? Que escanee el QR de la mesa (o <a id="lReg" target="_blank">ábrelo aquí</a>), o regístralo tú en la pestaña <b>Nuevo</b>.<br>Si se cae el internet, carga el sello más tarde el MISMO día con el n.º de factura.</p>
+   <p class="hint" style="text-align:center">Para usar una gift card de regalo: escribe el celular de quien la recibió y su código en <b>Canjear</b>. Si aún no la activó, se activa sola.</p>
+   <p class="hint" style="text-align:center">¿Cliente nuevo? Que escanee el QR de la mesa (o <a id="lReg" target="_blank">ábrelo aquí</a>), o regístralo tú en <b>Registrar cliente</b>.<br>Los pagos de regalos en efectivo los confirma el administrador.</p>
   </div>
  </div>
 </div>
@@ -906,9 +900,14 @@ textarea:focus{outline:none;box-shadow:var(--in),0 0 0 3px rgba(186,130,74,.35)}
   </div>
   <div id="aApp" class="oculto">
    <div class="barra"><span>Panel del administrador</span><a href="#" onclick="location.reload();return false">Salir</a></div>
-   <div class="menu"><button data-s="inicio" class="on">Inicio</button><button data-s="premios">Premios</button><button data-s="personal">Trabajadores</button><button data-s="clientes">Clientes</button><button data-s="fotos">Fotos</button><button data-s="regalos">Regalos</button><button data-s="insignias">Sorpresas</button><button data-s="enlaces">Enlaces</button><button data-s="clave">Mi clave</button></div>
+   <div class="menu menu4"><button data-s="inicio" class="on">🏠 Inicio</button><button data-s="clientes,premios,insignias">👥 Clientes y premios</button><button data-s="fotos,regalos">📸 Fotos y regalos</button><button data-s="personal,enlaces,clave">🔐 Ajustes y seguridad</button></div>
    <div id="msgA" class="msg"></div>
-   <div id="s-inicio" class="secA on"><div class="kpi" id="kpi"></div><button class="btn sec peq" onclick="accion('adminResumenAhora',{})">Enviarme el resumen semanal ahora</button><button class="btn sec peq" id="bAvA" onclick="activarAvisos('admin')">🔔 Avisarme en este celular</button><button class="btn sec peq" id="bInstA" onclick="if(!/\/admin\/$/.test(location.pathname)){location.href='admin/?p=admin';return}instalarApp()">📲 Instalar la app del administrador</button><p class="hint">Te llegan al celular los pendientes del día, los regalos por transferencia y las alertas del sistema.</p></div>
+   <div id="s-inicio" class="secA on"><div class="kpi" id="kpi"></div><button class="btn sec peq" onclick="accion('adminResumenAhora',{})">Enviarme el resumen semanal ahora</button><button class="btn sec peq" id="bAvA" onclick="activarAvisos('admin')">🔔 Avisarme en este celular</button><button class="btn sec peq" id="bInstA" onclick="if(!/\/admin\/$/.test(location.pathname)){location.href='admin/?p=admin';return}instalarApp()">📲 Instalar la app del administrador</button><p class="hint">Te llegan al celular los pendientes del día, los regalos por transferencia y las alertas del sistema.</p>
+    <div class="card" style="margin-top:14px"><h2 style="margin-top:0">🧾 Factura de prueba</h2><p class="hint">Simula lo que hará el sistema de facturación: si el celular está registrado y la factura es de $10 o más, el sello se suma solo y le llega el aviso al cliente.</p>
+     <label for="fxCel">Celular del cliente</label><input id="fxCel" inputmode="numeric" placeholder="09xxxxxxxx" maxlength="13">
+     <label for="fxFac">N.º de factura</label><input id="fxFac" inputmode="numeric" placeholder="Ej. 12345">
+     <label for="fxMon">Monto ($)</label><input id="fxMon" inputmode="decimal" placeholder="Ej. 18,50">
+     <button class="btn" onclick="accion('adminSimularFactura',{celular:$('fxCel').value,factura:$('fxFac').value,monto:$('fxMon').value},function(){$('fxFac').value='';$('fxMon').value=''})">Enviar factura de prueba</button></div></div>
    <div id="s-premios" class="secA card">
     <h2 style="margin-top:0">Premios y reglas</h2>
     <p class="hint">Los cambios aplican a lo nuevo. Los códigos ya entregados mantienen su valor.</p>
@@ -1115,7 +1114,7 @@ function esIOS(){return /iphone|ipad|ipod/i.test(navigator.userAgent)||(navigato
 function mostrarInstalar(){var b=$('instalar'),l=$('instLink');if(CONFIG.gas||esApp())return;if(l)l.className='hint';if(!b)return;
  if(Date.now()-(+leerLS('taita_noinst')||0)<4*864e5)return;
  b.className='card instalar'}
-function noInstalar(){guardarLS('taita_noinst',String(Date.now()));$('instalar').className='card instalar oculto'}
+function noInstalar(){guardarLS('taita_noinst',String(Date.now()));$('instalar').className='card instalar oculto';mostrarAvisos();mostrarHuella()}
 function instalarApp(){
  if(DIFERIDO){DIFERIDO.prompt();DIFERIDO.userChoice.then(function(r){if(r&&r.outcome=='accepted'){guardarLS('taita_app','1');$('instalar').className='card instalar oculto'}DIFERIDO=null});return}
  if(!esIOS()){var wv=/; wv\)|instagram|fban|fbav|whatsapp|line\//i.test(navigator.userAgent);
@@ -1219,7 +1218,7 @@ function abrirLibreta(t,conf){
   pintarLibreta(true); cargarGaleria(); revisarNuevos(); guiaPrimeraVez();
   if(P.vf){ir('fotos');P.vf=''}
   if(conf) msg('msgL','¡Correo confirmado! Bienvenido a tu libreta.','ok');
-  else if(P.nuevo){P.nuevo=0;msg('msgL','¡Bienvenido! Esta es tu libreta. La próxima vez se abre sola en este celular. Al pagar tu primera cuenta de $10 o más, comparte tu número de celular en caja: esa visita vale doble.','ok')}
+  else if(P.nuevo){P.nuevo=0;msg('msgL','¡Bienvenido! Esta es tu libreta. La próxima vez se abre sola en este celular. Al pagar tu primera cuenta de $10 o más, da tu número de celular al facturar: esa visita vale doble.','ok')}
   mostrarInstalar(); mostrarAvisos(); mostrarHuella();
   setInterval(tic,1000);
   vivo('cliente');
@@ -1245,7 +1244,7 @@ function pintarLibreta(anim){
  if(sig){var fl=sig.s-s;$('pK').textContent='Te falta'+(fl==1?'':'n')+' '+fl+' sello'+(fl==1?'':'s')+' para';$('pV').innerHTML=dinero(sig.v)+' <span>de consumo</span>';var sigs=niv.filter(function(l){return l.s>sig.s});$('pM').textContent=(sig.n==3&&l3.bloqueado)?'y traer a 1 amigo':'Cada factura de '+dinero(L.minimo)+' o más = 1 sello'}
  else{$('pK').textContent='¡Libreta llena!';$('pV').innerHTML=dinero(niv[niv.length-1].v)+' <span>para ti</span>';$('pM').textContent='Úsalo cuando quieras'}
  if(L.vence){var urg=(L.vence-ahora())<3*864e5;$('reloj').innerHTML='<div class="clock'+(urg?' urg':'')+'"><div><span id="rd">0</span><small>DÍAS</small></div><div><span id="rh">0</span><small>HORAS</small></div><div><span id="rm">0</span><small>MIN</small></div><div><span id="rs">0</span><small>SEG</small></div></div><div class="relojtx">Tu reloj se reinicia con cada visita · ven antes del '+h(L.venceTxt)+'</div>'}
- else $('reloj').innerHTML=L.asegurado?'<div class="relojtx" style="margin-top:14px">Tu premio está asegurado. Con tu próximo sello arranca tu reloj de '+L.diasReloj+' días.</div>':(!s?'<div class="relojtx" style="margin-top:14px">Tu reloj empieza con tu primer sello: comparte tu número de celular en caja al pagar una cuenta de '+dinero(L.minimo)+' o más.</div>':'');
+ else $('reloj').innerHTML=L.asegurado?'<div class="relojtx" style="margin-top:14px">Tu premio está asegurado. Con tu próximo sello arranca tu reloj de '+L.diasReloj+' días.</div>':(!s?'<div class="relojtx" style="margin-top:14px">Tu reloj empieza con tu primer sello: da tu número de celular al facturar al pagar una cuenta de '+dinero(L.minimo)+' o más.</div>':'');
  // premio ganado
  if(L.ganado){$('nivelGanado').innerHTML='<div class="card ganado"><h2>¡Ganaste '+dinero(L.valorGanado)+' de consumo!</h2><p style="margin:0 0 4px">¿Lo usas ahora o sigues juntando para el siguiente premio?</p><button class="btn cobre" onclick="preguntar()">Usar mis '+dinero(L.valorGanado)+'</button><button class="btn sec peq" onclick="this.parentNode.style.display=\'none\'">Seguir juntando</button><div class="hint" style="text-align:center">Si sigues, este premio queda asegurado.</div></div>'}else $('nivelGanado').innerHTML='';
  $('codigos').innerHTML=L.codigos.map(function(k,i){return '<div class="gc"><img src="'+IMG_LOGO+'" style="width:70px;display:block;margin-bottom:10px;position:relative" alt=""><div class="v">'+dinero(k.valor)+'</div><div class="l">'+(k.regalo?'Regalo de '+h(k.regalo===true?'un amigo':k.regalo):'Gift card de consumo')+'</div>'+(k.bloqueado?'<div class="vv" style="color:#fff;font-weight:700">Bloqueada por intentos fallidos. Habla con el administrador.</div>':'<div class="cod">'+h(k.codigo)+'</div>')+'<div class="vv">Muéstrala en caja con tu celular.<br>Vence el '+h(k.venceTxt)+' · <b id="cc'+i+'"></b></div></div>'}).join('');
@@ -1505,7 +1504,7 @@ function pEntrar(){var b=$('bPL');msg('msgPL','');if(!$('quien').value){msg('msg
  llamar('staffLogin',{id:$('quien').value,clave:$('clave').value}).then(function(r){cargando(b,false);if(!r.ok){msg('msgPL',r.error);return}S=r.s;YO=r.nombre;guardarLS('taita_s',S);guardarLS('taita_n',YO);$('clave').value='';pVista()})}
 function pSalir(){llamar('staffSalir',{s:S});S=null;guardarLS('taita_s',null);pVista()}
 function pRev(r){if(r&&r.sesion){S=null;guardarLS('taita_s',null);pVista();msg('msgPL',r.error);return false}return true}
-function pTab(t){['S','C','R','N'].forEach(function(x){$('t'+x).className=t==x?'on':'';$('p'+x).className='card'+(t==x?'':' oculto')})}
+function pTab(t){['S','N'].forEach(function(x){$('t'+x).className=t==x?'on':'';$('p'+x).className='card'+(t==x?'':' oculto')})}
 function confirmarQuitar(b){if(b.dataset.ok)return true;b.dataset.ok=1;b.textContent='¿Seguro? Toca otra vez';return false}
 function ficha(c){var t='<b>'+h(c.nombre)+'</b> · '+c.sellos+' sellos'+(c.primera?' · <b>primera visita (vale doble)</b>':'');
  if(c.faltan)t+='<br>Le faltan <b>'+c.faltan.n+'</b> sello'+(c.faltan.n==1?'':'s')+' para '+dinero(c.faltan.v)+'.';
@@ -1518,14 +1517,14 @@ if(!c.confirmado&&!c.sinCorreo)t+='<br>⚠ No ha confirmado su correo. <a href="
 function pBuscar(){var cel=$('sCel').value;if(cel.replace(/\D/g,'').length<9){$('sCli').className='cli';return}
  llamar('buscarCliente',{s:S,celular:cel}).then(function(r){if(!pRev(r))return;var e=$('sCli');e.className='cli on';if(!r.ok){e.textContent=r.error;return}e.innerHTML=r.existe?ficha(r.cliente):'⚠ Este celular no está registrado. Que se registre con el QR de la mesa.'})}
 function pSumar(){var b=$('bS');msg('msgS','');$('rS').className='res';cargando(b,true);
- llamar('sumarSello',{s:S,celular:$('sCel').value,factura:$('sFac').value,monto:$('sMon').value}).then(function(r){cargando(b,false);if(!pRev(r))return;if(!r.ok){msg('msgS',r.error);return}
+ llamar('staffSelloManual',{s:S,celular:$('sCel').value,factura:$('sFac').value,monto:$('sMon').value}).then(function(r){cargando(b,false);if(!pRev(r))return;if(!r.ok){msg('msgS',r.error);return}
   var t='✔ Sello sumado'+(r.primera?' (primera visita: +2)':'')+'<b>'+h(r.mensaje)+'</b>';
   if(r.nivel)t+='<div style="margin-top:6px">¡Completó el nivel '+r.nivel+' ('+dinero(r.valorNivel)+')! Le llegará un correo para usarlo o seguir.</div>';
   if(r.lleno)t+='<div style="margin-top:6px">Su libreta está llena: que use su premio desde su libreta.</div>';
   if(r.compadre)t+='<div style="margin-top:6px">'+h(r.compadre)+' ganó un sello Compadre por invitarlo.</div>';
   $('rS').innerHTML=t;$('rS').className='res si';$('sCli').innerHTML=ficha(r.cliente);$('sFac').value='';$('sMon').value=''})}
 function pCanjear(){var b=$('bC');msg('msgC','');$('rC').className='res';cargando(b,true);
- llamar('canjear',{s:S,celular:$('cCel').value,codigo:$('cCod').value,factura:$('cFac').value}).then(function(r){cargando(b,false);if(!pRev(r))return;if(!r.ok){msg('msgC',r.error);return}
+ llamar('canjear',{s:S,celular:$('sCel').value,codigo:$('cCod').value,factura:$('cFac').value}).then(function(r){cargando(b,false);if(!pRev(r))return;if(!r.ok){msg('msgC',r.error);return}
   if(r.valido){$('rC').innerHTML='VÁLIDO<b>'+dinero(r.valor)+'</b>Aplica el descuento de '+dinero(r.valor)+' a '+h(r.nombre)+' en la factura.<div style="font-size:13px;margin-top:6px">Se usa completo, sin vuelto. Si paga '+dinero(r.minimo)+' o más después del descuento, súmale su sello con lo pagado.</div>';$('rC').className='res si';$('cCod').value='';$('cFac').value=''}
   else{$('rC').innerHTML='NO VÁLIDO<div style="margin-top:6px">'+h(r.motivo)+'</div>';$('rC').className='res no'}})}
 function pPostre(cel){var f=$('pFac').value;if(!f){msg('msgS','Escribe el n.º de factura de su compra.');return}llamar('entregarPostre',{s:S,celular:cel,factura:f}).then(function(r){if(!pRev(r))return;msg('msgS',r.ok?r.mensaje:r.error,r.ok?'ok':'err');if(r.ok)pBuscar()})}
@@ -1534,7 +1533,7 @@ function pReenviar(cel){llamar('reenviarBienvenida',{s:S,celular:cel}).then(func
 /* ===== ADMINISTRADOR ===== */
 var AS=null, DAT=null, CREAR=false;
 function aIniciar(){
- todos('.menu button',function(b){b.onclick=function(){todos('.menu button',function(x){x.className=''});b.className='on';todos('.secA',function(x){x.className=x.className.replace(' on','')});$('s-'+b.dataset.s).className+=' on';msg('msgA','');if(b.dataset.s=='fotos')aFotos();if(b.dataset.s=='regalos')aRegalos();if(b.dataset.s=='insignias')aInsignias()}});
+ todos('.menu button',function(b){b.onclick=function(){todos('.menu button',function(x){x.className=''});b.className='on';todos('.secA',function(x){x.className=x.className.replace(' on','')});var G=b.dataset.s.split(',');G.forEach(function(k){$('s-'+k).className+=' on'});msg('msgA','');if(G.indexOf('fotos')>=0)aFotos();if(G.indexOf('regalos')>=0)aRegalos();if(G.indexOf('insignias')>=0)aInsignias()}});
  llamar('adminEstado').then(function(r){if(r.ok&&r.totp){$('aCodBox').className='';$('rTotpBox').className=''}if(r.ok&&!r.creada&&r.abierta){CREAR=true;$('crear').className='';$('crear2').className='';$('bAL').textContent='Crear clave y entrar'}else if(r.ok&&!r.creada){msg('msgAL','No hay clave de administrador. Ejecuta resetearClaveAdmin() en el editor de Apps Script.')}});
 }
 function aEntrar(){var b=$('bAL');msg('msgAL','');if(CREAR&&$('aClave').value!==$('aClave2').value){msg('msgAL','Las claves no coinciden.');return}
@@ -1685,7 +1684,7 @@ function pkDec(s){s=String(s).replace(/-/g,'+').replace(/_/g,'/');while(s.length
 function pkEnc(buf){var u=new Uint8Array(buf),s='';for(var i=0;i<u.length;i++)s+=String.fromCharCode(u[i]);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 function pkEquipo(){var u=navigator.userAgent;return /iPhone/.test(u)?'iPhone':/iPad/.test(u)?'iPad':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':'Otro'}
 function pkError(e){var n=e&&e.name;return n=='NotAllowedError'?'Se canceló o no se confirmó la huella. Intenta de nuevo.':n=='InvalidStateError'?'Este celular ya tiene la huella activada.':n=='NotSupportedError'?'Este celular no permite entrar con huella o cara.':'No se pudo usar la huella. Intenta de nuevo.'}
-function mostrarHuella(){var b=$('huellaC');if(!b)return;if(!pkPosible()||leerLS('taita_huella')=='1'||Number(leerLS('taita_huella_no')||0)>Date.now())return;
+function mostrarHuella(){var b=$('huellaC');if(!b)return;if(visibleT('instalar')||visibleT('avisos'))return;if(!pkPosible()||leerLS('taita_huella')=='1'||Number(leerLS('taita_huella_no')||0)>Date.now())return;
  PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable().then(function(ok){if(ok)b.className='card instalar'}).catch(function(){})}
 function noHuella(){guardarLS('taita_huella_no',String(Date.now()+14*864e5));$('huellaC').className='card instalar oculto'}
 function pkRegistrar(modo){if(modo=='personal')return pkRegistrarP();var adm=modo=='admin',b=$(adm?'bHfA':'bHc');
@@ -1724,7 +1723,7 @@ function pkRegistrarP(){var m='msgHP';msg(m,'');if(!pkPosible()){msg(m,'Este nav
   return navigator.credentials.create({publicKey:{challenge:pkDec(o.reto),rp:o.rp,user:{id:pkDec(o.user.id),name:o.user.name,displayName:o.user.displayName},pubKeyCredParams:[{type:'public-key',alg:-7}],authenticatorSelection:{authenticatorAttachment:'platform',residentKey:'required',requireResidentKey:true,userVerification:'required'},timeout:60000,attestation:'none'}}).then(function(c){var r=c.response;
    return llamar('staffPkGuardar',{s:S,id:c.id,clientData:pkEnc(r.clientDataJSON),authData:pkEnc(r.getAuthenticatorData()),llave:pkEnc(r.getPublicKey()),alg:r.getPublicKeyAlgorithm(),equipo:pkEquipo()}).then(function(x){if(!pRev(x))return;msg(m,x.ok?x.mensaje:x.error,x.ok?'ok':'err')})})
  }).catch(function(e){msg(m,pkError(e))})}
-(function(){var pp=pkPosible();var a=$('bPkP'),b=$('bPkPR');if(pp&&a)a.className='btn sec pkBtn';if(pp&&b)b.className='';var i=$('instP');if(i&&!CONFIG.gas&&!esApp())i.className='card instalar'})();
+(function(){var pp=pkPosible();var a=$('bPkP'),b=$('bPkPR');if(pp&&a)a.className='btn sec pkBtn';if(pp&&b)b.className='';var i=$('instP');if(i&&!CONFIG.gas&&!esApp())i.className='card instalar';var ip=$('bInstPR');if(ip&&(CONFIG.gas||esApp()))ip.className='oculto'})();
 
 /* ===== verificación en 2 pasos (Google Authenticator) ===== */
 function aTotpPintar(){var e=$('tf');if(!e||$('tfQr'))return;
@@ -1745,11 +1744,12 @@ function aRestablecer(){var b=$('bRec2');msg('msgRec','');if($('rCla').value!==$
 var FCM={apiKey:"AIzaSyC8CgpL-Y6g9VX5tI0A9aex-HNuMsYcZQQ",authDomain:"libreta-del-taita.firebaseapp.com",projectId:"libreta-del-taita",storageBucket:"libreta-del-taita.firebasestorage.app",messagingSenderId:"922197026297",appId:"1:922197026297:web:ab2379afcf170502400928"};
 var FCM_VAPID='BEyeesSG7h1AUMU-DtSFtiPQfyufueyxvn0BESHtHxGXudnrizZSyK5s27_Pr2pJSVGabcbU4hXs5zY7yBObjsY';
 function avisosPosibles(){return !CONFIG.gas&&'serviceWorker' in navigator&&'Notification' in window&&'PushManager' in window}
-function mostrarAvisos(){var b=$('avisos');if(!b)return;
+function visibleT(id){var e=$(id);return e&&e.className.indexOf('oculto')<0}
+function mostrarAvisos(){var b=$('avisos');if(!b)return;if(visibleT('instalar'))return;
  if(esIOS()&&!esApp()){b.className='card instalar oculto';return} // en iPhone primero hay que instalar la app
  if(!avisosPosibles()||Notification.permission=='denied'||leerLS('taita_avisos')=='1'||Number(leerLS('taita_avisos_no')||0)>Date.now())return;
  b.className='card instalar'}
-function noAvisos(){guardarLS('taita_avisos_no',String(Date.now()+7*864e5));$('avisos').className='card instalar oculto'}
+function noAvisos(){guardarLS('taita_avisos_no',String(Date.now()+7*864e5));$('avisos').className='card instalar oculto';mostrarHuella()}
 function cargarJS(u){return new Promise(function(ok,no){var s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
 function activarAvisos(modo){var b=$(modo=='admin'?'bAvA':'bAv');
  var fin=function(t,okk){if(b)cargando(b,false);if(modo=='admin'){msg('msgA',t,okk?'ok':'err');arriba()}else{$('avTxt').textContent=t;if(okk){guardarLS('taita_avisos','1');setTimeout(function(){$('avisos').className='card instalar oculto'},4000)}}};
@@ -1765,7 +1765,7 @@ function activarAvisos(modo){var b=$(modo=='admin'?'bAvA':'bAv');
  }).catch(function(e){fin('No se pudo activar los avisos. Revisa tu conexión e intenta de nuevo.')})}
 
 /* ===== actualización casi en vivo: si publicamos una versión nueva, el celular la carga solo ===== */
-var APP_VER='1796071487';
+var APP_VER='1796072895';
 function revisarVersion(){if(CONFIG.gas||APP_VER.indexOf('@')==0||APP_VER.indexOf('%')==0)return;
  fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(!v||v==APP_VER)return;
   var ocupado=($('hoja')&&$('hoja').className.indexOf(' on')>=0)||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
@@ -1804,7 +1804,7 @@ function guiaDatos(){var n=(typeof L!='undefined'&&L&&L.niveles)?L.niveles.map(f
  var hayL=(typeof L!='undefined'&&L&&L.niveles),m=(hayL&&L.minimo)||MINR||10,d=(hayL&&L.diasReloj)||15;return {n:n,m:m,d:d,pf:(hayL&&L.premioFoto)||3,fs:(hayL&&L.fotos&&L.fotos.semana)||3,enL:!!hayL}}
 var NIVR=[[1,10,5],[2,20,12],[3,30,20]],MINR=10;
 function guiaPasos(){var g=guiaDatos();return [
- {i:'caja',t:'Al pagar, comparte tu celular',p:'Cada vez que tu cuenta en La Herencia sea de <b>'+dinero(g.m)+' o más</b>, comparte tu número de celular en caja y recibes <b>1 sello</b>.',x:'Tu primera visita vale <b>doble</b>: empiezas con 2 sellos.'},
+ {i:'caja',t:'Al pagar, comparte tu celular',p:'Cada vez que tu cuenta en La Herencia sea de <b>'+dinero(g.m)+' o más</b>, da tu número de celular al facturar y recibes <b>1 sello</b>.',x:'Tu primera visita vale <b>doble</b>: empiezas con 2 sellos.'},
  {i:'sello',t:'Junta sellos',p:'Tus sellos aparecen solitos aquí, en tu libreta. No necesitas tarjeta de papel ni descargar nada.',x:'Cada sello nuevo trae un juego corto de Loja. Es <b>opcional</b>, solo si te animas.'},
  {i:'regalo',t:'Gana dinero para consumir',p:'<div class="gNiv">'+g.n.map(function(l){return '<div><b>'+dinero(l[2])+'</b><span>'+l[1]+' sellos'+(l[0]==3?'<br>+ 1 amigo':'')+'</span></div>'}).join('')+'</div>',x:'Cuando llegues a un premio, lo pides aquí y te damos un <b>código</b> para usar en caja.'},
  {i:'reloj',t:'Vuelve antes de '+g.d+' días',p:'Cada visita reinicia tu reloj de <b>'+g.d+' días</b>. Si se acaba, bajas al último premio que alcanzaste (nunca lo pierdes).',x:'Te avisamos por correo antes de que se acabe.'},
