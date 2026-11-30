@@ -1037,8 +1037,8 @@ function arrancar(){
  ojos(); todos('[data-i]',function(s){s.innerHTML=ICO_UI[s.dataset.i]}); todos('[data-img]',function(i){i.src=i.dataset.img=='logo'?IMG_LOGO:IMG_TAITA});todos('[data-bg]',function(e){e.style.backgroundImage='url('+(e.dataset.bg=='plato'?IMG_PLATO:IMG_SALON)+')'});
  try{['icon','apple-touch-icon'].forEach(function(r){var l=document.createElement('link');l.rel=r;l.href=IMG_TAITA;document.head.appendChild(l)})}catch(e){}
  var p=P.p||'';
- if(p=='personal'){ver('personal');pVista();return}
- if(p=='admin'){ver('admin');aIniciar();return}
+ if(p=='personal'){ver('personal');pVista();vivo('personal');return}
+ if(p=='admin'){ver('admin');aIniciar();vivo('admin');return}
  if(p=='regalo'&&P.c){iniciarRegistro();verRegalo();return}
  if((p=='confirmar'||p=='libreta')&&P.t){abrirLibreta(P.t,p=='confirmar');return}
  if((p=='mi'||!p)&&leerLS('taita_t')){abrirLibreta(leerLS('taita_t'),false);return}
@@ -1093,7 +1093,7 @@ function abrirLibreta(t,conf){
   else if(P.nuevo){P.nuevo=0;msg('msgL','¡Bienvenido! Esta es tu libreta. La próxima vez se abre sola en este celular. Al pagar tu primera cuenta de $10 o más, comparte tu número de celular en caja: esa visita vale doble.','ok')}
   mostrarInstalar();
   setInterval(tic,1000);
-  setInterval(function(){llamar('libreta',{t:T}).then(function(r){if(r.ok&&$('hoja').className.indexOf(' on')<0&&!$('modalUsar')){var antes=L.totalSellos;L=r.libreta;desfase=Date.now()-L.ahora;pintarLibreta(r.libreta.totalSellos>antes);revisarNuevos()}})},120000);
+  vivo('cliente');
  });
 }
 var TIT={regalar:['Regala','un momento'],libreta:['Tu mesa','te espera'],historias:['Tus sellos','de Loja'],fotos:['La Foto','del mes'],invitar:['Hereda','tu mesa']};
@@ -1535,13 +1535,29 @@ function pEnlace(cel){llamar('staffEnlace',{s:S,celular:cel}).then(function(r){i
  window.open('https://wa.me/'+r.wa+'?text='+encodeURIComponent('Hola, le saluda La Herencia. Esta es su Libreta del Taita, donde puede ver sus sellos y premios: '+r.url+'\nGuárdela. Nunca le pediremos claves ni pagos por mensaje.'),'_blank')})}
 
 /* ===== actualización casi en vivo: si publicamos una versión nueva, el celular la carga solo ===== */
-var APP_VER='1795989901';
+var APP_VER='1796045254';
 function revisarVersion(){if(CONFIG.gas||APP_VER.indexOf('@')==0||APP_VER.indexOf('%')==0)return;
  fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(!v||v==APP_VER)return;
   var ocupado=($('hoja')&&$('hoja').className.indexOf(' on')>=0)||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
   if(!ocupado&&document.visibilityState=='visible'){location.reload();return}
   if(!$('nuevaVer')){var d=document.createElement('button');d.id='nuevaVer';d.className='nuevaver';d.textContent='Hay una versión nueva · Actualizar';d.onclick=function(){location.reload()};document.body.appendChild(d)}}).catch(function(){})}
-setInterval(revisarVersion,120000);
+setInterval(revisarVersion,60000);
+
+/* ===== en vivo: cada pantalla abierta pide los datos nuevos cada pocos segundos (solo si está a la vista y nadie está escribiendo) ===== */
+var VIVO={modo:'',ocupado:false,firma:{}};
+function vivoQuieto(){var a=document.activeElement;return document.visibilityState=='visible'&&!(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))&&!($('hoja')&&$('hoja').className.indexOf(' on')>=0)&&!$('modalUsar')}
+function vivoCambio(k,o){var f=JSON.stringify(o);if(VIVO.firma[k]===f)return false;VIVO.firma[k]=f;return true}
+function vivoTic(){if(VIVO.ocupado||!vivoQuieto())return;VIVO.ocupado=true;var fin=function(){VIVO.ocupado=false};
+ if(VIVO.modo=='cliente'&&T){llamar('libreta',{t:T}).then(function(r){fin();if(!r.ok||!vivoQuieto())return;var c=JSON.parse(JSON.stringify(r.libreta));delete c.ahora;
+   if(vivoCambio('lib',c)){var antes=L.totalSellos;L=r.libreta;desfase=Date.now()-L.ahora;pintarLibreta(L.totalSellos>antes);revisarNuevos()}else{desfase=Date.now()-r.libreta.ahora}});
+  if(TAB=='fotos')llamar('galeria',{t:T}).then(function(r){if(vivoQuieto()&&vivoCambio('gal',r))pintarGaleria(r)});return}
+ if(VIVO.modo=='personal'&&S&&$('sCli')&&$('sCli').className.indexOf(' on')>=0&&!($('sinCod')&&$('sinCod').style.display=='block')){fin();pBuscar();return}
+ if(VIVO.modo=='admin'&&AS&&![].some.call(document.querySelectorAll('#lista [id^=nc]'),function(x){return x.style.display=='block'})){llamar('adminDatos',{s:AS}).then(function(r){fin();if(!r.ok||!vivoQuieto()||!vivoCambio('adm',r))return;
+   var cambiosAj=CAMPOS.some(function(k){return $(k)&&DAT&&String($(k).value)!==String(DAT.ajustes[k])});DAT=r;
+   if(cambiosAj){var keep={};CAMPOS.forEach(function(k){keep[k]=$(k).value});aPintar();CAMPOS.forEach(function(k){$(k).value=keep[k]});pct()}else aPintar()});
+  var sf=document.querySelector('.secA.on');if(sf&&sf.id=='s-fotos'&&!document.querySelector('#aFotosL [data-ok]'))aFotos();return}
+ fin()}
+function vivo(m){VIVO.modo=m;if(!VIVO.t){VIVO.t=setInterval(vivoTic,15000);document.addEventListener('visibilitychange',function(){if(document.visibilityState=='visible')vivoTic()});window.addEventListener('focus',vivoTic)}}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState=='visible')revisarVersion()});
 
 /* ===== GUÍA "¿CÓMO FUNCIONA?" (Fabricio 28-nov: que cualquiera entienda la app sin explicación) ===== */
