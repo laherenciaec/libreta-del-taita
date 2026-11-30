@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="es"><head><base target="_top"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <meta name="theme-color" content="#5D6E48">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="manifest" href="manifest.webmanifest"><script>if(/[?&]p=personal\b/.test(location.search)){document.querySelector('link[rel=manifest]').href='manifest-personal.webmanifest';document.title='La Herencia · Personal'}</script>
 <link rel="icon" type="image/png" href="icon-192-v3.png">
 <link rel="apple-touch-icon" href="apple-touch-icon-v3.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -719,11 +719,14 @@ textarea:focus{outline:none;box-shadow:var(--in),0 0 0 3px rgba(186,130,74,.35)}
     <label for="clave">Tu clave</label><div class="pw"><input id="clave" type="password" inputmode="numeric" maxlength="8" autocomplete="off"></div>
     <div id="msgPL" class="msg"></div>
     <button class="btn" id="bPL" onclick="pEntrar()">Entrar</button>
+    <button class="btn sec pkBtn oculto" id="bPkP" onclick="pkEntrar('personal')">👆 Entrar con huella o cara</button>
    </div>
-   <p class="hint" style="text-align:center">Cada persona usa SU clave. Todo queda registrado con tu nombre.</p>
+   <p class="hint" style="text-align:center">Cada persona usa SU clave o SU huella. Todo queda registrado con tu nombre.</p>
+   <div id="instP" class="card instalar oculto"><img src="icon-192-v3.png" alt=""><div><b>Instala la app del personal</b><span>Un ícono en el celular del local para abrir esta pantalla en un toque.</span><div class="ib"><button class="btn peq" onclick="instalarApp()">Instalar</button></div></div></div>
   </div>
   <div id="pApp" class="oculto">
-   <div class="barra"><span>Atiende: <b id="yo"></b></span><a href="#" onclick="pSalir();return false">Salir</a></div>
+   <div class="barra"><span>Atiende: <b id="yo"></b></span><span><a href="#" id="bPkPR" class="oculto" onclick="pkRegistrar('personal');return false">👆 Mi huella</a> &nbsp; <a href="#" onclick="pSalir();return false">Salir</a></span></div>
+   <div id="msgHP" class="msg"></div>
    <div class="tabs" style="margin-top:12px"><button id="tS" class="on" onclick="pTab('S')">Sumar sello</button><button id="tC" onclick="pTab('C')">Canjear</button><button id="tR" onclick="pTab('R')">Regalo</button><button id="tN" onclick="pTab('N')">Nuevo</button></div>
    <div id="pS" class="card">
     <label for="sCel">Celular del cliente</label><input id="sCel" inputmode="numeric" placeholder="09xxxxxxxx" maxlength="13" onblur="pBuscar()">
@@ -1570,7 +1573,7 @@ function pkError(e){var n=e&&e.name;return n=='NotAllowedError'?'Se canceló o n
 function mostrarHuella(){var b=$('huellaC');if(!b)return;if(!pkPosible()||leerLS('taita_huella')=='1'||Number(leerLS('taita_huella_no')||0)>Date.now())return;
  PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable().then(function(ok){if(ok)b.className='card instalar'}).catch(function(){})}
 function noHuella(){guardarLS('taita_huella_no',String(Date.now()+14*864e5));$('huellaC').className='card instalar oculto'}
-function pkRegistrar(modo){var adm=modo=='admin',b=$(adm?'bHfA':'bHc');
+function pkRegistrar(modo){if(modo=='personal')return pkRegistrarP();var adm=modo=='admin',b=$(adm?'bHfA':'bHc');
  var fin=function(t,ok){if(b)cargando(b,false);if(adm){msg('msgA',t,ok?'ok':'err');arriba();if(ok)cargar()}else{$('hcTxt').textContent=t;if(ok){guardarLS('taita_huella','1');setTimeout(function(){$('huellaC').className='card instalar oculto'},4000)}}};
  if(!pkPosible()){fin('Este navegador no permite entrar con huella.');return}
  if(b)cargando(b,true);
@@ -1581,13 +1584,15 @@ function pkRegistrar(modo){var adm=modo=='admin',b=$(adm?'bHfA':'bHc');
    if(adm)d.s=AS;else d.t=T;
    return llamar(adm?'adminPkGuardar':'clientePkGuardar',d).then(function(x){fin(x.ok?x.mensaje:x.error,x.ok)})})
  }).catch(function(e){fin(pkError(e))})}
-function pkEntrar(modo){var adm=modo=='admin',b=$(adm?'bPkA':'bPkC'),m=adm?'msgAL':'msgE';msg(m,'');
+function pkEntrar(modo){var per=modo=='personal',adm=modo=='admin',b=$(per?'bPkP':adm?'bPkA':'bPkC'),m=per?'msgPL':adm?'msgAL':'msgE';msg(m,'');
  if(!pkPosible()){msg(m,'Este navegador no permite entrar con huella.');return}
  cargando(b,true);
  llamar('pkRetoEntrar',{}).then(function(o){if(!o.ok){cargando(b,false);msg(m,o.error);return}
   return navigator.credentials.get({publicKey:{challenge:pkDec(o.reto),rpId:o.rp,userVerification:'required',timeout:60000}}).then(function(c){var r=c.response;
    return llamar('pkEntrar',{id:c.id,clientData:pkEnc(r.clientDataJSON),authData:pkEnc(r.authenticatorData),firma:pkEnc(r.signature)}).then(function(x){cargando(b,false);
     if(!x.ok){msg(m,x.error);return}
+    if(x.staff){if(!per){msg(m,'Esa huella es de un trabajador. Entra desde la pantalla del personal.');return}S=x.s;YO=x.nombre;guardarLS('taita_s',S);guardarLS('taita_n',YO);pVista();return}
+    if(per){msg(m,'Esa huella no es de un trabajador.');return}
     if(x.admin){if(!adm){msg(m,'Esa huella es del administrador. Entra desde el panel.');return}AS=x.s;$('aClave').value='';$('aLogin').className='oculto';$('aApp').className='';cargar();return}
     if(adm){msg(m,'Esa huella es de una libreta de cliente, no del administrador.');return}
     guardarLS('taita_t',x.t);guardarLS('taita_huella','1');if(P.p=='regalo'&&P.c){reclamarAqui();return}abrirLibreta(x.t,false)})})
@@ -1597,6 +1602,14 @@ function aHuellaPintar(){var e=$('hfA');if(!e)return;var n=DAT&&DAT.huellas||0;
   (pkPosible()?'<button class="btn peq" id="bHfA" onclick="pkRegistrar(\'admin\')">Registrar la huella de este celular</button>':'<p class="hint">Ábrelo desde tu celular para registrar la huella.</p>')+
   (n?'<button class="btn sec peq" onclick="if(confirmarQuitar(this))accion(\'adminPkBorrar\',{})">Borrar todas las huellas</button>':'')}
 (function(){if(pkPosible()){var a=$('bPkA'),c=$('bPkC');if(a)a.className='btn sec pkBtn';if(c)c.className='btn sec pkBtn'}})();
+
+
+function pkRegistrarP(){var m='msgHP';msg(m,'');if(!pkPosible()){msg(m,'Este navegador no permite huella.');return}
+ llamar('staffPkOpciones',{s:S}).then(function(o){if(!pRev(o))return;if(!o.ok){msg(m,o.error);return}
+  return navigator.credentials.create({publicKey:{challenge:pkDec(o.reto),rp:o.rp,user:{id:pkDec(o.user.id),name:o.user.name,displayName:o.user.displayName},pubKeyCredParams:[{type:'public-key',alg:-7}],authenticatorSelection:{authenticatorAttachment:'platform',residentKey:'required',requireResidentKey:true,userVerification:'required'},timeout:60000,attestation:'none'}}).then(function(c){var r=c.response;
+   return llamar('staffPkGuardar',{s:S,id:c.id,clientData:pkEnc(r.clientDataJSON),authData:pkEnc(r.getAuthenticatorData()),llave:pkEnc(r.getPublicKey()),alg:r.getPublicKeyAlgorithm(),equipo:pkEquipo()}).then(function(x){if(!pRev(x))return;msg(m,x.ok?x.mensaje:x.error,x.ok?'ok':'err')})})
+ }).catch(function(e){msg(m,pkError(e))})}
+(function(){var pp=pkPosible();var a=$('bPkP'),b=$('bPkPR');if(pp&&a)a.className='btn sec pkBtn';if(pp&&b)b.className='';var i=$('instP');if(i&&!CONFIG.gas&&!esApp())i.className='card instalar'})();
 
 /* ===== verificación en 2 pasos (Google Authenticator) ===== */
 function aTotpPintar(){var e=$('tf');if(!e||$('tfQr'))return;
@@ -1637,7 +1650,7 @@ function activarAvisos(modo){var b=$(modo=='admin'?'bAvA':'bAv');
  }).catch(function(e){fin('No se pudo activar los avisos. Revisa tu conexión e intenta de nuevo.')})}
 
 /* ===== actualización casi en vivo: si publicamos una versión nueva, el celular la carga solo ===== */
-var APP_VER='1796053237';
+var APP_VER='1796053996';
 function revisarVersion(){if(CONFIG.gas||APP_VER.indexOf('@')==0||APP_VER.indexOf('%')==0)return;
  fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(!v||v==APP_VER)return;
   var ocupado=($('hoja')&&$('hoja').className.indexOf(' on')>=0)||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));

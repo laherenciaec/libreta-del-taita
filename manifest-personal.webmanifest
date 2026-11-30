@@ -1,0 +1,33 @@
+{
+  "name": "La Herencia · Personal",
+  "short_name": "LH Personal",
+  "description": "Pantalla del personal de La Herencia: sellos, canjes y regalos.",
+  "lang": "es",
+  "id": "./?p=personal",
+  "start_url": "./?p=personal&app=1",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#5D6E48",
+  "theme_color": "#5D6E48",
+  "icons": [
+    {
+      "src": "icon-192-v3.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512-v3.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512-v3.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
