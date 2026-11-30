@@ -1535,7 +1535,7 @@ function pEnlace(cel){llamar('staffEnlace',{s:S,celular:cel}).then(function(r){i
  window.open('https://wa.me/'+r.wa+'?text='+encodeURIComponent('Hola, le saluda La Herencia. Esta es su Libreta del Taita, donde puede ver sus sellos y premios: '+r.url+'\nGuárdela. Nunca le pediremos claves ni pagos por mensaje.'),'_blank')})}
 
 /* ===== actualización casi en vivo: si publicamos una versión nueva, el celular la carga solo ===== */
-var APP_VER='1796045254';
+var APP_VER='1796045396';
 function revisarVersion(){if(CONFIG.gas||APP_VER.indexOf('@')==0||APP_VER.indexOf('%')==0)return;
  fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(!v||v==APP_VER)return;
   var ocupado=($('hoja')&&$('hoja').className.indexOf(' on')>=0)||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
@@ -1544,7 +1544,7 @@ function revisarVersion(){if(CONFIG.gas||APP_VER.indexOf('@')==0||APP_VER.indexO
 setInterval(revisarVersion,60000);
 
 /* ===== en vivo: cada pantalla abierta pide los datos nuevos cada pocos segundos (solo si está a la vista y nadie está escribiendo) ===== */
-var VIVO={modo:'',ocupado:false,firma:{}};
+var VIVO=VIVO||{modo:'',ocupado:false,firma:{}};
 function vivoQuieto(){var a=document.activeElement;return document.visibilityState=='visible'&&!(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))&&!($('hoja')&&$('hoja').className.indexOf(' on')>=0)&&!$('modalUsar')}
 function vivoCambio(k,o){var f=JSON.stringify(o);if(VIVO.firma[k]===f)return false;VIVO.firma[k]=f;return true}
 function vivoTic(){if(VIVO.ocupado||!vivoQuieto())return;VIVO.ocupado=true;var fin=function(){VIVO.ocupado=false};
@@ -1557,7 +1557,7 @@ function vivoTic(){if(VIVO.ocupado||!vivoQuieto())return;VIVO.ocupado=true;var f
    if(cambiosAj){var keep={};CAMPOS.forEach(function(k){keep[k]=$(k).value});aPintar();CAMPOS.forEach(function(k){$(k).value=keep[k]});pct()}else aPintar()});
   var sf=document.querySelector('.secA.on');if(sf&&sf.id=='s-fotos'&&!document.querySelector('#aFotosL [data-ok]'))aFotos();return}
  fin()}
-function vivo(m){VIVO.modo=m;if(!VIVO.t){VIVO.t=setInterval(vivoTic,15000);document.addEventListener('visibilitychange',function(){if(document.visibilityState=='visible')vivoTic()});window.addEventListener('focus',vivoTic)}}
+function vivo(m){if(!VIVO)VIVO={modo:'',ocupado:false,firma:{}};VIVO.modo=m;if(!VIVO.t){VIVO.t=setInterval(vivoTic,15000);document.addEventListener('visibilitychange',function(){if(document.visibilityState=='visible')vivoTic()});window.addEventListener('focus',vivoTic)}}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState=='visible')revisarVersion()});
 
 /* ===== GUÍA "¿CÓMO FUNCIONA?" (Fabricio 28-nov: que cualquiera entienda la app sin explicación) ===== */
