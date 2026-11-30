@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="es"><head>
 <base href="../">
-<script>if(!/[?&]p=/.test(location.search))history.replaceState(null,"",location.pathname+"?p=admin"+(location.search?"&"+location.search.slice(1):""));</script><base target="_top"><meta charset="utf-8">
+<script>if(!/[?&]p=/.test(location.search))history.replaceState(null,"",location.pathname+"?p=admin"+(location.search?"&"+location.search.slice(1):"")+location.hash);</script><base target="_top"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <meta name="theme-color" content="#5D6E48">
 <link rel="manifest" href="/libreta-del-taita/admin/manifest.webmanifest">
@@ -1765,7 +1765,7 @@ function activarAvisos(modo){var b=$(modo=='admin'?'bAvA':'bAv');
  }).catch(function(e){fin('No se pudo activar los avisos. Revisa tu conexión e intenta de nuevo.')})}
 
 /* ===== actualización casi en vivo: si publicamos una versión nueva, el celular la carga solo ===== */
-var APP_VER='1796070961';
+var APP_VER='1796071487';
 function revisarVersion(){if(CONFIG.gas||APP_VER.indexOf('@')==0||APP_VER.indexOf('%')==0)return;
  fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(!v||v==APP_VER)return;
   var ocupado=($('hoja')&&$('hoja').className.indexOf(' on')>=0)||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
