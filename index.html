@@ -778,6 +778,18 @@ textarea:focus{outline:none;box-shadow:var(--in),0 0 0 3px rgba(186,130,74,.35)}
     <div id="crear2" class="oculto"><label for="aClave2">Repite la clave</label><div class="pw"><input id="aClave2" type="password"></div></div>
     <div id="msgAL" class="msg"></div>
     <button class="btn" id="bAL" onclick="aEntrar()">Entrar</button>
+    <p style="text-align:center;margin:12px 0 0"><a href="#" id="lOlv" onclick="aOlvido();return false">¿Olvidaste tu clave?</a></p>
+    <div id="aRec" class="oculto">
+     <p class="hint">Te enviamos un código de 6 números al correo del administrador. Con ese código creas una clave nueva.</p>
+     <button class="btn sec" id="bRec1" onclick="aPedirCodigo()">Enviarme el código</button>
+     <div id="aRec2" class="oculto">
+      <label for="rCod">Código del correo</label><input id="rCod" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="6 números">
+      <label for="rCla">Clave nueva (mínimo 8 caracteres)</label><div class="pw"><input id="rCla" type="password" autocomplete="new-password"></div>
+      <label for="rCla2">Repite la clave nueva</label><div class="pw"><input id="rCla2" type="password" autocomplete="new-password"></div>
+      <button class="btn" id="bRec2" onclick="aRestablecer()">Guardar clave nueva y entrar</button>
+     </div>
+     <div id="msgRec" class="msg"></div>
+    </div>
    </div>
   </div>
   <div id="aApp" class="oculto">
@@ -1536,6 +1548,14 @@ function pEnlace(cel){llamar('staffEnlace',{s:S,celular:cel}).then(function(r){i
  window.open('https://wa.me/'+r.wa+'?text='+encodeURIComponent('Hola, le saluda La Herencia. Esta es su Libreta del Taita, donde puede ver sus sellos y premios: '+r.url+'\nGuárdela. Nunca le pediremos claves ni pagos por mensaje.'),'_blank')})}
 
 
+
+/* ===== recuperar la clave del administrador con un código al correo ===== */
+function aOlvido(){$('aRec').className='';$('lOlv').style.display='none'}
+function aPedirCodigo(){var b=$('bRec1');msg('msgRec','');cargando(b,true);llamar('adminRecuperar',{}).then(function(r){cargando(b,false);if(!r.ok){msg('msgRec',r.error);return}msg('msgRec',r.mensaje,'ok');b.textContent='Enviar otro código';$('aRec2').className='';$('rCod').focus()})}
+function aRestablecer(){var b=$('bRec2');msg('msgRec','');if($('rCla').value!==$('rCla2').value){msg('msgRec','Las claves no coinciden.');return}
+ cargando(b,true);llamar('adminRestablecer',{codigo:$('rCod').value,clave:$('rCla').value}).then(function(r){cargando(b,false);if(!r.ok){msg('msgRec',r.error);return}
+  AS=r.s;['rCod','rCla','rCla2','aClave'].forEach(function(k){$(k).value=''});$('aRec').className='oculto';$('lOlv').style.display='';$('aLogin').className='oculto';$('aApp').className='';cargar();setTimeout(function(){msg('msgA',r.mensaje,'ok')},800)})}
+
 /* ===== avisos en el celular (Firebase Cloud Messaging, gratis) ===== */
 var FCM={apiKey:"AIzaSyC8CgpL-Y6g9VX5tI0A9aex-HNuMsYcZQQ",authDomain:"libreta-del-taita.firebaseapp.com",projectId:"libreta-del-taita",storageBucket:"libreta-del-taita.firebasestorage.app",messagingSenderId:"922197026297",appId:"1:922197026297:web:ab2379afcf170502400928"};
 var FCM_VAPID='BEyeesSG7h1AUMU-DtSFtiPQfyufueyxvn0BESHtHxGXudnrizZSyK5s27_Pr2pJSVGabcbU4hXs5zY7yBObjsY';
@@ -1560,7 +1580,7 @@ function activarAvisos(modo){var b=$(modo=='admin'?'bAvA':'bAv');
  }).catch(function(e){fin('No se pudo activar los avisos. Revisa tu conexión e intenta de nuevo.')})}
 
 /* ===== actualización casi en vivo: si publicamos una versión nueva, el celular la carga solo ===== */
-var APP_VER='1796050261';
+var APP_VER='1796051393';
 function revisarVersion(){if(CONFIG.gas||APP_VER.indexOf('@')==0||APP_VER.indexOf('%')==0)return;
  fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(!v||v==APP_VER)return;
   var ocupado=($('hoja')&&$('hoja').className.indexOf(' on')>=0)||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
