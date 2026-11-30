@@ -504,6 +504,14 @@ textarea:focus{outline:none;box-shadow:var(--in),0 0 0 3px rgba(186,130,74,.35)}
 .gX.gold{background:#F6E7C8;box-shadow:inset 0 0 0 1.5px #BA824A;text-align:left;line-height:1.5}
 .gCard .lnk{color:#5D6E48;font-size:14px;margin-top:12px}
 .gCard{min-height:455px}
+
+.gans{display:grid;gap:10px;margin-bottom:6px}
+.gan2{display:flex;gap:12px;align-items:center;margin:0}
+.gan2 img{width:84px;height:84px;object-fit:cover;border-radius:16px;flex:none;cursor:pointer}
+.gan2>div{display:flex;flex-direction:column;gap:3px;min-width:0}
+.gan2 .hint{margin:0}
+.gtag{display:inline-block;align-self:flex-start;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:#F3E6CF;color:#8A5A2B}
+.gtag.lh{background:#E4EADC;color:#3F4F2E}
 </style></head><body>
 
 <div id="v-carga" class="carga"><span class="spin"></span>Abriendo tu libreta…</div>
@@ -608,8 +616,8 @@ textarea:focus{outline:none;box-shadow:var(--in),0 0 0 3px rgba(186,130,74,.35)}
   <div class="clay fconc">
    <div class="fk">📸 Concurso · Foto del mes</div>
    <div class="fmain"><div class="fbadge"><b>+<span id="fPremio">3</span></b><small>sellos de<br>regalo</small></div>
-    <div><div class="ft">Tu foto puede ganar <span id="fPremio2">3</span> sellos</div><div class="fsub">La foto más votada del mes se lleva el premio. ¡Más cerca de tu próximo regalo!</div></div></div>
-   <div class="fpasos"><div><i>1</i>Sube la foto de tu visita</div><div><i>2</i>Tus amigos votan por ella</div><div><i>3</i>La más votada gana</div></div>
+    <div><div class="ft">Tu foto puede ganar <span id="fPremio2">3</span> sellos</div><div class="fsub">Cada mes hay 2 ganadoras: la más votada por el público y la más creativa, elegida por La Herencia.</div></div></div>
+   <div class="fpasos"><div><i>1</i>Sube la foto de tu visita</div><div><i>2</i>Tus amigos votan por ella</div><div><i>3</i>Ganan 2 fotos cada mes</div></div>
    <div class="fcierra" id="fCierra"></div>
    <button class="btn cobre" onclick="var z=document.getElementById('zSubir');z.className='';z.scrollIntoView({behavior:'smooth',block:'start'})">Subir mi foto y participar</button>
   </div>
@@ -633,7 +641,8 @@ textarea:focus{outline:none;box-shadow:var(--in),0 0 0 3px rgba(186,130,74,.35)}
    <p>• La Herencia revisa cada foto antes de que entre a la votación. Solo la publicamos en redes si nos diste ese permiso. Si quieres que la eliminemos, pídelo en persona en La Herencia.</p>
    <p>• Cuando tu foto esté en votación, toca "Pedir votos" para enviarla a tus amigos. Si alguno se une a la Libreta con tu enlace y consume, además ganas un sello Compadre.</p>
    <p>• Cada cliente con su correo confirmado tiene 1 voto al mes y no puede votar por su propia foto.</p>
-   <p>• El 1 de cada mes se cierra la votación: la foto con más votos gana los sellos de premio (si hay empate, gana la que se subió primero).</p>
+   <p>• El 1 de cada mes se cierra la votación y ganan 2 fotos, cada una con los sellos de premio: <b>Elegida por el público</b> (la que tiene más votos; si hay empate, la que se subió primero) y <b>Elegida por La Herencia</b> (la más creativa, la escoge nuestro equipo).</p>
+   <p>• Las 2 ganadoras son de personas distintas. Si La Herencia elige la foto que más votos tiene, el premio del público pasa a la siguiente más votada.</p>
   </details>
  </div>
 
@@ -813,7 +822,7 @@ textarea:focus{outline:none;box-shadow:var(--in),0 0 0 3px rgba(186,130,74,.35)}
     <h2 style="margin-top:0">Fotos de clientes</h2>
     <div class="tabs tabsW"><button id="fa-PENDIENTE" class="on" onclick="aFotos('PENDIENTE')">Por revisar</button><button id="fa-APROBADA" onclick="aFotos('APROBADA')">Aprobadas</button><button id="fa-GANADORA" onclick="aFotos('GANADORA')">Ganadoras</button><button id="fa-BANCO" onclick="aFotos('BANCO')">Banco de contenido</button><button id="fa-ELIMINADA" onclick="aFotos('ELIMINADA')">Eliminadas</button></div>
     <div id="aFotosL"></div>
-    <p class="hint">Las fotos aprobadas entran a la votación del mes en la app. El 1 de cada mes gana sola la más votada: el cliente recibe sus sellos y a ti te llega un aviso. En "Banco de contenido" están solo las fotos que el cliente autorizó para redes: descárgalas o arma la historia lista para Instagram. Solo los administradores eliminan fotos: si un cliente lo pide en persona, toca "Eliminar (lo pidió el cliente)". Cada eliminación queda registrada en "Eliminadas" (quién, cuándo y por qué). "Quitar permiso de redes" la deja en la app pero fuera del banco.</p>
+    <p class="hint">Las fotos aprobadas entran a la votación del mes en la app. Cada mes elige en "Aprobadas" la foto más creativa con "⭐ Elegir como la más creativa" (puedes cambiarla hasta fin de mes; el 25 te llega un recordatorio si falta). El 1 de cada mes se premian solas 2 fotos de personas distintas: la Elegida por La Herencia y la más votada por el público (sin contar la tuya). Cada cliente recibe sus sellos y a ti te llega un aviso. En "Banco de contenido" están solo las fotos que el cliente autorizó para redes: descárgalas o arma la historia lista para Instagram. Solo los administradores eliminan fotos: si un cliente lo pide en persona, toca "Eliminar (lo pidió el cliente)". Cada eliminación queda registrada en "Eliminadas" (quién, cuándo y por qué). "Quitar permiso de redes" la deja en la app pero fuera del banco.</p>
    </div>
    <div id="s-regalos" class="secA card">
     <h2 style="margin-top:0">Gift cards de regalo</h2>
@@ -1275,7 +1284,8 @@ function tarjetaFoto(f,r){var mio=r.voto==f.id,max=Math.max.apply(null,r.fotos.m
  (f.mia?'<button class="pv" onclick="pedirVotos(\''+f.id+'\',this)">📣 Pedir votos</button>':'<button class="vt'+(mio?' on':'')+'" '+(r.voto||!r.puedeVotar?'disabled':'')+' onclick="votar(\''+f.id+'\',this)">'+svg(ICO_UI.corazon)+'</button>')+'</div></div>'}
 function pintarGaleria(r){if(!r||!r.ok){$('galeria').innerHTML='';return}GAL=r;
  var g='';
- if(r.anterior)g+='<div class="card ganado" style="display:flex;gap:12px;align-items:center"><img src="'+r.anterior.mini+'" style="width:84px;height:84px;object-fit:cover;border-radius:16px;flex:none" alt=""><div><b class="ac">Ganó en '+h(r.anterior.mesTxt)+'</b><br>'+h(r.anterior.nombre)+(r.anterior.texto?'<br><span class="hint">“'+h(r.anterior.texto)+'”</span>':'')+'</div></div>';
+ var gs=r.ganadoras||(r.anterior?[r.anterior]:[]);
+ if(gs.length)g+='<div class="sec"><h3>Ganadoras de '+h(gs[0].mesTxt)+'</h3></div><div class="gans">'+gs.map(function(x){var lh=x.premio=='HERENCIA';return '<div class="card ganado gan2"><img src="'+x.mini+'" alt="" onclick="verFoto(this.src,\''+h(x.nombre).replace(/'/g,'')+'\')"><div><span class="gtag'+(lh?' lh':'')+'">'+(lh?'⭐ Elegida por La Herencia':'🏆 Elegida por el público')+'</span><b>'+h(x.nombre)+'</b>'+(x.texto?'<span class="hint">“'+h(x.texto)+'”</span>':'')+'</div></div>'}).join('')+'</div>';
  g+='<div class="sec"><h3>Vota por tu favorita</h3><a style="cursor:default">Cierra el '+h(r.cierra)+'</a></div>';
  if(!r.fotos.length) g+='<p class="hint">Todavía no hay fotos en la votación de este mes. ¡Sube la tuya y sé el primero!</p>';
  else { g+='<p class="hint">'+(r.voto?'Ya votaste este mes. ¡Gracias!':(!r.puedeVotar?'Para votar, primero confirma tu correo.':'Tienes 1 voto este mes. Toca el corazón de tu foto favorita.'))+'</p><div class="carr" id="carr" onscroll="carrPuntos()">'+r.fotos.map(function(f){return tarjetaFoto(f,r)}).join('')+'</div><div class="puntos" id="puntos">'+r.fotos.map(function(f,i){return '<i'+(i?'':' class="on"')+'></i>'}).join('')+'</div><p class="hint" style="text-align:center;margin:4px 0 0">← Desliza para ver más fotos →</p>' }
@@ -1288,9 +1298,9 @@ function verFoto(src,n){abrirHoja('<div class="sh-simple"><img src="'+src+'" sty
 /* fotos del cliente */
 var FOTO=null;
 function pintarFotos(){var f=L.fotos||{puede:false,motivo:'',lista:[]};$('fPremio').textContent=$('fPremio2').textContent=L.premioFoto||3;
- var hoy=new Date(),fin=new Date(hoy.getFullYear(),hoy.getMonth()+1,1),dd=Math.floor((fin-hoy)/864e5);$('fCierra').textContent=dd<1?'⏳ ¡El concurso de este mes cierra hoy a medianoche!':'⏳ Quedan '+dd+' día'+(dd==1?'':'s')+' para participar este mes';
+ var hoy=new Date(),fin=new Date(hoy.getFullYear(),hoy.getMonth()+1,1),dd=Math.floor((fin-hoy)/864e5);$('fCierra').textContent=dd<1?'⏳ ¡El concurso de este mes cierra hoy a medianoche!':'⏳ '+(dd==1?'Queda 1 día':'Quedan '+dd+' días')+' para participar este mes';
  if(f.puede){$('fNo').className='msg err oculto';$('fForm').className=''}else{$('fNo').textContent=f.motivo;$('fNo').className='msg err';$('fForm').className='oculto'}
- var est={PENDIENTE:'En revisión',APROBADA:'En votación',RECHAZADA:'No seleccionada',GANADORA:'¡Foto del mes!'};
+ var est={PENDIENTE:'En revisión',APROBADA:'En votación',RECHAZADA:'No seleccionada',GANADORA:'¡Ganó!'};
  $('fMias').innerHTML=f.lista.length?'<div class="sec"><h3>Mis fotos</h3></div><div class="fotos">'+f.lista.map(function(x,i){return '<div class="fo" onclick="hojaMiFoto('+i+')"><img src="'+x.mini+'" alt=""><span class="e '+x.estado+'">'+(est[x.estado]||x.estado)+'</span><small>'+h(x.fecha)+(x.redes?' · 📣':'')+'</small></div>'}).join('')+'</div><p class="hint" style="margin-top:8px">Toca una foto para pedir votos. 📣 = puede salir en nuestras redes.</p>':'';
 }
 function reducir(file,lado,cal){return new Promise(function(ok,mal){var u=URL.createObjectURL(file),i=new Image();i.onload=function(){var e=Math.min(1,lado/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*e);c.height=Math.round(i.height*e);c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',cal))};i.onerror=function(){mal()};i.src=u})}
@@ -1422,7 +1432,7 @@ function aFotos(e){FEST=e||FEST;['PENDIENTE','APROBADA','GANADORA','BANCO','ELIM
   $('aFotosL').innerHTML=r.fotos.length?r.fotos.map(function(f){return '<div class="afo"><img src="'+f.mini+'" alt=""><div><b>'+h(f.cliente)+'</b><br><span class="hint">'+h(f.fecha)+(f.texto?' · “'+h(f.texto)+'”'+(f.estado!='PENDIENTE'&&!f.conTexto?' <b>(mensaje oculto)</b>':''):'')+'</span><br><a href="javascript:void 0" onclick="verArchivo({foto:\''+f.id+'\'})">Ver foto completa</a><div class="acc">'+
    (f.estado!='PENDIENTE'&&f.texto?'<button onclick="aFoto(\''+f.id+'\',\''+(f.conTexto?'sinTexto':'conTexto')+'\')">'+(f.conTexto?'Mostrar sin mensaje':'Mostrar con mensaje')+'</button>':'')+
    (f.estado=='PENDIENTE'?(f.texto?'<button onclick="aFoto(\''+f.id+'\',\'aprobar\',{conTexto:true})">Aprobar con mensaje</button><button onclick="aFoto(\''+f.id+'\',\'aprobar\',{conTexto:false})">Aprobar solo la foto</button>':'<button onclick="aFoto(\''+f.id+'\',\'aprobar\')">Aprobar</button>')+'<button onclick="if(confirmarQuitar(this))aFoto(\''+f.id+'\',\'rechazar\')">Eliminar</button>':'')+
-   (FEST=='BANCO'?'<button onclick="aHistoria(\''+f.id+'\',this)">Hacer historia</button><button onclick="verArchivo({foto:\''+f.id+'\'})">Descargar original</button><button onclick="if(confirmarQuitar(this))aFoto(\''+f.id+'\',\'quitarRedes\')">Quitar permiso de redes</button><button onclick="if(confirmarQuitar(this))aFoto(\''+f.id+'\',\'eliminarPedido\')">Eliminar (lo pidió el cliente)</button><span class="hint">Permiso para redes desde '+h(f.permiso)+'</span>':(f.estado!='PENDIENTE'?'<b style="color:#BA824A">'+f.votos+' voto'+(f.votos==1?'':'s')+'</b>'+(f.estado=='APROBADA'?' <button onclick="if(confirmarQuitar(this))aFoto(\''+f.id+'\',\'quitar\')">Sacar de la votación</button>':'')+' <button onclick="if(confirmarQuitar(this))aFoto(\''+f.id+'\',\'eliminarPedido\')">Eliminar (lo pidió el cliente)</button>'+(f.redes?' <span class="hint">· 📣 redes sí</span>':' <span class="hint">· sin permiso de redes</span>'):''))+'</div></div></div>'}).join(''):'<p class="hint">'+(FEST=='BANCO'?'Aún no hay fotos aprobadas con permiso para redes.':'No hay fotos aquí todavía.')+'</p>';AFL=r.fotos})}
+   (FEST=='BANCO'?'<button onclick="aHistoria(\''+f.id+'\',this)">Hacer historia</button><button onclick="verArchivo({foto:\''+f.id+'\'})">Descargar original</button><button onclick="if(confirmarQuitar(this))aFoto(\''+f.id+'\',\'quitarRedes\')">Quitar permiso de redes</button><button onclick="if(confirmarQuitar(this))aFoto(\''+f.id+'\',\'eliminarPedido\')">Eliminar (lo pidió el cliente)</button><span class="hint">Permiso para redes desde '+h(f.permiso)+'</span>':(f.estado!='PENDIENTE'?'<b style="color:#BA824A">'+f.votos+' voto'+(f.votos==1?'':'s')+'</b>'+(f.estado=='APROBADA'?(f.elegida?' <span class="gtag lh">⭐ Elegida por La Herencia</span> <button onclick="aFoto(\''+f.id+'\',\'quitarLH\')">Quitar elección</button>':' <button onclick="aFoto(\''+f.id+'\',\'elegirLH\')">⭐ Elegir como la más creativa</button>')+' <button onclick="if(confirmarQuitar(this))aFoto(\''+f.id+'\',\'quitar\')">Sacar de la votación</button>':'')+(f.estado=='GANADORA'&&f.premio?' <span class="gtag'+(f.premio.indexOf('Herencia')>0?' lh':'')+'">'+h(f.premio)+' · '+h(f.concurso)+'</span>':'')+' <button onclick="if(confirmarQuitar(this))aFoto(\''+f.id+'\',\'eliminarPedido\')">Eliminar (lo pidió el cliente)</button>'+(f.redes?' <span class="hint">· 📣 redes sí</span>':' <span class="hint">· sin permiso de redes</span>'):''))+'</div></div></div>'}).join(''):'<p class="hint">'+(FEST=='BANCO'?'Aún no hay fotos aprobadas con permiso para redes.':'No hay fotos aquí todavía.')+'</p>';AFL=r.fotos})}
 var AFL=[];
 function aHistoria(id,b){var f=AFL.filter(function(x){return x.id==id})[0];cargando(b,true);
  llamar('adminArchivo',{s:AS,foto:id}).then(function(r){if(!chk(r)){cargando(b,false);return}if(!r.ok){cargando(b,false);msg('msgA',r.error,'err');return}
@@ -1525,7 +1535,7 @@ function pEnlace(cel){llamar('staffEnlace',{s:S,celular:cel}).then(function(r){i
  window.open('https://wa.me/'+r.wa+'?text='+encodeURIComponent('Hola, le saluda La Herencia. Esta es su Libreta del Taita, donde puede ver sus sellos y premios: '+r.url+'\nGuárdela. Nunca le pediremos claves ni pagos por mensaje.'),'_blank')})}
 
 /* ===== actualización casi en vivo: si publicamos una versión nueva, el celular la carga solo ===== */
-var APP_VER='1795884304';
+var APP_VER='1795989901';
 function revisarVersion(){if(CONFIG.gas||APP_VER.indexOf('@')==0||APP_VER.indexOf('%')==0)return;
  fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(!v||v==APP_VER)return;
   var ocupado=($('hoja')&&$('hoja').className.indexOf(' on')>=0)||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
@@ -1554,7 +1564,7 @@ function guiaPasos(){var g=guiaDatos();return [
  {i:'reloj',t:'Vuelve antes de '+g.d+' días',p:'Cada visita reinicia tu reloj de <b>'+g.d+' días</b>. Si se acaba, bajas al último premio que alcanzaste (nunca lo pierdes).',x:'Te avisamos por correo antes de que se acabe.'},
  {i:'pastel',e:'Gana más',t:'Tu cumpleaños',p:'El día de tu cumpleaños te regalamos un <b>postre</b> con tu consumo. Ese día te llega un correo para recordártelo.',x:'<b>Ganas:</b> un postre de regalo. Si tu cumpleaños cae domingo (cerramos), vale el lunes.'},
  {i:'amigo',e:'Gana más',t:'Invita a tus amigos',p:'Comparte tu enlace por WhatsApp. Cuando tu amigo se registra y paga su propia cuenta de <b>'+dinero(g.m)+' o más</b>, los dos ganan.',x:'<b>Tú ganas:</b> 1 sello extra (sello Compadre) por cada amigo. Además, un amigo desbloquea tu premio de <b>'+dinero((g.n[2]||[0,0,20])[2])+'</b>.<br><b>Tu amigo gana:</b> su primera visita vale doble.',ir:'invitar',b:'Invitar a un amigo'},
- {i:'camara',e:'Gana más',t:'La Foto del mes',p:'Después de tu visita tienes 7 días para subir tus fotos en La Herencia. Cuando la aprobamos, entra a la votación del mes y tus amigos pueden votar por ella.',x:'<b>Ganas:</b> el día 1 de cada mes, la foto más votada gana <b>'+g.pf+' sellos</b>.',ir:'fotos',b:'Ver las fotos'},
+ {i:'camara',e:'Gana más',t:'La Foto del mes',p:'Después de tu visita tienes 7 días para subir tus fotos en La Herencia. Cuando la aprobamos, entra a la votación del mes y tus amigos pueden votar por ella.',x:'<b>Ganas:</b> el día 1 de cada mes hay 2 premios de <b>'+g.pf+' sellos</b>: la foto más votada por el público y la más creativa, elegida por La Herencia.',ir:'fotos',b:'Ver las fotos'},
  {i:'regalo2',e:'Gana más',t:'Regala una gift card',p:'¿Un cumpleaños o un detalle? Elige el valor, paga en caja o por transferencia y tú mismo la envías por WhatsApp a quien quieras.',x:'<b>Quien la recibe</b> la usa en La Herencia y, si es nuevo, empieza su propia libreta.',ir:'regalar',b:'Regalar una gift card'}]}
 var GPASO=0;
 function guia(){GPASO=0;abrirHoja('<div class="guia" id="guia"></div>');pintarGuia()}
