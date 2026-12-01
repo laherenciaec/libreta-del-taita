@@ -172,6 +172,14 @@ html.shell #v-libreta{position:fixed;inset:0;overflow-y:auto;-webkit-overflow-sc
 .hgrid .it.on{color:var(--tx)}
 .chips{display:flex;gap:10px;overflow-x:auto;margin:16px -18px 0;padding:6px 18px 12px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
+.nivSeg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:14px 0 10px;background:var(--cd2);border-radius:999px;padding:4px;box-shadow:var(--shs)}
+.nivSeg button{border:0;background:transparent;color:var(--mu);border-radius:999px;padding:9px 4px;font:700 13px Montserrat;cursor:pointer;white-space:nowrap}
+.nivSeg button b{color:var(--c2);margin-left:5px;font-size:12px}
+.nivSeg button.on{background:var(--lf,#F2D7BB);color:var(--tx);box-shadow:inset 0 0 0 2px var(--lb,#BA824A)}
+.nflecha{flex:none;border:0;background:transparent;font:700 28px/1 Montserrat;color:var(--lk,#A86F37);width:28px;padding:0;cursor:pointer}
+.nflecha:disabled{opacity:.2;cursor:default}
+#hNivel{gap:10px;padding:14px 10px}
+
 .chips button{flex:none;border:0;background:var(--cd2);color:var(--mu);border-radius:999px;padding:11px 16px;font:700 13px Montserrat;cursor:pointer;white-space:nowrap;box-shadow:var(--shs)}
 .chips button b{color:var(--c2);margin-left:6px}
 .chips button.on{background:var(--sage);color:var(--tx)}
@@ -455,6 +463,8 @@ textarea:focus{outline:none;box-shadow:var(--in),0 0 0 3px rgba(186,130,74,.35)}
 .spW{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:14px}
 .spW span{background:var(--lf);color:var(--lk);border-radius:999px;padding:5px 12px;font:800 12px Montserrat;letter-spacing:.05em}
 .spW span.ok{background:var(--lb);color:#FBF6EA;text-decoration:line-through}
+.revM{margin:10px 6px 4px;font:500 14px/1.4 Montserrat;color:var(--tx);background:#fff8ec;border-radius:12px;padding:10px 12px;text-align:center}
+.spW span.pe{animation:brilla 1.1s ease-in-out infinite;box-shadow:inset 0 0 0 2px #BA824A;cursor:pointer}
 @keyframes pop{0%{transform:scale(.6)}100%{transform:scale(1)}}
 .L2{--lf:#E9E0CE;--lb:#2E2A24;--lk:#2E2A24}
 .rvL{gap:6px}.rvL button{width:40px;height:46px;font-size:20px}
@@ -468,7 +478,9 @@ textarea:focus{outline:none;box-shadow:var(--in),0 0 0 3px rgba(186,130,74,.35)}
 .sp button.pi{animation:brilla 1.1s ease-in-out infinite;box-shadow:inset 0 0 0 3px #BA824A}
 @keyframes brilla{50%{background:#F3DDB7}}
 .cc.pi input{background:#F3E6CC}
+.cc.pe input{animation:brilla 1.1s ease-in-out infinite;box-shadow:inset 0 0 0 3px #BA824A;background:#FBEFD9}
 .rvS i.fij{background:#F3E6CC}
+.rvS i.pe{animation:brilla 1.1s ease-in-out infinite;background:#FBEFD9;border-bottom-color:#BA824A;box-shadow:inset 0 0 0 2px #BA824A;border-radius:6px 6px 0 0;cursor:pointer}
 .retoM .ok{color:var(--lk);font-weight:600}
 .sp.n8{gap:3px;max-width:320px}.sp.n8 button{font-size:14.5px;border-radius:7px}
 .sp.n6{max-width:270px}.sp.n6 button{font-size:18px}
@@ -594,8 +606,15 @@ textarea:focus{outline:none;box-shadow:var(--in),0 0 0 3px rgba(186,130,74,.35)}
 .menu4{display:grid;grid-template-columns:1fr 1fr;gap:8px}.menu4 button{padding:12px 8px}
 .secA.on+.secA.on{margin-top:14px}
 .campana{position:relative;font-size:18px}.campana span{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;border-radius:10px;background:#BA824A;color:#fff;font:800 11px/20px Montserrat;padding:0 5px}
-.avl{list-style:none;margin:10px 0;padding:0}.avl li{background:#fbf4e6;border-radius:14px;padding:10px 12px;margin-bottom:8px;box-shadow:var(--shs)}.avl li.nv{border-left:4px solid #BA824A}.avl li.rc{background:#fff8ec;border:2px dashed #BA824A}.avl b{display:block;font:700 14px Montserrat}.avl small{color:var(--mu)}
+.avl{list-style:none;margin:10px 0;padding:0}.avl li{background:#fbf4e6;border-radius:14px;padding:10px 12px;margin-bottom:8px;box-shadow:var(--shs)}.avl li.nv{border-left:4px solid #BA824A}
+.fsel2{display:flex;gap:8px;margin:6px 0 10px}.fsel2 button{flex:1;border:0;border-radius:999px;padding:10px;font:700 13px Montserrat;background:var(--cd2,#efe6d3);color:var(--mu);cursor:pointer}.fsel2 button.on{background:#5D6E48;color:#fff}.fsel2 b{margin-left:4px}
+.pcI{display:flex;align-items:center;gap:10px;background:#fbf4e6;border-radius:14px;padding:10px 12px;margin-bottom:8px;box-shadow:var(--shs)}.pcI b{display:block}.pcI .btn{width:auto!important;flex:none;margin:0!important;padding:10px 16px}.pcI small{color:var(--mu)}.pcI .avf{display:block;color:#000;font:800 13px Montserrat;margin-bottom:2px}
+.avl .avf{display:block;color:#000;font:800 13px Montserrat;margin-bottom:3px}
+.campEq{position:relative;text-decoration:none}.campEq b{position:absolute;top:-8px;right:-10px;background:#C0392B;color:#fff;border-radius:999px;font:800 10px/16px Montserrat;min-width:16px;padding:0 4px;text-align:center}.campEq b.oculto{display:none}
+.av2 u{text-decoration:none;font-weight:700}.avl li.rc{background:#fff8ec;border:2px dashed #BA824A}.avl b{display:block;font:700 14px Montserrat}.avl small{color:var(--mu)}
 @keyframes giB{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}.giF{animation:giB 1s ease-in-out infinite}@keyframes giQ{0%{opacity:1}100%{opacity:.2}}.giP{animation:giQ 1s ease-in-out infinite alternate}
+.hoyC{display:flex;align-items:center;gap:10px;background:#fff8ec;border:2px solid #BA824A;border-radius:16px;padding:10px 12px;margin-bottom:8px}.hoyC.ok{border-color:#56673F;background:#eef3e6}.hoyC .hi{font-size:22px}.hoyC b{flex:1;font-size:14px}.hoyC .btn{width:auto;margin:0;padding:8px 14px}
+.masop{margin-top:14px;background:#fbf4e6;border-radius:14px;padding:8px 12px}.masop summary{font-weight:700;cursor:pointer}
 </style></head><body>
 
 <div id="v-carga" class="carga"><span class="spin"></span>Abriendo tu libreta…</div>
@@ -692,8 +711,9 @@ textarea:focus{outline:none;box-shadow:var(--in),0 0 0 3px rgba(186,130,74,.35)}
  </div>
 
  <div id="t-historias" class="cuerpo oculto">
+  <div id="sorpTeaser" class="card" style="margin-top:10px;border:2px dashed #BA824A;background:#fff8ec"></div>
   <p style="color:var(--mu);font-size:14px;margin:4px 0 0" id="hCuenta"></p>
-  <div class="chips" id="hChips"></div>
+  <div class="nivSeg" id="hChips"></div>
   <div class="clay lvh" id="hNivel"></div>
   <div class="hgrid" id="hGrupos"></div>
   
@@ -795,8 +815,8 @@ textarea:focus{outline:none;box-shadow:var(--in),0 0 0 3px rgba(186,130,74,.35)}
   <details><summary>Reglas de la libreta</summary>
    <p>• 1 sello por cada factura de <span class="mn"></span> o más. Tu primera visita vale doble.</p>
    <p>• Tu reloj de <span class="dr"></span> días se reinicia con cada sello. Si se acaba, bajas al último premio que ganaste; ese premio nunca se pierde.</p>
-   <p>• Al completar un premio eliges: usarlo (tus sellos vuelven a cero y recibes un código) o seguir juntando.</p>
-   <p>• El código vale <span class="dc"></span> días, es de un solo uso y va atado a tu celular. Se usa completo en una visita, sin vuelto ni efectivo. Si después del descuento pagas <span class="mn"></span> o más, sumas sello.</p>
+   <p>• Al completar un premio eliges: usarlo (recibes un código y se descuentan los sellos de ese premio; los que sobran se quedan para tu próxima libreta) o seguir juntando para un premio mayor.</p>
+   <p>• El código vale <span class="dc"></span> días (si no lo usas, lo pierdes), es de un solo uso y va atado a tu celular. Se usa completo en una visita, sin vuelto ni efectivo. Si después del descuento pagas <span class="mn"></span> o más, sumas sello.</p>
    <p>• Si usas un código, los demás códigos que tengas se anulan.</p>
    <p>• Cada sello trae un juego corto de Loja (crucigrama, sopa de letras o palabra revuelta), solo si te animas.</p>
   </details>
@@ -833,18 +853,18 @@ textarea:focus{outline:none;box-shadow:var(--in),0 0 0 3px rgba(186,130,74,.35)}
    <div id="instP" class="card instalar oculto"><img src="icon-192-personal-v4.png" alt=""><div><b>Instala la app del personal</b><span>Un ícono en el celular del local para abrir esta pantalla en un toque.</span><div class="ib"><button class="btn peq" onclick="if(!/\/personal\/$/.test(location.pathname)){location.href='personal/?p=personal';return}instalarApp()">Instalar</button></div></div></div>
   </div>
   <div id="pApp" class="oculto">
-   <div class="barra"><span>Atiende: <b id="yo"></b></span><span><a href="#" id="bPkPR" class="oculto" onclick="pkRegistrar('personal');return false">👆 Mi huella</a> &nbsp; <a href="#" id="bInstPR" onclick="if(!/\/personal\/$/.test(location.pathname)){location.href='personal/?p=personal';return false}instalarApp();return false">📲 Instalar</a> &nbsp; <a href="#" onclick="pSalir();return false">Salir</a></span></div>
+   <div class="barra"><span>Atiende: <b id="yo"></b></span><span><a href="#" class="campEq" onclick="abrirAvisosEq('personal');return false">🔔<b id="avNpersonal" class="oculto"></b></a> &nbsp; <a href="#" onclick="guiaPersonal();return false">❓</a> &nbsp; <a href="#" id="bPkPR" class="oculto" onclick="pkRegistrar('personal');return false">👆 Mi huella</a> &nbsp; <a href="#" id="bInstPR" onclick="if(!/\/personal\/$/.test(location.pathname)){location.href='personal/?p=personal';return false}instalarApp();return false">📲 Instalar</a> &nbsp; <a href="#" onclick="pSalir();return false">Salir</a></span></div>
    <div id="msgHP" class="msg"></div>
    <div class="tabs" style="margin-top:12px"><button id="tS" class="on" onclick="pTab('S')">Atender cliente</button><button id="tN" onclick="pTab('N')">Registrar cliente</button></div>
    <div id="pS" class="card">
-    <div class="hint" style="margin-top:0;background:#dfe7d2;border-radius:12px;padding:8px 10px;color:#3f4d2e">🧾 Los sellos se suman <b>solos</b> cuando el cliente da su celular al facturar. Aquí solo atiendes premios, gift cards y cumpleaños.</div>
-    <label for="sCel">Celular del cliente</label><input id="sCel" inputmode="numeric" placeholder="09xxxxxxxx" maxlength="13" onblur="pBuscar()">
+    <div class="hint" style="margin-top:0;background:#dfe7d2;border-radius:12px;padding:8px 10px;color:#3f4d2e">🧾 Los sellos se suman <b>solos</b> al facturar. Tú solo atiendes premios, gift cards y cumpleaños.</div>
+    <h3 style="margin:14px 0 4px">1. Busca al cliente</h3>
+    <label for="sCel">Su celular</label><input id="sCel" inputmode="numeric" placeholder="09xxxxxxxx" maxlength="13" onblur="pBuscar()">
     <div id="sCli" class="cli"></div>
-    <h3 style="margin:16px 0 4px">Canjear premio o gift card</h3>
-    <label for="cCod">Código que muestra el cliente</label><input id="cCod" placeholder="Ej. 7KX4-M9PQ" maxlength="10" style="text-transform:uppercase;letter-spacing:2px;font-weight:700">
-    <label for="cFac">N.º de factura</label><input id="cFac" inputmode="numeric" placeholder="Ej. 12345">
+    <h3 style="margin:16px 0 4px">2. ¿Trae un código de premio o gift card?</h3>
+    <label for="cCod">Escribe el código que te muestra</label><input id="cCod" placeholder="Ej. 7KX4-M9PQ" maxlength="10" style="text-transform:uppercase;letter-spacing:2px;font-weight:700">
     <div id="msgC" class="msg"></div>
-    <button class="btn cobre" id="bC" onclick="pCanjear()">Validar y canjear</button>
+    <button class="btn cobre" id="bC" onclick="pCanjear()">Validar y aplicar descuento</button>
     <div id="rC" class="res"></div>
     <details style="margin-top:14px"><summary>Sello manual (solo si la factura no sumó el sello)</summary>
      <p class="hint">Úsalo solo si la facturación falló. Se avisa al administrador.</p>
@@ -856,7 +876,7 @@ textarea:focus{outline:none;box-shadow:var(--in),0 0 0 3px rgba(186,130,74,.35)}
     </details>
    </div>
    <div id="pN" class="card oculto">
-    <p class="hint" style="margin-top:0">Para clientes que no pueden registrarse solos (por ejemplo, adultos mayores). El correo es opcional.</p>
+    <p class="hint" style="margin-top:0">Solo para quien no puede registrarse solo (por ejemplo, adultos mayores). Los demás escanean el QR de la mesa.</p>
     <label for="nNom">Nombres y apellidos</label><input id="nNom" maxlength="60">
     <label for="nCel">Celular</label><input id="nCel" inputmode="numeric" placeholder="09xxxxxxxx" maxlength="13">
     <label for="nNac">Fecha de nacimiento</label><input id="nNac" type="date" max="2020-12-31" min="1915-01-01">
@@ -866,7 +886,7 @@ textarea:focus{outline:none;box-shadow:var(--in),0 0 0 3px rgba(186,130,74,.35)}
     <div id="msgPN" class="msg"></div>
     <button class="btn" id="bPN" onclick="pNuevo()">Registrar cliente</button>
    </div>
-   <p class="hint" style="text-align:center">Para usar una gift card de regalo: escribe el celular de quien la recibió y su código en <b>Canjear</b>. Si aún no la activó, se activa sola.</p>
+   <p class="hint" style="text-align:center">Gift card de regalo: busca el celular de quien la recibió y escribe su código en el paso 2.</p>
    <p class="hint" style="text-align:center">¿Cliente nuevo? Que escanee el QR de la mesa (o <a id="lReg" target="_blank">ábrelo aquí</a>), o regístralo tú en <b>Registrar cliente</b>.<br>Los pagos de regalos en efectivo los confirma el administrador.</p>
   </div>
  </div>
@@ -902,30 +922,52 @@ textarea:focus{outline:none;box-shadow:var(--in),0 0 0 3px rgba(186,130,74,.35)}
    </div>
   </div>
   <div id="aApp" class="oculto">
-   <div class="barra"><span>Panel del administrador</span><a href="#" onclick="location.reload();return false">Salir</a></div>
-   <div class="menu menu4"><button data-s="inicio" class="on">🏠 Inicio</button><button data-s="clientes,premios,insignias">👥 Clientes y premios</button><button data-s="fotos,regalos">📸 Fotos y regalos</button><button data-s="personal,enlaces,clave">🔐 Ajustes y seguridad</button></div>
+   <div class="barra"><span>Panel del administrador</span><span><a href="#" class="campEq" onclick="abrirAvisosEq('admin');return false">🔔<b id="avNadmin" class="oculto"></b></a> &nbsp; <a href="#" onclick="guiaAdmin();return false">❓ Ayuda</a> &nbsp; <a href="#" onclick="location.reload();return false">Salir</a></span></div>
+   <div class="menu menu4"><button data-s="inicio" class="on">🏠 Inicio</button><button data-s="cobros,clientes,premios,insignias">👥 Clientes y premios</button><button data-s="fotos,regalos">📸 Fotos y regalos</button><button data-s="personal,enlaces,clave">🔐 Ajustes y seguridad</button></div>
    <div id="msgA" class="msg"></div>
-   <div id="s-inicio" class="secA on"><div class="kpi" id="kpi"></div><button class="btn sec peq" onclick="accion('adminResumenAhora',{})">Enviarme el resumen semanal ahora</button><button class="btn sec peq" id="bAvA" onclick="activarAvisos('admin')">🔔 Avisarme en este celular</button><button class="btn sec peq" id="bInstA" onclick="if(!/\/admin\/$/.test(location.pathname)){location.href='admin/?p=admin';return}instalarApp()">📲 Instalar la app del administrador</button><p class="hint">Te llegan al celular los pendientes del día, los regalos por transferencia y las alertas del sistema.</p>
-    <div class="card" style="margin-top:14px"><h2 style="margin-top:0">🧾 Factura de prueba</h2><p class="hint">Simula lo que hará el sistema de facturación: si el celular está registrado y la factura es de $10 o más, el sello se suma solo y le llega el aviso al cliente.</p>
+   <div id="s-inicio" class="secA on">
+    <h2 style="margin:4px 0 8px">Lo de hoy</h2>
+    <div id="hoyA"></div>
+    <details class="card" id="canjeA" style="margin-top:12px"><summary style="font-weight:800;cursor:pointer">🎟️ Canjear código de premio o gift card</summary>
+     <p class="hint">Cuando un cliente te muestre su código, escríbelo aquí con su celular.</p>
+     <label for="aCjCel">Celular del cliente</label><input id="aCjCel" inputmode="numeric" placeholder="09xxxxxxxx" maxlength="13">
+     <label for="aCjCod">Código que te muestra</label><input id="aCjCod" placeholder="Ej. 7KX4-M9PQ" autocapitalize="characters" autocomplete="off" maxlength="9">
+     <button class="btn" id="bCA" onclick="aCanjear()">Validar y aplicar descuento</button>
+     <div id="rCA" class="res"></div></details>
+    <h3 style="margin:18px 0 6px">Cómo vamos</h3>
+    <div class="kpi" id="kpi"></div>
+    <details class="masop"><summary>⚙️ Más opciones</summary>
+     <button class="btn sec peq" onclick="accion('adminResumenAhora',{})">Enviarme el resumen semanal ahora</button><button class="btn sec peq" id="bAvA" onclick="activarAvisos('admin')">🔔 Avisarme en este celular</button><button class="btn sec peq" id="bInstA" onclick="if(!/\/admin\/$/.test(location.pathname)){location.href='admin/?p=admin';return}instalarApp()">📲 Instalar la app del administrador</button><p class="hint">Con "Avisarme en este celular" te llegan los pendientes del día y las alertas.</p>
+     <div class="card" style="margin-top:14px"><h2 style="margin-top:0">🧾 Factura de prueba</h2><p class="hint">Simula lo que hará el sistema de facturación: si el celular está registrado y la factura es de $10 o más, el sello se suma solo y le llega el aviso al cliente.</p>
      <label for="fxCel">Celular del cliente</label><input id="fxCel" inputmode="numeric" placeholder="09xxxxxxxx" maxlength="13">
      <label for="fxFac">N.º de factura</label><input id="fxFac" inputmode="numeric" placeholder="Ej. 12345">
      <label for="fxMon">Monto ($)</label><input id="fxMon" inputmode="decimal" placeholder="Ej. 18,50">
-     <button class="btn" onclick="accion('adminSimularFactura',{celular:$('fxCel').value,factura:$('fxFac').value,monto:$('fxMon').value},function(){$('fxFac').value='';$('fxMon').value=''})">Enviar factura de prueba</button></div></div>
+     <button class="btn" onclick="accion('adminSimularFactura',{celular:$('fxCel').value,factura:$('fxFac').value,monto:$('fxMon').value},function(){$('fxFac').value='';$('fxMon').value=''})">Enviar factura de prueba</button></div>
+    </details>
+   </div>
+   <div id="s-cobros" class="secA card">
+    <h2 style="margin-top:0">🎟️ Premios</h2>
+    <div class="fsel2"><button id="pcA" class="on" onclick="pintarPremios('A')">Por cobrar <b id="pcN"></b></button><button id="pcB" onclick="pintarPremios('B')">Cobrados</button></div>
+    <div id="pcL"></div>
+   </div>
    <div id="s-premios" class="secA card">
     <h2 style="margin-top:0">Premios y reglas</h2>
-    <p class="hint">Los cambios aplican a lo nuevo. Los códigos ya entregados mantienen su valor.</p>
-    <label>Premio nivel 1 ($)</label><input id="valor_n1" inputmode="decimal"><div class="pct" id="p1"></div>
-    <label>Premio nivel 2 ($)</label><input id="valor_n2" inputmode="decimal"><div class="pct" id="p2"></div>
-    <label>Premio nivel 3 ($)</label><input id="valor_n3" inputmode="decimal"><div class="pct" id="p3"></div>
-    <div class="fila"><div><label>Factura mínima ($)</label><input id="minimo_factura" inputmode="decimal"></div><div><label>Días del reloj</label><input id="dias_reloj" inputmode="numeric"></div></div>
-    <div class="fila"><div><label>Días del código</label><input id="dias_codigo" inputmode="numeric"></div><div><label>Postre de cumpleaños</label><div class="hint" style="margin-top:12px">Solo el día del cumpleaños, con consumo.</div><input id="dias_postre" type="hidden"></div></div>
-    <div class="fila"><div><label>Ganancia por $10</label><input id="margen_por_10" inputmode="decimal"></div><div><label>Costo del premio (%)</label><input id="costo_pct" inputmode="decimal"></div></div>
-    <div class="fila"><div><label>Premio Foto del mes (sellos)</label><input id="premio_foto" inputmode="numeric"></div><div><label>Fotos por semana</label><input id="fotos_semana" inputmode="numeric"></div></div>
-    <div class="fila"><div><label>Regalo mínimo ($)</label><input id="regalo_min" inputmode="decimal"></div><div><label>Días del regalo</label><input id="regalo_dias" inputmode="numeric"></div></div>
+    <p class="hint">Los cambios valen desde ahora. Los premios ya entregados no cambian.</p>
+    <label>Premio al llegar a 10 sellos ($)</label><input id="valor_n1" inputmode="decimal"><div class="pct" id="p1"></div>
+    <label>Premio al llegar a 20 sellos ($)</label><input id="valor_n2" inputmode="decimal"><div class="pct" id="p2"></div>
+    <label>Premio al llegar a 30 sellos ($)</label><input id="valor_n3" inputmode="decimal"><div class="pct" id="p3"></div>
+    <div class="fila"><div><label>Consumo mínimo para 1 sello ($)</label><input id="minimo_factura" inputmode="decimal"></div><div><label>Días para volver sin perder sellos</label><input id="dias_reloj" inputmode="numeric"></div></div>
+    <details class="masop"><summary>Avanzado</summary>
+    <div class="fila"><div><label>Días para usar un premio</label><input id="dias_codigo" inputmode="numeric"></div><div><label>Postre de cumpleaños</label><div class="hint" style="margin-top:12px">Solo el día del cumpleaños, con consumo.</div><input id="dias_postre" type="hidden"></div></div>
+    <div class="fila"><div><label>Lo que ganas por cada $10 vendidos ($)</label><input id="margen_por_10" inputmode="decimal"></div><div><label>Lo que te cuesta un premio (% de su valor)</label><input id="costo_pct" inputmode="decimal"></div></div>
+    <p class="hint">Solo sirve para calcular cuánto te cuesta cada premio (lo ves debajo de cada premio).</p>
+    <div class="fila"><div><label>Sellos de premio por la Foto del mes</label><input id="premio_foto" inputmode="numeric"></div><div><label>Fotos que cada cliente sube por semana</label><input id="fotos_semana" inputmode="numeric"></div></div>
+    <div class="fila"><div><label>Gift card mínima ($)</label><input id="regalo_min" inputmode="decimal"></div><div><label>Días para usar una gift card</label><input id="regalo_dias" inputmode="numeric"></div></div>
     <label>Datos para transferencias (los ve el cliente)</label><textarea id="datos_transferencia" rows="4" maxlength="400" placeholder="Banco, tipo de cuenta, número, titular, cédula"></textarea>
     <div class="hint">Si lo dejas vacío, los regalos solo se pagan en efectivo.</div>
     <label>Correo para resúmenes y alertas</label><input id="correo_admin" type="email">
-    <button class="btn" onclick="guardarAj()">Guardar</button>
+    </details>
+    <button class="btn" onclick="guardarAj()">Guardar cambios</button>
    </div>
    <div id="s-personal" class="secA card">
     <h2 style="margin-top:0">Trabajadores</h2>
@@ -940,34 +982,39 @@ textarea:focus{outline:none;box-shadow:var(--in),0 0 0 3px rgba(186,130,74,.35)}
     <h2 style="margin-top:0">Buscar cliente</h2>
     <div class="fila"><div><input id="bCel" inputmode="numeric" placeholder="Celular 09xxxxxxxx"></div><div style="flex:none"><button class="btn peq" style="margin:0;width:auto;padding:12px 14px" onclick="buscarCli()">Buscar</button></div></div>
     <div id="ficha"></div>
-    <h2>Anular un sello</h2><label>N.º de factura</label><input id="anFac" inputmode="numeric"><label>Motivo</label><input id="anMot" maxlength="100">
-    <button class="btn sec peq" onclick="accion('adminAnularSello',{factura:$('anFac').value,motivo:$('anMot').value})">Anular sello</button>
-    <h2>Desbloquear un código</h2><input id="dbCod" placeholder="7KX4-M9PQ" style="text-transform:uppercase">
+    <h2>Quitar un sello mal puesto</h2><p class="hint">Si se sumó un sello por error, escribe el n.º de esa factura.</p><label>N.º de factura</label><input id="anFac" inputmode="numeric"><label>Motivo</label><input id="anMot" maxlength="100">
+    <button class="btn sec peq" onclick="accion('adminAnularSello',{factura:$('anFac').value,motivo:$('anMot').value})">Quitar sello</button>
+    <h2>Desbloquear el código de un premio</h2><p class="hint">Se bloquea si alguien se equivoca 5 veces al escribirlo en caja.</p><input id="dbCod" placeholder="7KX4-M9PQ" style="text-transform:uppercase">
     <button class="btn sec peq" onclick="accion('adminDesbloquearCodigo',{codigo:$('dbCod').value})">Desbloquear</button>
    </div>
    <div id="s-fotos" class="secA card">
     <h2 style="margin-top:0">Fotos de clientes</h2>
     <div class="tabs tabsW"><button id="fa-PENDIENTE" class="on" onclick="aFotos('PENDIENTE')">Por revisar</button><button id="fa-APROBADA" onclick="aFotos('APROBADA')">Aprobadas</button><button id="fa-GANADORA" onclick="aFotos('GANADORA')">Ganadoras</button><button id="fa-BANCO" onclick="aFotos('BANCO')">Banco de contenido</button><button id="fa-ELIMINADA" onclick="aFotos('ELIMINADA')">Eliminadas</button></div>
     <div id="aFotosL"></div>
-    <p class="hint">Las fotos aprobadas entran a la votación del mes en la app. Cada mes elige en "Aprobadas" la foto más creativa con "⭐ Elegir como la más creativa" (puedes cambiarla hasta fin de mes; el 25 te llega un recordatorio si falta). El 1 de cada mes se premian solas 2 fotos de personas distintas: la Elegida por La Herencia y la más votada por el público (sin contar la tuya). Cada cliente recibe sus sellos y a ti te llega un aviso. En "Banco de contenido" están solo las fotos que el cliente autorizó para redes: descárgalas o arma la historia lista para Instagram. Solo los administradores eliminan fotos: si un cliente lo pide en persona, toca "Eliminar (lo pidió el cliente)". Cada eliminación queda registrada en "Eliminadas" (quién, cuándo y por qué). "Quitar permiso de redes" la deja en la app pero fuera del banco.</p>
+    <p class="hint">Revisa las fotos en "Por revisar": aprueba las buenas y no apruebes las demás (el cliente recibe el motivo).</p>
+    <details class="masop"><summary>ⓘ ¿Cómo funciona?</summary><p class="hint">• Las aprobadas entran a la votación del mes.<br>• En "Aprobadas" elige cada mes la más creativa con ⭐ (el 25 te recordamos).<br>• El día 1 se premian solas 2 fotos: la elegida por La Herencia y la más votada.<br>• "Banco de contenido": fotos que el cliente autorizó para redes.<br>• Si un cliente pide eliminar su foto, aparece marcada: toca "Eliminar ya".</p></details>
    </div>
    <div id="s-regalos" class="secA card">
     <h2 style="margin-top:0">Gift cards de regalo</h2>
     <div class="tabs"><button id="ra-REVISION" class="on" onclick="aRegalos('REVISION')">Por aprobar</button><button id="ra-ESPERA_PAGO" onclick="aRegalos('ESPERA_PAGO')">En caja</button><button id="ra-TODOS" onclick="aRegalos('TODOS')">Todos</button></div>
     <div id="aRegL"></div>
-    <p class="hint">Transferencias: abre el comprobante, revisa que el dinero llegó a la cuenta y toca Aprobar. Efectivo: lo confirma el trabajador en su app con el código de pedido.</p>
+    <p class="hint"><b>Por aprobar</b> (transferencias): abre el comprobante, revisa que el dinero llegó y toca Aprobar.<br><b>En caja</b> (efectivo): cuando el cliente pague, toca Aprobar pago.</p>
    </div>
    <div id="s-insignias" class="secA card">
-    <h3>Sorpresas</h3><p class="hint">Clientes que resolvieron los juegos de sus sellos. Solo aparecen quienes resolvieron <b>sin pistas</b> juegos de los <b>niveles 2 y 3</b> en el último mes (después de un mes salen de la lista). El premio sorpresa es 1 sello.</p>
+    <h3>Sorpresas</h3><p class="hint">Se regalan <b>solas</b>: quien resuelve sin pistas un juego del nivel 3 puede ganar 1 sello. Aquí ves quién los resolvió este último mes.</p>
+    <div class="reloj" style="margin:10px 0">🎁<div>Sellos sorpresa este mes<br><b id="sorpN">0 de 10</b></div></div>
+    <label for="sorpresa_cupo_mes">Cupo de sellos sorpresa por mes</label><input id="sorpresa_cupo_mes" inputmode="numeric">
+    <label for="sorpresa_prob">Probabilidad de ganar al resolver (%)</label><input id="sorpresa_prob" inputmode="numeric">
+    <button class="btn sec peq" onclick="guardarAj()">Guardar cupo y probabilidad</button>
     <div class="fil"><button class="btn sec peq" id="insF" onclick="INSF=INSF?'':'SIN_PREMIO';aInsignias()">Ver solo sin premio</button></div>
     <div id="insA"></div>
    </div>
    <div id="s-enlaces" class="secA card">
-    <h2 style="margin-top:0">Enlaces</h2>
+    <h2 style="margin-top:0">Enlaces para compartir</h2>
     <label>Registro de clientes (para el QR de las mesas)</label><div class="url" id="uReg"></div>
     <label>App del personal</label><div class="url" id="uPer"></div>
     <label>Este panel</label><div class="url" id="uAdm"></div>
-    <p class="hint" id="ver"></p>
+    <p class="hint" id="sistA"></p><p class="hint" id="ver"></p>
    </div>
    <div id="s-clave" class="secA card">
     <h2 style="margin-top:0">Cambiar mi clave</h2>
@@ -1198,7 +1245,7 @@ function arrancar(){
 
 
 /* ===== REGISTRO ===== */
-var NIV=[[1,10,5],[2,20,12],[3,30,20]];
+var NIVREG=[[1,10,5],[2,20,12],[3,30,20]]; // premios para la pantalla de registro (NIV son los nombres de los niveles)
 function iniciarRegistro(){
  ver('registro');
  if(leerLS('taita_t')){$('yaTengo').className='card';$('aMia').href=urlCon('p=mi');}
@@ -1206,13 +1253,13 @@ function iniciarRegistro(){
  pintarNiv();
  llamar('inicio',{inv:P.inv||'',vf:P.vf||''}).then(function(r){
   if(!r.ok)return;
-  NIV=r.niveles||NIV; NIVR=NIV; MINR=r.minimo||MINR; pintarNiv(); todos('.mn',function(e){e.textContent=dinero(r.minimo)});
+  NIVREG=r.niveles||NIVREG; NIVR=NIVREG; MINR=r.minimo||MINR; pintarNiv(); todos('.mn',function(e){e.textContent=dinero(r.minimo)});
   if(r.inv){P.invId=r.inv;$('invBox').textContent='Te invitó '+r.invNombre+'. ¡Bienvenido!';$('invBox').className='msg ok';$('invCampo').className='oculto';
   if(r.vf){$('invBox').className='oculto';$('vfBox').className='card vfcard';$('vfBox').innerHTML='<img src="'+r.vf.mini+'" alt=""><div><div class="fk">📸 Foto del mes</div><b>Ayuda a '+h(r.invNombre)+' a ganar</b>'+(r.vf.texto?'<em>“'+h(r.vf.texto)+'”</em>':'')+'<span>Únete gratis a La Libreta del Taita. Desde tu primera visita puedes votar por su foto y empiezas a juntar sellos para tus premios.</span><button class="btn peq" style="margin-top:10px" onclick="document.querySelector(\'.sep\').scrollIntoView({behavior:\'smooth\'})">Unirme gratis</button></div>'}}
  });
  $('invBox').className='oculto';$('vfBox').className='oculto';
 }
-function pintarNiv(){$('niv').innerHTML=NIV.map(function(l){return '<div><b>'+dinero(l[2])+'</b><span>'+l[1]+' sellos'+(l[0]==3?'<br>+ 1 amigo':'')+'</span></div>'}).join('')}
+function pintarNiv(){$('niv').innerHTML=NIVREG.map(function(l){return '<div><b>'+dinero(l[2])+'</b><span>'+l[1]+' sellos'+(l[0]==3?'<br>+ 1 amigo':'')+'</span></div>'}).join('')}
 function registrar(){
  var b=$('enviar'); msg('msgF','');
  var d={nombres:$('nombres').value,celular:$('celular').value,correo:$('correo').value,nacimiento:$('nac').value,invito:$('invito').value,inv:P.invId||'',regalo:P.p=='regalo'?(P.c||''):'',acepto:$('acepto').checked,web:$('web').value};
@@ -1256,7 +1303,7 @@ function sello(k,on,nuevo,num){ if(!on) return '<button class="st off" onclick="
  return '<button class="st on med'+(nuevo?' nuevo pop':'')+'" onclick="hojaHistoria('+k+')" aria-label="Sello '+(k%30+1)+'"><img src="'+medalla(k)+'" alt=""></button>'}
 function medalla(k){return MED[Math.floor((k%30)/10)]}
 function pintarLibreta(anim){
- var nom=L.nombre||''; $('av').textContent=nom.slice(0,1).toUpperCase(); titulo(TAB); pintarCampana();
+ var nom=L.nombre||''; $('av').textContent=nom.slice(0,1).toUpperCase(); titulo(TAB); pintarCampana(); pintarTeaser();
  var s=L.sellos, niv=L.niveles, sig=null; niv.forEach(function(l){if(!sig&&s<l.s)sig=l});
  var lo=0; niv.forEach(function(l){if(sig&&l.s<sig.s)lo=l.s}); var hi=sig?sig.s:L.tope; if(!sig) lo=niv.length>1?niv[niv.length-2].s:0;
  var nHist=Math.min(L.totalSellos,30);
@@ -1270,7 +1317,7 @@ function pintarLibreta(anim){
  else $('reloj').innerHTML=L.asegurado?'<div class="relojtx" style="margin-top:14px">Tu premio está asegurado. Con tu próximo sello arranca tu reloj de '+L.diasReloj+' días.</div>':(!s?'<div class="relojtx" style="margin-top:14px">Tu reloj empieza con tu primer sello: da tu número de celular al facturar al pagar una cuenta de '+dinero(L.minimo)+' o más.</div>':'');
  // premio ganado
  if(L.ganado){$('nivelGanado').innerHTML='<div class="card ganado"><h2>¡Ganaste '+dinero(L.valorGanado)+' de consumo!</h2><p style="margin:0 0 4px">¿Lo usas ahora o sigues juntando para el siguiente premio?</p><button class="btn cobre" onclick="preguntar()">Usar mis '+dinero(L.valorGanado)+'</button><button class="btn sec peq" onclick="this.parentNode.style.display=\'none\'">Seguir juntando</button><div class="hint" style="text-align:center">Si sigues, este premio queda asegurado.</div></div>'}else $('nivelGanado').innerHTML='';
- $('codigos').innerHTML=L.codigos.map(function(k,i){return '<div class="gc"><img src="'+IMG_LOGO+'" style="width:70px;display:block;margin-bottom:10px;position:relative" alt=""><div class="v">'+dinero(k.valor)+'</div><div class="l">'+(k.regalo?'Regalo de '+h(k.regalo===true?'un amigo':k.regalo):'Gift card de consumo')+'</div>'+(k.bloqueado?'<div class="vv" style="color:#fff;font-weight:700">Bloqueada por intentos fallidos. Habla con el administrador.</div>':'<div class="cod">'+h(k.codigo)+'</div>')+'<div class="vv">Muéstrala en caja con tu celular.<br>Vence el '+h(k.venceTxt)+' · <b id="cc'+i+'"></b></div></div>'}).join('');
+ $('codigos').innerHTML=L.codigos.map(function(k,i){return '<div class="gc"><img src="'+IMG_LOGO+'" style="width:70px;display:block;margin-bottom:10px;position:relative" alt=""><div class="v">'+dinero(k.valor)+'</div><div class="l">'+(k.regalo?'Regalo de '+h(k.regalo===true?'un amigo':k.regalo):'Gift card de consumo')+'</div>'+(k.bloqueado?'<div class="vv" style="color:#fff;font-weight:700">Bloqueada por intentos fallidos. Habla con el administrador.</div>':'<div class="cod">'+h(k.codigo)+'</div>')+'<div class="vv">Muéstrala en caja con tu celular.<br>Úsala hasta el '+h(k.venceTxt)+' o la pierdes · <b id="cc'+i+'"></b></div></div>'}).join('');
  $('cumple').innerHTML=L.cumple?'<div class="card ganado"><h2>¡Feliz cumpleaños!</h2><p style="margin:0"><b>Hoy</b> tu postre va de regalo con tu consumo en La Herencia. Dile tu celular a quien te atienda.</p></div>':'';
  // sellos del tramo actual
  var base=Math.max(0,L.totalSellos-s), g='';
@@ -1284,7 +1331,7 @@ function pintarLibreta(anim){
  var txt='Te invito a La Herencia (Loja). Únete a La Libreta del Taita, tu primera visita vale doble: '+L.invitar;
  $('wa').href=waLink('',txt);
  $('refs').textContent=L.referidosTotal?('Amigos que ya vinieron por ti: '+L.referidosTotal):'';
- $('hist').innerHTML=L.historial.length?L.historial.map(function(x){return '<tr><td>'+h(x.fecha)+'</td><td>'+h(x.tipo)+'</td><td style="text-align:right;font-weight:700;color:'+(x.cantidad>0?'#5D6E48':'#BA824A')+'">'+(x.cantidad>0?'+':'')+x.cantidad+'</td></tr>'}).join(''):'<tr><td>Aún no tienes movimientos.</td></tr>';
+ $('hist').innerHTML=L.historial.length?L.historial.slice(0,3).map(function(x){return '<tr><td>'+h(x.fecha)+'</td><td>'+h(tipoMov(x))+'</td><td style="text-align:right;font-weight:700;color:'+(x.cantidad>0?'#5D6E48':'#BA824A')+'">'+(x.cantidad>0?'+':'')+x.cantidad+'</td></tr>'}).join(''):'<tr><td>Aún no tienes movimientos.</td></tr>';
  pintarFotos(); pintarRegalos();
  todos('.mn',function(e){e.textContent=dinero(L.minimo)});todos('.dr',function(e){e.textContent=L.diasReloj});todos('.dc',function(e){e.textContent=L.diasCodigo});
  $('stH').innerHTML=nHist+' <small>/30</small>';$('stA').textContent=L.referidosTotal||0;
@@ -1306,13 +1353,17 @@ function etiquetaSello(k){if(!cruciK(k))return 'Sello '+(k+1);
  return 'Sello '+(k+1)+(retoOk(k)?'<span class="jugar ok">✓ Resuelto</span>':'<span class="jugar">'+JN[cruciK(k).tipo]+'</span>')}
 var JN={cruci:'Crucigrama',sopa:'Sopa de letras',revuelta:'Palabra revuelta'};
 function pintarHist(){var nHist=Math.min(L.totalSellos,30),ch='';
- for(var gI=0;gI<3;gI++){var c=Math.max(0,Math.min(10,nHist-gI*10));ch+='<button class="L'+gI+(gI==GSEL?' on':'')+'" onclick="GSEL='+gI+';pintarHist()">'+NIV[gI].n+'<b>'+c+'/10</b></button>'}
+ for(var gI=0;gI<3;gI++){var c=Math.max(0,Math.min(10,nHist-gI*10));ch+='<button class="L'+gI+(gI==GSEL?' on':'')+'" onclick="GSEL='+gI+';pintarHist()">Nivel '+(gI+1)+'<b>'+c+'/10</b></button>'}
  $('hChips').innerHTML=ch;var hg='',des=0,gan=0;
  for(var k=GSEL*10;k<GSEL*10+10;k++){var on=k<nHist;if(on)gan++;
   hg+='<div class="it'+(on?' on':'')+'">'+selloH(k,on)+(on?etiquetaSello(k):'Por ganar')+'</div>'}
  $('hNivel').className='clay lvh L'+GSEL;
- $('hNivel').innerHTML='<div class="dot">'+(GSEL+1)+'</div><div style="flex:1"><b>Nivel '+(GSEL+1)+' · '+NIV[GSEL].n+'</b><span>'+NIV[GSEL].d+' · '+gan+' de 10 sellos</span><div class="bar"><i style="width:'+(gan*10)+'%"></i></div></div>';
+ $('hNivel').innerHTML='<button class="nflecha" aria-label="Nivel anterior" onclick="cambiarNivel(-1)"'+(GSEL?'':' disabled')+'>‹</button><div class="dot">'+(GSEL+1)+'</div><div style="flex:1"><b>Nivel '+(GSEL+1)+' · '+NIV[GSEL].n+'</b><span>'+NIV[GSEL].d+' · '+gan+' de 10 sellos</span><div class="bar"><i style="width:'+(gan*10)+'%"></i></div></div><button class="nflecha" aria-label="Nivel siguiente" onclick="cambiarNivel(1)"'+(GSEL<2?'':' disabled')+'>›</button>';
  $('hGrupos').className='hgrid L'+GSEL;$('hGrupos').innerHTML=hg}
+function cambiarNivel(d){var n=GSEL+d;if(n<0||n>2)return;GSEL=n;pintarHist()}
+/* deslizar con el dedo sobre los sellos para cambiar de nivel */
+(function(){var x0=null,y0=0;document.addEventListener('touchstart',function(e){var g=e.target.closest&&e.target.closest('#hGrupos,#hNivel');x0=g?e.touches[0].clientX:null;y0=g?e.touches[0].clientY:0},{passive:true});
+ document.addEventListener('touchend',function(e){if(x0===null)return;var t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)cambiarNivel(dx<0?1:-1)},{passive:true})})();
 function ahora(){return Date.now()-desfase}
 function partes(ms){ms=Math.max(0,ms);return [Math.floor(ms/864e5),Math.floor(ms%864e5/36e5),Math.floor(ms%36e5/6e4),Math.floor(ms%6e4/1e3)]}
 function tic(){ if(!L)return;
@@ -1329,7 +1380,7 @@ function hojaHistoria(k){var n=Math.floor((k%30)/10),f=L.coleccion[k]?L.coleccio
  '<div class="sh-meta"><span>'+(f?'Ganado el '+h(f):'')+'</span><b>Sello '+(k%30+1)+' de 30</b></div>'+bloqueReto(k)+'</div>'+
  '<div class="glass sh-bar"><button class="btn sec" onclick="cerrarHoja()">Cerrar</button></div>')}
 var JI={cruci:'<path d="M10 10h16v16H10zM26 10h16v16H26zM26 26h16v16H26zM26 42h16v12H26z"/>',sopa:'<circle cx="28" cy="28" r="14"/><path d="M38 38l14 14"/>',revuelta:'<path d="M8 20h30l-6-6M8 20l6 6M56 44H26l6 6M56 44l-6-6"/>'};
-var JT={cruci:'Completa las 3 palabras con sus definiciones.',sopa:'Encuentra las palabras: toca la primera letra y luego la última.',revuelta:'Ordena las letras para formar la palabra.'};
+var JT={cruci:'Escribe una letra en cada casilla. El <b>número pequeño</b> marca la casilla donde empieza cada palabra; búscalo abajo para ver su pista. Las rayitas ___ son la palabra que falta.',sopa:'Encuentra las palabras: toca la primera letra y luego la última.',revuelta:'Ordena las letras para formar la palabra. Si te equivocas, toca la letra puesta para quitarla.'};
 function bloqueReto(k){var r=cruciK(k);if(!r)return '';var n=Math.floor((k%30)/10);
  if(retoOk(k))return '<div class="reto ok"><b>✓ '+JN[r.tipo]+' resuelto</b><p>¡El Taita está orgulloso, mijo! Con tu próximo sello viene otro juego.</p></div>';
  var o='<div class="reto L'+n+'" id="reto" data-k="'+k+'"><div class="retoH"><i class="ji"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">'+JI[r.tipo]+'</svg></i><div style="flex:1"><b>'+JN[r.tipo]+'</b><small>'+NIV[n].n+'</small></div><span>Opcional</span></div><p>'+(r.tipo=='sopa'&&r.grid.length>=8?'Encuentra las palabras. Pueden ir en diagonal, hacia arriba o al revés: toca la primera letra y luego la última.':r.tipo=='sopa'&&r.grid.length==7?'Encuentra las palabras (también en diagonal): toca la primera letra y luego la última.':JT[r.tipo])+'</p>';
@@ -1338,47 +1389,71 @@ function bloqueReto(k){var r=cruciK(k);if(!r)return '';var n=Math.floor((k%30)/1
  else o+=cruciH(r)+'<button class="btn" style="margin-top:14px" onclick="responderCruci('+k+',this)">Comprobar</button><div class="retoM" id="retoM"></div>'+botonPista(k)+'';
  return o+'</div>'}
 /* palabra revuelta */
-function revH(r){REVFIJ='';REV=[];return '<div class="rvP">'+h(r.c)+'</div><div class="rvS" id="rvS">'+Array(r.n+1).join('<i></i>')+'</div><div class="rvL">'+r.letras.map(function(l,i){return '<button data-i="'+i+'" onclick="revTap(this)">'+l+'</button>'}).join('')+'</div><button class="lnk" onclick="revBorrar()">Borrar</button>'}
-var REV=[];
-/* pistas: 2 por juego (Fabricio 28-nov). crucigrama: completa una palabra; sopa: marca inicio y fin; revuelta: primeras letras */
+function revH(r){RVF={};REV=[];RPK=null;var sl='';for(var j=0;j<r.n;j++)sl+='<i data-j="'+j+'" onclick="revSlot(this)"></i>';return '<div class="rvP">'+h(r.c)+'</div><div class="rvS" id="rvS">'+sl+'</div><div class="rvL">'+r.letras.map(function(l,i){return '<button data-i="'+i+'" onclick="revTap(this)">'+l+'</button>'}).join('')+'</div><button class="lnk" onclick="revBorrar()">Borrar</button>'}
+/* pistas: 2 por juego. Fabricio 1-dic: no resolver por el cliente. crucigrama y revuelta: titilan todas las casillas sin resolver y el cliente elige cuál destapar; sopa: el cliente toca la palabra que no encuentra y se marca su primera letra */
 var MAXP=2;
 function pistasUsadas(g){return Math.min(MAXP,Number(leerLS('taita_pista_'+g))||0)}
 function botonPista(k){var u=pistasUsadas(cruciK(k).g);return '<button class="pista" id="bPista" onclick="pedirPista('+k+',this)"'+(u>=MAXP?' disabled':'')+'><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 46h16M26 54h12M32 8a16 16 0 0 0-9 29c2 2 3 4 3 7h12c0-3 1-5 3-7a16 16 0 0 0-9-29z"/></svg>'+(u>=MAXP?'Ya usaste tus '+MAXP+' pistas':'Pedir una pista <em>· quedan '+(MAXP-u)+'</em>')+'</button>'}
-function pedirPista(k,b){var r=cruciK(k),u=pistasUsadas(r.g);if(u>=MAXP)return;var i;
- if(r.tipo=='sopa'){i=r.palabras.map(function(w,j){return SOPA.hall.indexOf(w)<0?j:-1}).filter(function(j){return j>=0})[0];if(i===undefined)return}
- else if(r.tipo=='revuelta')i=u+1;
- else i=u;
- cargando(b,true);llamar('pista',{t:T,g:r.g,i:i}).then(function(x){guardarLS('taita_pista_'+r.g,String(u+1));
-  if(x.tipo=='sopa'){var p=x.pos;[[p[0],p[1]],[p[2],p[3]]].forEach(function(c){var e=document.querySelector('.sp button[data-x="'+c[1]+'"][data-y="'+c[0]+'"]');if(e)e.classList.add('pi')});
-   $('retoM').innerHTML='<span class="ok">Pista: <b>'+h(x.palabra)+'</b> empieza y termina en las letras que brillan.</span>'}
-  else if(x.tipo=='revuelta'){REVFIJ=x.letras;revBorrar();$('retoM').innerHTML='<span class="ok">Pista: la palabra empieza con <b>'+h(x.letras)+'</b>.</span>'}
-  else{var ins=[].slice.call(document.querySelectorAll('#reto .cc input'));x.palabra.split('').forEach(function(l,j){ins.forEach(function(e){if((' '+e.dataset.w+' ').indexOf(' '+x.i+':'+j+' ')>=0){e.value=l;e.parentNode.classList.add('pi')}})});
-   $('retoM').innerHTML='<span class="ok">Pista: te completamos la palabra '+(x.i+1)+'.</span>'}
+function cruciVacias(){var v=[].slice.call(document.querySelectorAll('#reto .cc input')).filter(function(e){return !e.value});
+ return v}
+var CPK=null;
+function cruciElegir(e){if(!CPK||!e.parentNode.classList.contains('pe'))return false;var k=CPK.k,b=$('bPista'),p=e.dataset.w.split(' ')[0].split(':');
+ todos('#reto .cc.pe',function(c){c.classList.remove('pe')});CPK=null;e.blur();
+ var r=cruciK(k),u=pistasUsadas(r.g);if(b)cargando(b,true);
+ llamar('pista',{t:T,g:r.g,i:Number(p[0]),j:Number(p[1])}).then(function(x){guardarLS('taita_pista_'+r.g,String(u+1));
+  [].slice.call(document.querySelectorAll('#reto .cc input')).forEach(function(c){if((' '+c.dataset.w+' ').indexOf(' '+x.i+':'+x.j+' ')>=0){c.value=x.letra;c.readOnly=true;c.parentNode.classList.add('pi')}});
+  $('retoM').innerHTML='<span class="ok">💡 Esa casilla lleva la letra <b>'+h(x.letra)+'</b>. ¡El resto es tuyo!</span>';var bb=$('bPista');if(bb)bb.outerHTML=botonPista(k)}).catch(function(er){if(b)cargando(b,false);$('retoM').textContent=er.message||'No se pudo pedir la pista.'});return true}
+var SPK=null;
+function sopaElegir(e){if(!SPK||!e.classList.contains('pe'))return;var k=SPK.k;SPK=null;todos('.spW span.pe',function(x){x.classList.remove('pe')});pedirPista(k,$('bPista'),cruciK(k).palabras.indexOf(e.dataset.w))}
+function pedirPista(k,b,i){var r=cruciK(k),u=pistasUsadas(r.g);if(u>=MAXP)return;var j;
+ if(r.tipo=='sopa'){if(i===undefined){var fal=r.palabras.filter(function(w){return SOPA.hall.indexOf(w)<0});if(!fal.length)return;
+  todos('.spW span',function(e){if(fal.indexOf(e.dataset.w)>=0)e.classList.add('pe')});SPK={k:k,b:b};
+  $('retoM').innerHTML='<span class="ok">💡 ¿Cuál palabra no encuentras? Tócala en la lista y te marcamos su primera letra.</span>';return}}
+ else if(r.tipo=='revuelta'){var sv=[].slice.call(document.querySelectorAll('#rvS i')).filter(function(e){return !RVF[e.dataset.j]});
+  if(!sv.length)return;todos('#rvS i.pe',function(e){e.classList.remove('pe')});sv.forEach(function(e){e.classList.add('pe')});RPK={k:k};
+  $('retoM').innerHTML='<span class="ok">💡 Elige la rayita que quieras: toca <b>una</b> de las que titilan y te decimos qué letra va ahí.</span>';return}
+ else{var cv=cruciVacias();if(!cv.length){$('retoM').textContent='Ya llenaste todas las casillas. Toca Comprobar.';return}
+  todos('#reto .cc.pe',function(c){c.classList.remove('pe')});cv.forEach(function(e){e.parentNode.classList.add('pe')});CPK={k:k};
+  $('retoM').innerHTML='<span class="ok">💡 Elige la casilla que quieras: toca <b>una</b> de las que titilan y te decimos qué letra va ahí.</span>';return}
+ cargando(b,true);llamar('pista',{t:T,g:r.g,i:i,j:j}).then(function(x){guardarLS('taita_pista_'+r.g,String(u+1));
+  if(x.tipo=='sopa'){todos('.sp button.pi',function(e){e.classList.remove('pi')});var e0=document.querySelector('.sp button[data-x="'+x.inicio[1]+'"][data-y="'+x.inicio[0]+'"]');if(e0)e0.classList.add('pi');
+   $('retoM').innerHTML='<span class="ok">💡 La palabra <b>'+h(x.palabra)+'</b> empieza en la letra que titila. Tócala y luego busca dónde termina.</span>'}
+  else{[].slice.call(document.querySelectorAll('#reto .cc input')).forEach(function(e){if((' '+e.dataset.w+' ').indexOf(' '+x.i+':'+x.j+' ')>=0){e.value=x.letra;e.readOnly=true;e.parentNode.classList.add('pi')}});
+   $('retoM').innerHTML='<span class="ok">💡 Te pusimos la letra <b>'+h(x.letra)+'</b> en la palabra '+(x.i+1)+'. ¡El resto es tuyo!</span>'}
   b.outerHTML=botonPista(k)}).catch(function(e){cargando(b,false);$('retoM').textContent=e.message||'No se pudo pedir la pista.'})}
-function revTap(b){if(b.disabled)return;var sl=document.querySelectorAll('#rvS i');if(REV.length>=sl.length)return;REV.push(b);b.disabled=true;sl[REV.length-1].textContent=b.textContent;sl[REV.length-1].className='on'}
-function revBorrar(){REV.forEach(function(b){b.disabled=false});REV=[];todos('#rvS i',function(x){x.textContent='';x.className=''});
- REVFIJ.split('').forEach(function(l){var b=[].slice.call(document.querySelectorAll('.rvL button')).filter(function(e){return !e.disabled&&e.textContent==l})[0];if(b){revTap(b);document.querySelectorAll('#rvS i')[REV.length-1].className='on fij'}})}
-var REVFIJ='';
-function responderRev(k,b){var w=REV.map(function(x){return x.textContent}).join('');if(w.length<cruciK(k).n){$('retoM').textContent='Usa todas las letras.';return}enviarJuego(k,w,b,function(){revBorrar()})}
+var REV=[],RVF={},RPK=null;
+function revSlots(){return [].slice.call(document.querySelectorAll('#rvS i'))}
+function revTap(b){if(b.disabled)return;var e=revSlots().filter(function(x){var j=x.dataset.j;return !RVF[j]&&!REV[j]})[0];if(!e)return;
+ REV[e.dataset.j]=b;b.disabled=true;e.textContent=b.textContent;e.className='on'}
+function revQuitar(j){var b=REV[j];if(!b)return;b.disabled=false;REV[j]=null;var e=revSlots()[j];e.textContent='';e.className=''}
+function revSlot(e){var j=Number(e.dataset.j);if(RPK&&e.classList.contains('pe')){revElegir(j);return}if(!RVF[j])revQuitar(j)}
+function revBorrar(){REV.forEach(function(b,j){if(b)revQuitar(j)})}
+function revFijar(j,l){revQuitar(j);var bs=[].slice.call(document.querySelectorAll('.rvL button')),b=bs.filter(function(x){return !x.disabled&&x.textContent==l})[0];
+ if(!b){var jj=-1;REV.forEach(function(x,q){if(jj<0&&x&&x.textContent==l)jj=q});if(jj>=0){b=REV[jj];revQuitar(jj)}}
+ if(b)b.disabled=true;RVF[j]={l:l,b:b};var e=revSlots()[j];e.textContent=l;e.className='on fij'}
+function revElegir(j){var k=RPK.k,r=cruciK(k),u=pistasUsadas(r.g),b=$('bPista');RPK=null;todos('#rvS i.pe',function(e){e.classList.remove('pe')});if(b)cargando(b,true);
+ llamar('pista',{t:T,g:r.g,i:0,j:j}).then(function(x){guardarLS('taita_pista_'+r.g,String(u+1));revFijar(x.j,x.letra);
+  $('retoM').innerHTML='<span class="ok">💡 Ahí va la letra <b>'+h(x.letra)+'</b>. ¡El resto es tuyo!</span>';var bb=$('bPista');if(bb)bb.outerHTML=botonPista(k)}).catch(function(er){if(b)cargando(b,false);$('retoM').textContent=er.message||'No se pudo pedir la pista.'})}
+function responderRev(k,b){var w=revSlots().map(function(e,j){return RVF[j]?RVF[j].l:(REV[j]?REV[j].textContent:'')});if(w.some(function(x){return !x})){$('retoM').textContent='Usa todas las letras.';return}enviarJuego(k,w.join(''),b,function(){revBorrar()})}
 /* sopa de letras */
 var SOPA={a:null,hall:[],lin:[]};
 function sopaH(r){SOPA={a:null,hall:[],lin:[]};var o='<div class="sp n'+r.grid.length+'" style="grid-template-columns:repeat('+r.grid.length+',1fr)">';r.grid.forEach(function(f,y){f.split('').forEach(function(l,x){o+='<button data-x="'+x+'" data-y="'+y+'" onclick="sopaTap(this)">'+l+'</button>'})});
- return o+'</div><div class="spW">'+r.palabras.map(function(w){return '<span data-w="'+w+'">'+w+'</span>'}).join('')+'</div>'}
+ return o+'</div><div class="spW">'+r.palabras.map(function(w){return '<span data-w="'+w+'" onclick="sopaElegir(this)">'+w+'</span>'}).join('')+'</div>'}
 function sopaTap(b){var k=Number($('reto').dataset.k),r=cruciK(k),x=Number(b.dataset.x),y=Number(b.dataset.y);
  if(!SOPA.a){SOPA.a=[y,x];b.classList.add('sel');return}
  var a=SOPA.a;SOPA.a=null;todos('.sp button.sel',function(e){e.classList.remove('sel')});
  var dy=Math.sign(y-a[0]),dx=Math.sign(x-a[1]),L=Math.max(Math.abs(y-a[0]),Math.abs(x-a[1]))+1;if((y-a[0])&&(x-a[1])&&Math.abs(y-a[0])!==Math.abs(x-a[1]))return;
  var w='',cs=[];for(var i=0;i<L;i++){var yy=a[0]+dy*i,xx=a[1]+dx*i;w+=r.grid[yy][xx];cs.push(document.querySelector('.sp button[data-x="'+xx+'"][data-y="'+yy+'"]'))}
- if(r.palabras.indexOf(w)>=0&&SOPA.hall.indexOf(w)<0){SOPA.hall.push(w);SOPA.lin.push([a[0],a[1],y,x].join(','));cs.forEach(function(e){e.classList.add('ok')});document.querySelector('.spW span[data-w="'+w+'"]').className='ok';
+ if(r.palabras.indexOf(w)>=0&&SOPA.hall.indexOf(w)<0){SOPA.hall.push(w);SOPA.lin.push([a[0],a[1],y,x].join(','));cs.forEach(function(e){e.classList.add('ok')});todos('.sp button.pi',function(e){e.classList.remove('pi')});document.querySelector('.spW span[data-w="'+w+'"]').className='ok';
   if(SOPA.hall.length==r.palabras.length)enviarJuego(k,SOPA.lin.join(';'),null)}
  else{cs.forEach(function(e){e.classList.add('mal');setTimeout(function(){e.classList.remove('mal')},500)})}}
 function enviarJuego(k,resp,b,siMal){if(b)cargando(b,true);llamar('reto',{t:T,g:cruciK(k).g,resp:resp,pistas:pistasUsadas(cruciK(k).g)}).then(function(x){if(b)cargando(b,false);
   if(x.correcto){if(x.libreta){L=x.libreta;pintarHist()}$('reto').className='reto ok';$('reto').innerHTML='<b>🎉 ¡Lo lograste!</b><p>Sabes de Loja como un lojano de cepa. Con tu próximo sello viene otro juego.</p>'}
   else{$('retoM').textContent='Casi… inténtalo otra vez, mijo.';if(siMal)siMal()}}).catch(function(e){if(b)cargando(b,false);$('retoM').textContent=e.message||'No se pudo enviar.'})}
-function cruciH(r){var G={},num={},FIJ={};r.w.forEach(function(q,wi){num[q.x+','+q.y]=wi+1;if(q.l)FIJ[q.x+','+q.y]=q.l;for(var i=0;i<q.n;i++){var x=q.d=='h'?q.x+i:q.x,y=q.d=='v'?q.y+i:q.y;G[x+','+y]=(G[x+','+y]||[]).concat([wi+':'+i])}});
+function cruciH(r){var G={},num={},FIJ={};r.w.forEach(function(q,wi){var kk=q.x+','+q.y;num[kk]=(num[kk]?num[kk]+' y ':'')+(wi+1);if(q.l)FIJ[q.x+','+q.y]=q.l;for(var i=0;i<q.n;i++){var x=q.d=='h'?q.x+i:q.x,y=q.d=='v'?q.y+i:q.y;G[x+','+y]=(G[x+','+y]||[]).concat([wi+':'+i])}});
  var o='<div class="cru" style="grid-template-columns:repeat('+r.ancho+',1fr)">';
- for(var y=0;y<r.alto;y++)for(var x=0;x<r.ancho;x++){var c=G[x+','+y];o+=c?'<label class="cc">'+(num[x+','+y]?'<sup>'+num[x+','+y]+'</sup>':'')+'<input maxlength="1" autocapitalize="characters" autocomplete="off" data-w="'+c.join(' ')+'"'+(FIJ[x+','+y]?' value="'+FIJ[x+','+y]+'" readonly class="fij"':'')+' oninput="cruciSig(this)"></label>':'<i></i>'}
- o+='</div><ol class="pistas">'+r.w.map(function(q,i){return '<li><b>'+(i+1)+' '+(q.d=='h'?'→':'↓')+'</b> '+h(q.c)+' <em>('+q.n+')</em></li>'}).join('')+'</ol>';return o}
+ for(var y=0;y<r.alto;y++)for(var x=0;x<r.ancho;x++){var c=G[x+','+y];o+=c?'<label class="cc">'+(num[x+','+y]?'<sup>'+num[x+','+y]+'</sup>':'')+'<input maxlength="1" autocapitalize="characters" autocomplete="off" onpointerdown="if(cruciElegir(this))event.preventDefault()" data-w="'+c.join(' ')+'"'+(FIJ[x+','+y]?' value="'+FIJ[x+','+y]+'" readonly class="fij"':'')+' oninput="cruciSig(this)"></label>':'<i></i>'}
+ o+='</div><ol class="pistas">'+r.w.map(function(q,i){return '<li><b>'+(i+1)+' '+(q.d=='h'?'→ hacia el lado':'↓ hacia abajo')+'</b><br>'+h(q.c)+' <em>· '+q.n+' letras</em></li>'}).join('')+'</ol>';return o}
 var CDIR=null;
 function cruciSig(e){e.value=e.value.toUpperCase();if(!e.value)return;var ws=e.dataset.w.split(' '),w=ws[0];if(ws.length>1&&CDIR)ws.forEach(function(x){if(x.split(':')[0]==CDIR)w=x});
  var p=w.split(':'),sig=p[0]+':'+(Number(p[1])+1);CDIR=p[0];
@@ -1388,11 +1463,15 @@ function responderCruci(k,b){var r=cruciK(k),ins=[].slice.call(document.querySel
 /* momento de desbloquear un sello nuevo */
 function revisarNuevos(){var v=Number(leerLS('taita_visto'));var tot=Math.min(L.totalSellos,30);if(isNaN(v)||leerLS('taita_visto')===null){guardarLS('taita_visto',String(tot));return}
  if(tot>v){guardarLS('taita_visto',String(tot));setTimeout(function(){revelar(tot-1)},600)}}
+function tipoMov(x){return x.tipo=='Compadre'?'🤝 Compadre: invitaste a '+(x.amigo||'un amigo'):x.tipo=='Sorpresa'?'🎁 Sello sorpresa':x.tipo=='Foto del mes'?'📸 Foto del mes':x.tipo=='Primera visita (doble)'?'☕ Primera visita (doble)':x.tipo=='Visita'?'☕ Visita':x.tipo}
+function motivoSello(){var x=(L.historial||[]).filter(function(m){return m.cantidad>0})[0];if(!x)return '';
+ var t=x.tipo=='Compadre'?'🤝 <b>Sello Compadre:</b> lo ganaste porque '+h(x.amigo||'tu amigo')+', a quien invitaste, ya vino a La Herencia. ¡Gracias por recomendarnos!':x.tipo=='Sorpresa'?'🎁 <b>Sello sorpresa:</b> por resolver un juego del nivel 3 sin pistas.':x.tipo=='Foto del mes'?'📸 <b>Premio de la Foto del mes.</b> ¡Felicidades!':x.tipo=='Primera visita (doble)'?'☕ <b>Tu primera visita vale doble.</b> ¡Bienvenido!':'';
+ return t?'<p class="revM">'+t+'</p>':''}
 function revelar(k){var n=Math.floor(k/10),r=cruciK(k);
  var d=document.createElement('div');d.id='rev';d.className='rev L'+n;
  var conf='';for(var i=0;i<22;i++)conf+='<b style="left:'+(Math.random()*100)+'%;animation-delay:'+(Math.random()*.9).toFixed(2)+'s;background:'+['#BA824A','#5D6E48','#EFDFAB','#8E5F31'][i%4]+'"></b>';
  d.innerHTML='<div class="conf">'+conf+'</div><div class="revC"><div class="revTop">'+puntos()+'<span class="tag">Nivel '+(n+1)+' · '+NIV[n].n+'</span><div class="revS"><img src="'+medalla(k)+'" alt=""></div></div>'+
-  '<div class="revB"><small>¡Nuevo sello desbloqueado!</small><h2>'+NIV[n].n+'</h2><span class="revN">Sello '+(k+1)+' de 30</span>'+
+  '<div class="revB"><small>¡Nuevo sello desbloqueado!</small><h2>'+NIV[n].n+'</h2><span class="revN">Sello '+(k+1)+' de 30</span>'+motivoSello()+
   '<button class="btn" onclick="cerrarRev();hojaHistoria('+k+')">'+(r?'Ver mi sello y su juego':'Ver mi sello')+'</button><button class="btn sec" onclick="cerrarRev()">Luego</button></div></div>';
  document.body.appendChild(d);setTimeout(function(){d.className+=' on'},30)}
 function cerrarRev(){var d=$('rev');if(d)d.parentNode.removeChild(d)}
@@ -1424,10 +1503,15 @@ function compartir(k){
  });
 }
 /* usar premio */
-function preguntar(){abrirHoja('<div class="sh-simple"><h2 style="margin-top:6px">¿Usar tus '+dinero(L.valorGanado)+'?</h2><p style="text-align:center">Recibirás un código para mostrar en caja. <b>Tus '+L.sellos+' sellos vuelven a cero</b> y empiezas una libreta nueva (tus historias se quedan). El código vence en '+L.diasCodigo+' días.</p><div id="msgM" class="msg"></div><button class="btn cobre" id="mSi" onclick="usar()">Sí, quiero mi código</button><button class="btn sec peq" onclick="cerrarHoja()">Mejor sigo juntando</button></div>')}
+function preguntar(){var g=L.ganado,nv=L.niveles||[],lv=nv[g-1]||{s:L.sellos},sig=nv[g],sobra=Math.max(0,L.sellos-lv.s);
+ abrirHoja('<div class="sh-simple"><div style="text-align:center;font-size:44px">⚠️</div><h2 style="margin-top:6px;text-align:center">¿Seguro que quieres usar tus '+dinero(L.valorGanado)+' ahora?</h2>'+
+  '<ul class="avl av2"><li><b>Recibes un código</b>para mostrar en caja y descontar '+dinero(L.valorGanado)+'. <u>Tienes '+L.diasCodigo+' días para usarlo; si no lo usas, lo pierdes.</u></li>'+
+  '<li><b>Se descuentan '+lv.s+' sellos</b>'+(sobra?'Te quedan <u>'+sobra+(sobra==1?' sello':' sellos')+'</u> para empezar tu próxima libreta.':'Empiezas tu próxima libreta desde cero.')+'</li>'+
+  (sig?'<li class="rc"><b>💡 Si sigues juntando…</b>con <u>'+sig.s+' sellos</u> ganas <u>'+dinero(sig.v)+'</u> en vez de '+dinero(L.valorGanado)+'. Si lo usas ahora, ya no llegas a ese premio con estos sellos.</li>':'')+'</ul>'+
+  '<div id="msgM" class="msg"></div><button class="btn cobre" id="mSi" onclick="usar()">Sí, quiero mi código ahora</button><button class="btn sec" style="margin-top:8px" onclick="cerrarHoja()">Mejor sigo juntando</button></div>')}
 function usar(){var b=$('mSi');cargando(b,true);
  llamar('usarNivel',{t:T}).then(function(r){cargando(b,false);if(!r.ok){msg('msgM',r.error);return}
-  cerrarHoja();L=r.libreta;desfase=Date.now()-L.ahora;pintarLibreta(false);ir('libreta');msg('msgL','¡Listo! Tu código es '+r.codigo+'. También te lo enviamos por correo.','ok')})}
+  cerrarHoja();L=r.libreta;desfase=Date.now()-L.ahora;pintarLibreta(false);ir('libreta');msg('msgL','¡Listo! Tu código es '+r.codigo+'. Tienes '+L.diasCodigo+' días para usarlo en caja; si no, lo pierdes. También te lo enviamos por correo.'+(L.sellos?' Empiezas tu nueva libreta con '+L.sellos+(L.sellos==1?' sello':' sellos')+'.':''),'ok')})}
 /* galería y votos */
 function cargarGaleria(){llamar('galeria',{t:T}).then(pintarGaleria)}
 var GAL=null;
@@ -1449,14 +1533,17 @@ function verFoto(src,n){abrirHoja('<div class="sh-simple"><img src="'+src+'" sty
 
 function fSec(x){$('fsecA').className=x=='A'?'':'oculto';$('fsecB').className=x=='B'?'':'oculto';$('fsA').className=x=='A'?'on':'';$('fsB').className=x=='B'?'on':''}
 
+
+function pintarTeaser(){var e=$('sorpTeaser');if(!e||!L)return;
+ e.innerHTML=L.totalSellos>=20?'🎁 <b>Los juegos de este nivel esconden sorpresas.</b> Resuélvelos sin pistas y quizá La Herencia te regala un sello.':'🔒 <b>Al llegar al nivel 3 hay sorpresas escondidas</b> en los juegos de tus sellos. ¡Sigue juntando!'}
 /* ===== campana de avisos del cliente ===== */
 function pintarCampana(){var a=L&&L.avisos,e=$('avN');if(!a||!e)return;var n=a.noLeidos+a.recordatorios.length;e.textContent=n>9?'9+':n;e.className=n?'':'oculto';
  var sp=a.lista.filter(function(x){return x.tipo=='sorpresa'&&!x.leido})[0];
  if(sp&&leerLS('taita_sorp_'+sp.fecha+sp.titulo)!='1'&&!($('hoja')&&$('hoja').className.indexOf(' on')>=0)){guardarLS('taita_sorp_'+sp.fecha+sp.titulo,'1');
   setTimeout(function(){abrirHoja('<div class="sh-simple" style="text-align:center"><div style="font-size:64px">🎁</div><h2>'+h(sp.titulo.replace(/^🎁\s*/,''))+'</h2><p>'+h(sp.cuerpo)+'</p><button class="btn cobre" onclick="cerrarHoja()">¡Gracias, La Herencia!</button></div>')},600)}}
-function abrirAvisos(){var a=(L&&L.avisos)||{recordatorios:[],lista:[],noLeidos:0};
- var li=a.recordatorios.map(function(x){return '<li class="rc"><b>'+h(x.titulo)+'</b>'+h(x.cuerpo)+'</li>'}).join('')+a.lista.map(function(x){return '<li class="'+(x.leido?'':'nv')+'"><b>'+h(x.titulo)+'</b>'+h(x.cuerpo)+'<br><small>'+h(x.fecha)+'</small></li>'}).join('');
- abrirHoja('<div class="sh-simple"><h2 style="margin-top:0">🔔 Mis avisos</h2>'+(li?'<ul class="avl">'+li+'</ul>':'<p class="hint">Aún no tienes avisos. Aquí verás tus sellos, premios, recordatorios y sorpresas.</p>')+'<button class="btn sec" onclick="cerrarHoja()">Cerrar</button></div>');
+function abrirAvisos(todos){var a=(L&&L.avisos)||{recordatorios:[],lista:[],noLeidos:0},ver=todos?a.lista:a.lista.slice(0,3),mas=a.lista.length-ver.length;
+ var li=a.recordatorios.map(function(x){return '<li class="rc"><b>'+h(x.titulo)+'</b>'+h(x.cuerpo)+'</li>'}).join('')+ver.map(function(x){return '<li class="'+(x.leido?'':'nv')+'"><span class="avf">'+h(x.fecha)+'</span><b>'+h(x.titulo)+'</b>'+h(x.cuerpo)+'</li>'}).join('');
+ abrirHoja('<div class="sh-simple"><h2 style="margin-top:0">🔔 Mis avisos</h2>'+(li?'<ul class="avl">'+li+'</ul>'+(mas>0?'<button class="btn sec peq" style="margin-bottom:8px" onclick="abrirAvisos(true)">Mostrar todos mis avisos ('+a.lista.length+')</button>':''):'<p class="hint">Aún no tienes avisos. Aquí verás tus sellos, premios, recordatorios y sorpresas.</p>')+'<button class="btn sec" onclick="cerrarHoja()">Cerrar</button></div>');
  if(a.noLeidos){llamar('avisosLeidos',{t:T});a.lista.forEach(function(x){x.leido=true});a.noLeidos=0;pintarCampana()}}
 /* fotos del cliente */
 var FOTO=null;
@@ -1531,7 +1618,7 @@ function pedirVotos(id,b){cargando(b,true);
 
 /* ===== PERSONAL ===== */
 var S=leerLS('taita_s'), YO=leerLS('taita_n');
-function pVista(){$('lReg').href=BASE; if(S){$('pLogin').className='oculto';$('pApp').className='';$('yo').textContent=YO}else{$('pLogin').className='';$('pApp').className='oculto';pNombres()}}
+function pVista(){$('lReg').href=BASE; if(S){$('pLogin').className='oculto';$('pApp').className='';$('yo').textContent=YO;cargarAvisosP()}else{$('pLogin').className='';$('pApp').className='oculto';pNombres()}}
 function pNombres(){llamar('staffNombres').then(function(r){var s=$('quien');if(!r.ok){s.innerHTML='<option>Error</option>';return}s.innerHTML='<option value="">Elige tu nombre</option>'+r.nombres.map(function(n){return '<option value="'+h(n.id)+'">'+h(n.nombre)+'</option>'}).join('');if(!r.nombres.length)s.innerHTML='<option value="">Aún no hay trabajadores (agrégalos en el panel)</option>'})}
 function pEntrar(){var b=$('bPL');msg('msgPL','');if(!$('quien').value){msg('msgPL','Elige tu nombre.');return}cargando(b,true);
  llamar('staffLogin',{id:$('quien').value,clave:$('clave').value}).then(function(r){cargando(b,false);if(!r.ok){msg('msgPL',r.error);return}S=r.s;YO=r.nombre;guardarLS('taita_s',S);guardarLS('taita_n',YO);$('clave').value='';pVista()})}
@@ -1541,11 +1628,12 @@ function pTab(t){['S','N'].forEach(function(x){$('t'+x).className=t==x?'on':'';$
 function confirmarQuitar(b){if(b.dataset.ok)return true;b.dataset.ok=1;b.textContent='¿Seguro? Toca otra vez';return false}
 function ficha(c){var t='<b>'+h(c.nombre)+'</b> · '+c.sellos+' sellos'+(c.primera?' · <b>primera visita (vale doble)</b>':'');
  if(c.faltan)t+='<br>Le faltan <b>'+c.faltan.n+'</b> sello'+(c.faltan.n==1?'':'s')+' para '+dinero(c.faltan.v)+'.';
- if(c.ganado)t+='<br>Tiene el nivel '+c.ganado+' ganado.';if(c.codigos)t+='<br>Tiene gift card(s) activa(s): '+c.valores.map(dinero).join(', ')+'.';
- if(c.ganado||c.codigos)t+='<div style="margin-top:8px"><a href="#" onclick="document.getElementById(\'sinCod\').style.display=\'block\';return false">¿Olvidó su código o no usa la app? Usar su premio sin código</a><div id="sinCod" style="display:none"><label>Su fecha de nacimiento (pregúntasela)</label><input id="scNac" type="date"><label>N.º de factura</label><input id="scFac" inputmode="numeric"><button class="btn cobre peq" onclick="pSinCodigo(\''+c.celular+'\')">Verificar y aplicar premio</button></div></div>';
+ if(c.ganado)t+='<br>Tiene el nivel '+c.ganado+' ganado.';if(c.cobradoHoy&&c.cobradoHoy.length)t+='<div style="margin-top:6px;padding:8px;border-radius:10px;background:#dfe7d2;color:#3f4d2e">✓ <b>Premio cobrado hoy:</b> '+c.cobradoHoy.map(function(x){return dinero(x.valor)+(x.por?' (lo atendió '+h(x.por)+')':'')}).join(', ')+'. No lo vuelvas a aplicar.</div>';
+ if(c.codigos)t+='<div style="margin-top:6px;padding:8px;border-radius:10px;background:#fff;border:2px solid #BA824A">🎟️ <b>Pidió su premio:</b> '+c.valores.map(function(v,i){return dinero(v)+((c.vences||[])[i]?' (vence el '+h(c.vences[i])+')':'')}).join(', ')+'. Recuérdale: si no lo usa hasta esa fecha, lo pierde.</div>';
+ if(c.ganado||c.codigos)t+='<div style="margin-top:8px"><a href="#" onclick="document.getElementById(\'sinCod\').style.display=\'block\';return false">¿Olvidó su código o no usa la app? Usar su premio sin código</a><div id="sinCod" style="display:none"><label>Su fecha de nacimiento (pregúntasela)</label><input id="scNac" type="date"><button class="btn cobre peq" onclick="pSinCodigo(\''+c.celular+'\')">Verificar y aplicar premio</button></div></div>';
  if(c.sinCorreo||!c.confirmado)t+='<div style="margin-top:8px"><a href="#" onclick="pEnlace(\''+c.celular+'\');return false">📲 Enviarle su libreta por WhatsApp</a></div>';
 if(!c.confirmado&&!c.sinCorreo)t+='<br>⚠ No ha confirmado su correo. <a href="#" onclick="pReenviar(\''+c.celular+'\');return false">Reenviar correo</a>';
- if(c.cumple)t+='<div style="margin-top:8px;padding:8px;border-radius:10px;background:#fff;border:2px solid #BA824A">🎂 <b>'+(c.cumple.hoy?'¡Hoy es su cumpleaños!':'Está de cumpleaños')+'</b> Hoy su postre va de regalo con su consumo. <input id="pFac" inputmode="numeric" placeholder="N.º de factura de su compra" style="margin-top:6px"><button class="btn cobre peq" onclick="pPostre(\''+c.celular+'\')">Entregar postre</button></div>';
+ if(c.cumple)t+='<div style="margin-top:8px;padding:8px;border-radius:10px;background:#fff;border:2px solid #BA824A">🎂 <b>'+(c.cumple.hoy?'¡Hoy es su cumpleaños!':'Está de cumpleaños')+'</b> Hoy su postre va de regalo con su consumo.<button class="btn cobre peq" onclick="pPostre(\''+c.celular+'\')">Entregar postre</button></div>';
  return t}
 function pBuscar(){var cel=$('sCel').value;if(cel.replace(/\D/g,'').length<9){$('sCli').className='cli';return}
  llamar('buscarCliente',{s:S,celular:cel}).then(function(r){if(!pRev(r))return;var e=$('sCli');e.className='cli on';if(!r.ok){e.textContent=r.error;return}e.innerHTML=r.existe?ficha(r.cliente):'⚠ Este celular no está registrado. Que se registre con el QR de la mesa.'})}
@@ -1557,10 +1645,10 @@ function pSumar(){var b=$('bS');msg('msgS','');$('rS').className='res';cargando(
   if(r.compadre)t+='<div style="margin-top:6px">'+h(r.compadre)+' ganó un sello Compadre por invitarlo.</div>';
   $('rS').innerHTML=t;$('rS').className='res si';$('sCli').innerHTML=ficha(r.cliente);$('sFac').value='';$('sMon').value=''})}
 function pCanjear(){var b=$('bC');msg('msgC','');$('rC').className='res';cargando(b,true);
- llamar('canjear',{s:S,celular:$('sCel').value,codigo:$('cCod').value,factura:$('cFac').value}).then(function(r){cargando(b,false);if(!pRev(r))return;if(!r.ok){msg('msgC',r.error);return}
-  if(r.valido){$('rC').innerHTML='VÁLIDO<b>'+dinero(r.valor)+'</b>Aplica el descuento de '+dinero(r.valor)+' a '+h(r.nombre)+' en la factura.<div style="font-size:13px;margin-top:6px">Se usa completo, sin vuelto. Si paga '+dinero(r.minimo)+' o más después del descuento, súmale su sello con lo pagado.</div>';$('rC').className='res si';$('cCod').value='';$('cFac').value=''}
+ llamar('canjear',{s:S,celular:$('sCel').value,codigo:$('cCod').value}).then(function(r){cargando(b,false);if(!pRev(r))return;if(!r.ok){msg('msgC',r.error);return}
+  if(r.valido){$('rC').innerHTML='VÁLIDO<b>'+dinero(r.valor)+'</b>Aplica el descuento de '+dinero(r.valor)+' a '+h(r.nombre)+' en la factura.<div style="font-size:13px;margin-top:6px">Se usa completo, sin vuelto. Si paga '+dinero(r.minimo)+' o más después del descuento, súmale su sello con lo pagado.</div>';$('rC').className='res si';$('cCod').value=''}
   else{$('rC').innerHTML='NO VÁLIDO<div style="margin-top:6px">'+h(r.motivo)+'</div>';$('rC').className='res no'}})}
-function pPostre(cel){var f=$('pFac').value;if(!f){msg('msgS','Escribe el n.º de factura de su compra.');return}llamar('entregarPostre',{s:S,celular:cel,factura:f}).then(function(r){if(!pRev(r))return;msg('msgS',r.ok?r.mensaje:r.error,r.ok?'ok':'err');if(r.ok)pBuscar()})}
+function pPostre(cel){llamar('entregarPostre',{s:S,celular:cel}).then(function(r){if(!pRev(r))return;msg('msgS',r.ok?r.mensaje:r.error,r.ok?'ok':'err');if(r.ok)pBuscar()})}
 function pReenviar(cel){llamar('reenviarBienvenida',{s:S,celular:cel}).then(function(r){if(!pRev(r))return;msg('msgS',r.ok?r.mensaje:r.error,r.ok?'ok':'err')})}
 
 /* ===== ADMINISTRADOR ===== */
@@ -1572,18 +1660,22 @@ function aIniciar(){
 function aEntrar(){var b=$('bAL');msg('msgAL','');if(CREAR&&$('aClave').value!==$('aClave2').value){msg('msgAL','Las claves no coinciden.');return}
  cargando(b,true);llamar(CREAR?'adminCrear':'adminLogin',{clave:$('aClave').value,codigo:$('aCod').value}).then(function(r){cargando(b,false);if(!r.ok){if(r.necesitaCodigo){$('aCodBox').className='';$('rTotpBox').className='';$('aCod').value='';$('aCod').focus()}msg('msgAL',r.error);return}AS=r.s;$('aClave').value='';$('aCod').value='';$('aLogin').className='oculto';$('aApp').className='';cargar()})}
 function chk(r){if(r&&r.sesion){AS=null;$('aLogin').className='';$('aApp').className='oculto';CREAR=false;$('crear').className='oculto';$('crear2').className='oculto';$('bAL').textContent='Entrar';msg('msgAL',r.error);return false}return true}
+function aCanjear(){var b=$('bCA');$('rCA').className='res';msg('msgA','');cargando(b,true);
+ llamar('adminCanjear',{s:AS,celular:$('aCjCel').value,codigo:$('aCjCod').value}).then(function(r){cargando(b,false);if(!chk(r))return;if(!r.ok){$('rCA').innerHTML=h(r.error);$('rCA').className='res no';return}
+  if(r.valido){$('rCA').innerHTML='VÁLIDO<b>'+dinero(r.valor)+'</b>Aplica el descuento de '+dinero(r.valor)+' a '+h(r.nombre)+' en la factura.<div style="font-size:13px;margin-top:6px">Se usa completo, sin vuelto. Al cliente le llega el aviso de que usó su premio.</div>';$('rCA').className='res si';$('aCjCod').value='';cargar()}
+  else{$('rCA').innerHTML='NO VÁLIDO<div style="margin-top:6px">'+h(r.motivo)+'</div>';$('rCA').className='res no'}}).catch(function(e){cargando(b,false);$('rCA').innerHTML=h(e.message||'No se pudo validar.');$('rCA').className='res no'})}
 function accion(a,d,despues){d.s=AS;msg('msgA','');llamar(a,d).then(function(r){if(!chk(r))return;msg('msgA',r.ok?(r.mensaje||'Listo.'):r.error,r.ok?'ok':'err');arriba();if(r.ok){if(despues)despues(r);cargar()}})}
-function cargar(){llamar('adminDatos',{s:AS}).then(function(r){if(!chk(r))return;if(!r.ok){msg('msgA',r.error);return}DAT=r;aPintar()})}
-var CAMPOS=['valor_n1','valor_n2','valor_n3','minimo_factura','dias_reloj','dias_codigo','dias_postre','margen_por_10','costo_pct','premio_foto','fotos_semana','regalo_min','regalo_dias','datos_transferencia','correo_admin'];
+function cargar(){llamar('adminDatos',{s:AS}).then(function(r){if(!chk(r))return;if(!r.ok){msg('msgA',r.error);return}DAT=r;AVEQ.admin=r.avisosEq||[];pintarCampEq('admin');aPintar();pintarPremios()})}
+var CAMPOS=['sorpresa_cupo_mes','sorpresa_prob','valor_n1','valor_n2','valor_n3','minimo_factura','dias_reloj','dias_codigo','dias_postre','margen_por_10','costo_pct','premio_foto','fotos_semana','regalo_min','regalo_dias','datos_transferencia','correo_admin'];
 function aPintar(){var s=DAT.stats,A=DAT.ajustes;
- $('kpi').innerHTML=[[s.clientes,'clientes'],[s.nuevos7,'nuevos (7 días)'],[s.sellosHoy,'sellos hoy'],[s.sellos7,'sellos (7 días)'],[s.canjesMes,'canjes este mes'],[dinero(s.totalMes),'canjeado este mes'],[s.codigosActivos,'gift cards activas'],[s.correosHoy+' / '+(s.correosHoy+s.cupo),'correos hoy / cupo'],[s.pendientes,'correos en cola']].map(function(k){return '<div><b>'+k[0]+'</b><span>'+k[1]+'</span></div>'}).join('');
+ pintarHoy();$('kpi').innerHTML=[[s.clientes,'clientes ('+s.nuevos7+' nuevos esta semana)'],[s.sellosHoy,'sellos hoy'],[s.sellos7,'sellos esta semana'],[dinero(s.totalMes),'premios canjeados este mes ('+s.canjesMes+')']].map(function(k){return '<div><b>'+k[0]+'</b><span>'+k[1]+'</span></div>'}).join('');
  CAMPOS.forEach(function(k){$(k).value=A[k]});pct();['valor_n1','valor_n2','valor_n3','margen_por_10','costo_pct'].forEach(function(k){$(k).oninput=pct});
  $('lista').innerHTML=DAT.personal.length?DAT.personal.map(function(p){return '<div class="w"><span><b>'+h(p.nombre)+'</b>'+(p.activo?'':' (inactivo)')+(p.bloqueado?' <span style="color:#8a2d14">· bloqueado</span>':'')+'</span><span>'+
   (p.bloqueado?'<button onclick="accion(\'adminTrabajador\',{op:\'desbloquear\',id:\''+p.id+'\'})">Desbloquear</button> ':'')+
   '<button onclick="var c=document.getElementById(\'nc'+p.id+'\');c.style.display=c.style.display==\'block\'?\'none\':\'block\'">Clave</button> <button onclick="accion(\'adminTrabajador\',{op:\'activar\',id:\''+p.id+'\'})">'+(p.activo?'Desactivar':'Activar')+'</button></span></div>'+
   '<div id="nc'+p.id+'" style="display:none"><div class="pw"><input id="ncv'+p.id+'" type="password" inputmode="numeric" maxlength="8" placeholder="Clave nueva (4 a 8 números)" autocomplete="off"></div><button class="btn peq" onclick="accion(\'adminTrabajador\',{op:\'clave\',id:\''+p.id+'\',clave:document.getElementById(\'ncv'+p.id+'\').value})">Guardar clave</button></div>'}).join(''):'<p>Aún no hay trabajadores.</p>';
  ojos();
- $('uReg').textContent=DAT.url;$('uPer').textContent=urlDe(DAT.url,'p=personal');$('uAdm').textContent=urlDe(DAT.url,'p=admin');$('ver').textContent='Versión '+DAT.version;aTotpPintar();aHuellaPintar()}
+ $('uReg').textContent=DAT.url;$('uPer').textContent=urlDe(DAT.url,'p=personal');$('uAdm').textContent=urlDe(DAT.url,'p=admin');$('ver').textContent='Versión '+DAT.version;aTotpPintar();aHuellaPintar();var sn=$('sorpN');if(sn)sn.textContent=(DAT.sorpresasMes||0)+' de '+(A.sorpresa_cupo_mes||10)}
 function urlDe(u,q){return u+(u.indexOf('?')<0?'?':'&')+q}
 function pct(){var m=Number(String($('margen_por_10').value).replace(',','.')),c=Number(String($('costo_pct').value).replace(',','.'))/100,A=DAT.ajustes;
  [1,2,3].forEach(function(n){var v=Number(String($('valor_n'+n).value).replace(',','.')),s=A['sellos_n'+n],g=s*m,costo=v*c;
@@ -1592,7 +1684,7 @@ function guardarAj(){var d={};CAMPOS.forEach(function(k){d[k]=$(k).value});accio
 function buscarCli(){llamar('adminCliente',{s:AS,celular:$('bCel').value}).then(function(r){if(!chk(r))return;if(!r.ok){$('ficha').innerHTML='<p class="msg err">'+h(r.error)+'</p>';return}var c=r.cliente;
  $('ficha').innerHTML='<div style="font-size:14px;margin-top:10px"><b>'+h(c.nombres)+'</b> ('+c.id+')<br>'+h(c.celular)+' · '+h(c.correo)+(c.confirmado?' ✔':' (sin confirmar)')+'<br>Nació: '+h(c.nacimiento)+' · Registrado: '+h(c.registrado)+'<br><b>'+c.sellos+' sellos</b>'+(c.vence?' · reloj vence '+h(c.vence):'')+' · amigos: '+c.referidos+'</div>'+
  '<div class="url" style="margin-top:8px">'+h(c.enlace)+'</div>'+
- '<h3>Gift cards</h3><table class="t">'+(c.codigos.map(function(k){return '<tr><td>'+h(k.codigo)+'</td><td>'+dinero(k.valor)+'</td><td>'+h(k.estado)+'</td><td>'+h(k.canjeado||k.vence)+'</td></tr>'}).join('')||'<tr><td>—</td></tr>')+'</table>'+
+ '<h3>Gift cards</h3><table class="t">'+(c.codigos.map(function(k){return '<tr><td>'+h(k.codigo)+'</td><td>'+dinero(k.valor)+'</td><td>'+(k.estado=='ACTIVO'?'<b>Por cobrar</b>':k.estado=='CANJEADO'?'Cobrado'+(k.trabajador?' por '+h(k.trabajador):''):k.estado=='VENCIDO'?'Vencido (lo perdió)':h(k.estado))+'</td><td>'+(k.estado=='ACTIVO'?'Vence el '+h(String(k.vence).slice(0,10)):h(String(k.canjeado||k.vence).slice(0,10)))+'</td></tr>'}).join('')||'<tr><td>—</td></tr>')+'</table>'+
  '<h3>Últimos sellos</h3><table class="t">'+(c.sellosLista.map(function(x){return '<tr><td>'+h(String(x.fecha).slice(0,16))+'</td><td>'+h(x.tipo)+(x.estado=='ANULADO'?' (anulado)':'')+'</td><td>'+x.cantidad+'</td><td>'+h(x.factura)+'</td><td>'+h(x.trabajador)+'</td></tr>'}).join('')||'<tr><td>—</td></tr>')+'</table>'+
  '<button class="btn sec peq" onclick="accion(\'adminReenviar\',{celular:\''+c.celular+'\'})">Reenviar enlace a su correo</button>'+
  '<label>Corregir su correo</label><input id="nuevoCorreo" type="email" placeholder="correo@ejemplo.com"><button class="btn sec peq" onclick="accion(\'adminCambiarCorreo\',{celular:\''+c.celular+'\',correo:$(\'nuevoCorreo\').value},function(){buscarCli()})">Cambiar correo y reenviar confirmación</button>'+
@@ -1700,8 +1792,8 @@ function pNuevo(){var b=$('bPN');msg('msgPN','');cargando(b,true);
  llamar('staffRegistrar',{s:S,nombres:$('nNom').value,celular:$('nCel').value,correo:$('nCor').value,nacimiento:$('nNac').value,acepto:$('nAce').checked}).then(function(r){cargando(b,false);if(!pRev(r))return;
   if(!r.ok){msg('msgPN',r.error);return}msg('msgPN','Listo: '+r.nombre+' ya tiene su libreta. Ahora súmale su sello en "Sumar sello" (su primera visita vale doble).','ok');
   $('sCel').value=$('nCel').value;['nNom','nCel','nCor','nNac'].forEach(function(k){$(k).value=''});if($('nNac')._limpiar)$('nNac')._limpiar();$('nAce').checked=false})}
-function pSinCodigo(cel){var n=$('scNac').value,f=$('scFac').value;if(!n||!f){msg('msgS','Escribe su fecha de nacimiento y el n.º de factura.');return}
- llamar('staffSinCodigo',{s:S,celular:cel,nacimiento:n,factura:f}).then(function(r){if(!pRev(r))return;if(!r.ok){msg('msgS',r.error);return}
+function pSinCodigo(cel){var n=$('scNac').value;if(!n){msg('msgS','Escribe su fecha de nacimiento.');return}
+ llamar('staffSinCodigo',{s:S,celular:cel,nacimiento:n}).then(function(r){if(!pRev(r))return;if(!r.ok){msg('msgS',r.error);return}
   if(r.valido){$('rS').innerHTML='VÁLIDO<b>'+dinero(r.valor)+'</b>Aplica el descuento de '+dinero(r.valor)+' a '+h(r.nombre)+' en la factura.';$('rS').className='res si';msg('msgS','');pBuscar()}
   else{$('rS').innerHTML='NO VÁLIDO<div style="margin-top:6px">'+h(r.motivo)+'</div>';$('rS').className='res no'}})}
 function pEnlace(cel){llamar('staffEnlace',{s:S,celular:cel}).then(function(r){if(!pRev(r))return;if(!r.ok){msg('msgS',r.error);return}
@@ -1758,6 +1850,50 @@ function pkRegistrarP(){var m='msgHP';msg(m,'');if(!pkPosible()){msg(m,'Este nav
  }).catch(function(e){msg(m,pkError(e))})}
 (function(){var pp=pkPosible();var a=$('bPkP'),b=$('bPkPR');if(pp&&a)a.className='btn sec pkBtn';if(pp&&b)b.className='';var i=$('instP');if(i&&!CONFIG.gas&&!esApp())i.className='card instalar';var ip=$('bInstPR');if(ip&&(CONFIG.gas||esApp()))ip.className='oculto';var ia=$('bInstA');if(ia&&(CONFIG.gas||esApp()))ia.style.display='none'})();
 
+
+/* ===== panel del administrador: "Lo de hoy" y ayuda ===== */
+function irGrupo(g,fn){var b=document.querySelector('.menu button[data-s="'+g+'"]');if(b)b.click();if(fn)setTimeout(fn,300);arriba()}
+var PCV='A';
+function pintarPremios(v){if(v)PCV=v;var P=(DAT&&DAT.premios)||{porCobrar:[],cobrados:[]},e=$('pcL');if(!e)return;$('pcA').className=PCV=='A'?'on':'';$('pcB').className=PCV=='B'?'on':'';$('pcN').textContent=P.porCobrar.length||'';
+ if(PCV=='A')e.innerHTML=P.porCobrar.length?P.porCobrar.map(function(k){return '<div class="pcI"><div style="flex:1;min-width:0"><span class="avf">'+(k.dias<=0?'⚠️ Vence HOY':k.dias==1?'⚠️ Vence mañana':'Vence el '+h(k.vence)+' (en '+k.dias+' días)')+'</span><b>'+h(k.cliente)+' · '+dinero(k.valor)+'</b><small>'+h(k.tipo)+' · '+h(k.celular)+(k.bloqueado?' · 🔒 bloqueado':'')+'</small></div><button class="btn peq" onclick="premioCanjear(\''+h(k.celular)+'\')">Canjear</button></div>'}).join(''):'<p class="hint">No hay premios por cobrar. Cuando un cliente pida su premio, aparecerá aquí.</p>';
+ else e.innerHTML=P.cobrados.length?P.cobrados.map(function(k){return '<div class="pcI"><div style="flex:1;min-width:0"><span class="avf">'+h(k.fecha)+'</span><b>'+h(k.cliente)+' · '+dinero(k.valor)+'</b><small>'+h(k.tipo)+' · lo cobró <b style="display:inline">'+h(k.por||'—')+'</b>'+(k.factura?' · factura '+h(k.factura):'')+'</small></div><span style="font-size:22px">✓</span></div>'}).join(''):'<p class="hint">Aún no se ha cobrado ningún premio.</p>'}
+function premioCanjear(cel){irGrupo('inicio',function(){var d=$('canjeA');d.open=true;$('aCjCel').value=cel;$('aCjCod').focus();d.scrollIntoView({behavior:'smooth',block:'center'})})}
+function pintarHoy(){var e=$('hoyA');if(!e||!DAT)return;var p=DAT.pend||{},c=[],s=DAT.stats,pc=((DAT.premios||{}).porCobrar||[]).length;
+ if(pc)c.push(['🎟️',pc+(pc==1?' premio por cobrar':' premios por cobrar'),"irGrupo('cobros,clientes,premios,insignias',function(){pintarPremios('A')})",'Ver']);
+ if(p.fotos)c.push(['📸',p.fotos+(p.fotos==1?' foto por revisar':' fotos por revisar'),"irGrupo('fotos,regalos',function(){aFotos('PENDIENTE')})",'Revisar']);
+ if(p.borrar)c.push(['🗑',p.borrar+(p.borrar==1?' foto que el cliente pidió eliminar':' fotos que piden eliminar'),"irGrupo('fotos,regalos',function(){aFotos('APROBADA')})",'Ver']);
+ if(p.transfer)c.push(['🏦',p.transfer+(p.transfer==1?' transferencia por confirmar':' transferencias por confirmar'),"irGrupo('fotos,regalos',function(){aRegalos('REVISION')})",'Confirmar']);
+ if(p.efectivo)c.push(['💵',p.efectivo+(p.efectivo==1?' gift card por cobrar en caja':' gift cards por cobrar en caja'),"irGrupo('fotos,regalos',function(){aRegalos('ESPERA_PAGO')})",'Ver']);
+ e.innerHTML=c.length?c.map(function(x){return '<div class="hoyC"><span class="hi">'+x[0]+'</span><b>'+x[1]+'</b><button class="btn peq" onclick="'+x[2]+'">'+x[3]+'</button></div>'}).join(''):'<div class="hoyC ok"><span class="hi">✅</span><b>Todo al día. No tienes nada pendiente.</b></div>';
+ var si=$('sistA');if(si)si.textContent='Correos enviados hoy: '+s.correosHoy+' de '+(s.correosHoy+s.cupo)+' · en cola: '+s.pendientes+' · gift cards activas: '+s.codigosActivos}
+function guiaAdmin(){abrirHoja('<div class="sh-simple"><h2 style="margin-top:0">❓ Tu panel en 6 pasos</h2><ol class="pasos">'+
+ '<li><span><b>Empieza por "Lo de hoy"</b> (Inicio): ahí sale solo lo que necesita tu acción, con su botón.</span></li>'+
+ '<li><span><b>¿Un cliente trae un código?</b> En Inicio, abre "🎟️ Canjear código", escribe su celular y el código, y aplica el descuento.</span></li>'+
+ '<li><span><b>Fotos:</b> aprueba las buenas; si no apruebas una, elige el motivo y el cliente lo recibe.</span></li>'+
+ '<li><span><b>Gift cards:</b> confirma las transferencias (revisa el comprobante) y cobra las de caja.</span></li>'+
+ '<li><span><b>Clientes y premios:</b> en "🎟️ Premios" ves los premios por cobrar (con su fecha de vencimiento) y los ya cobrados (y quién los cobró); además buscas un cliente por celular, cambia premios y reglas, y mira las sorpresas.</span></li>'+
+ '<li><span><b>Ajustes y seguridad:</b> trabajadores, tu clave, huella y verificación en 2 pasos.</span></li></ol>'+
+ '<p class="hint">🔔 En la campana ves tus últimas notificaciones: premios pedidos y usados, fotos, regalos y alertas. Los sellos llegan solos con cada factura, y las sorpresas y los premios del mes también se entregan solos.</p><button class="btn" onclick="cerrarHoja()">Entendido</button></div>')}
+
+
+function guiaPersonal(){abrirHoja('<div class="sh-simple"><h2 style="margin-top:0">❓ Cómo atender</h2><ol class="pasos">'+
+ '<li><span><b>Los sellos son automáticos:</b> se suman solos cuando el cliente da su celular al facturar.</span></li>'+
+ '<li><span><b>Atender cliente:</b> escribe su celular y verás sus sellos, si tiene premio y si está de cumpleaños (postre de regalo).</span></li>'+
+ '<li><span><b>Si trae un código</b> de premio o gift card, escríbelo en el paso 2 y aplica el descuento.</span></li>'+
+ '<li><span><b>Cliente nuevo:</b> que escanee el QR de la mesa. Si no puede (adulto mayor), regístralo tú en "Registrar cliente".</span></li></ol>'+
+ '<p class="hint">🔔 En la campana ves qué clientes pidieron su premio y cuáles ya lo usaron. "Sello manual" es solo para emergencias, si la factura no sumó el sello. El administrador recibe un aviso.</p><button class="btn" onclick="cerrarHoja()">Entendido</button></div>')}
+
+
+/* ===== campana del administrador y del personal: últimas 10 + "mostrar todas" ===== */
+var AVEQ={admin:[],personal:[]};
+function pintarCampEq(rol){var e=$('avN'+rol);if(!e)return;var v=Number(leerLS('taita_avv_'+rol))||0,n=AVEQ[rol].filter(function(x){return x.f>v}).length;e.textContent=n>9?'9+':n;e.className=n?'':'oculto'}
+var AVP_T=null;
+function cargarAvisosP(){if(!S)return;llamar('staffAvisos',{s:S}).then(function(r){if(r&&r.ok){AVEQ.personal=r.avisos||[];pintarCampEq('personal')}}).catch(function(){});
+ if(!AVP_T)AVP_T=setInterval(function(){if(S&&document.visibilityState=='visible')cargarAvisosP()},120000)}
+function abrirAvisosEq(rol,todos){var a=AVEQ[rol]||[],ver=todos?a:a.slice(0,10),v=Number(leerLS('taita_avv_'+rol))||0;
+ var li=ver.map(function(x){return '<li class="'+(x.f>v?'nv':'')+'"><span class="avf">'+h(x.fecha)+'</span><b>'+h(x.titulo)+'</b>'+h(x.cuerpo||'')+'</li>'}).join('');
+ abrirHoja('<div class="sh-simple"><h2 style="margin-top:0">🔔 Notificaciones</h2>'+(li?'<ul class="avl">'+li+'</ul>'+(a.length>ver.length?'<button class="btn sec peq" style="margin-bottom:8px" onclick="abrirAvisosEq(\''+rol+'\',true)">Mostrar todas las notificaciones ('+a.length+')</button>':''):'<p class="hint">Aún no hay notificaciones. Aquí verás los premios que piden y usan los clientes'+(rol=='admin'?', fotos por revisar, regalos y alertas de seguridad':'')+'.</p>')+'<button class="btn sec" onclick="cerrarHoja()">Cerrar</button></div>');
+ if(a.length)guardarLS('taita_avv_'+rol,String(a[0].f));pintarCampEq(rol)}
 /* ===== verificación en 2 pasos (Google Authenticator) ===== */
 function aTotpPintar(){var e=$('tf');if(!e||$('tfQr'))return;
  e.innerHTML=DAT&&DAT.totp?'<p class="msg ok" style="display:block">✔ Activa. Para entrar se pide tu clave y el código de Google Authenticator.</p><label for="tfOff">Para desactivarla, escribe el código actual</label><input id="tfOff" inputmode="numeric" maxlength="6"><button class="btn sec peq" onclick="accion(\'adminTotpDesactivar\',{codigo:$(\'tfOff\').value})">Desactivar</button>'
@@ -1798,7 +1934,7 @@ function activarAvisos(modo){var b=$(modo=='admin'?'bAvA':'bAv');
  }).catch(function(e){fin('No se pudo activar los avisos. Revisa tu conexión e intenta de nuevo.')})}
 
 /* ===== actualización casi en vivo: si publicamos una versión nueva, el celular la carga solo ===== */
-var APP_VER='1796141809';
+var APP_VER='1796149574';
 function revisarVersion(){if(CONFIG.gas||APP_VER.indexOf('@')==0||APP_VER.indexOf('%')==0)return;
  fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(!v||v==APP_VER)return;
   var ocupado=($('hoja')&&$('hoja').className.indexOf(' on')>=0)||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
@@ -1834,17 +1970,18 @@ var GI={caja:'<rect x="10" y="22" width="44" height="30" rx="4"/><path d="M18 22
  camara:'<rect x="8" y="18" width="48" height="34" rx="5"/><circle cx="32" cy="35" r="10"/><path d="M22 18l4-7h12l4 7"/>',
  regalo2:'<rect x="10" y="26" width="44" height="28" rx="3"/><path d="M8 18h48v8H8zM32 18v36M32 18c-4-10-16-10-14-2 1 3 8 2 14 2 6 0 13 1 14-2 2-8-10-8-14 2"/>'};
 function guiaDatos(){var n=(typeof L!='undefined'&&L&&L.niveles)?L.niveles.map(function(l){return [l.n,l.s,l.v]}):NIVR;
- var hayL=(typeof L!='undefined'&&L&&L.niveles),m=(hayL&&L.minimo)||MINR||10,d=(hayL&&L.diasReloj)||15;return {n:n,m:m,d:d,pf:(hayL&&L.premioFoto)||3,fs:(hayL&&L.fotos&&L.fotos.semana)||3,enL:!!hayL}}
+ var hayL=(typeof L!='undefined'&&L&&L.niveles),m=(hayL&&L.minimo)||MINR||10,d=(hayL&&L.diasReloj)||15;return {n:n,m:m,d:d,pf:(hayL&&L.premioFoto)||3,fs:(hayL&&L.fotos&&L.fotos.semana)||3,dc:(hayL&&L.diasCodigo)||7,enL:!!hayL}}
 var NIVR=[[1,10,5],[2,20,12],[3,30,20]],MINR=10;
 function guiaPasos(){var g=guiaDatos();return [
  {i:'caja',t:'Al pagar, comparte tu celular',p:'Cada vez que tu cuenta en La Herencia sea de <b>'+dinero(g.m)+' o más</b>, da tu número de celular al facturar y recibes <b>1 sello</b>.',x:'Tu primera visita vale <b>doble</b>: empiezas con 2 sellos.'},
- {i:'sello',t:'Junta sellos',p:'Tus sellos aparecen solitos aquí, en tu libreta. No necesitas tarjeta de papel ni descargar nada.',x:'Cada sello nuevo trae un juego corto de Loja. Es <b>opcional</b>, solo si te animas.'},
- {i:'regalo',t:'Gana dinero para consumir',p:'<div class="gNiv">'+g.n.map(function(l){return '<div><b>'+dinero(l[2])+'</b><span>'+l[1]+' sellos'+(l[0]==3?'<br>+ 1 amigo':'')+'</span></div>'}).join('')+'</div>',x:'Cuando llegues a un premio, lo pides aquí y te damos un <b>código</b> para usar en caja.'},
- {i:'reloj',t:'Vuelve antes de '+g.d+' días',p:'Cada visita reinicia tu reloj de <b>'+g.d+' días</b>. Si se acaba, bajas al último premio que alcanzaste (nunca lo pierdes).',x:'Te avisamos por correo antes de que se acabe.'},
- {i:'pastel',e:'Gana más',t:'Tu cumpleaños',p:'El día de tu cumpleaños te regalamos un <b>postre</b> con tu consumo. Ese día te llega un correo para recordártelo.',x:'<b>Ganas:</b> un postre de regalo. Si tu cumpleaños cae domingo (cerramos), vale el lunes.'},
+ {i:'sello',t:'Junta sellos',p:'Tus sellos aparecen solitos aquí, en tu libreta. No necesitas tarjeta de papel ni descargar nada. Para ver cada nivel, <b>desliza a los lados</b> sobre tus sellos.',x:'Cada sello nuevo trae un juego corto de Loja. Es <b>opcional</b>, solo si te animas. Si te trabas, pide una pista: te damos <b>una letra</b> donde tú elijas. En el <b>nivel 3</b>, los juegos resueltos sin pistas esconden <b>sorpresas</b>.'},
+ {i:'regalo',t:'Gana dinero para consumir',p:'<div class="gNiv">'+g.n.map(function(l){return '<div><b>'+dinero(l[2])+'</b><span>'+l[1]+' sellos'+(l[0]==3?'<br>+ 1 amigo':'')+'</span></div>'}).join('')+'</div>',x:'Cuando llegues a un premio, lo pides aquí y te damos un <b>código</b> para usar en caja. Tienes <b>'+g.dc+' días</b> para usarlo; si no, lo pierdes. Los sellos que sobran se quedan para tu próxima libreta. Si prefieres, sigue juntando para un premio mayor.'},
+ {i:'reloj',t:'Vuelve antes de '+g.d+' días',p:'Cada visita reinicia tu reloj de <b>'+g.d+' días</b>. Si se acaba, bajas al último premio que alcanzaste (nunca lo pierdes).',x:'Te avisamos antes de que se acabe: por correo, en la campana 🔔 de tu libreta y en tu celular si activas los avisos.'},
+ {i:'pastel',e:'Gana más',t:'Tu cumpleaños',p:'El día de tu cumpleaños te regalamos un <b>postre</b> con tu consumo. Ese día te llega un aviso para recordártelo.',x:'<b>Ganas:</b> un postre de regalo. Si tu cumpleaños cae domingo (cerramos), vale el lunes.'},
  {i:'amigo',e:'Gana más',t:'Invita a tus amigos',p:'Comparte tu enlace por WhatsApp. Cuando tu amigo se registra y paga su propia cuenta de <b>'+dinero(g.m)+' o más</b>, los dos ganan.',x:'<b>Tú ganas:</b> 1 sello extra (sello Compadre) por cada amigo. Además, un amigo desbloquea tu premio de <b>'+dinero((g.n[2]||[0,0,20])[2])+'</b>.<br><b>Tu amigo gana:</b> su primera visita vale doble.',ir:'invitar',b:'Invitar a un amigo'},
  {i:'camara',e:'Gana más',t:'La Foto del mes',p:'Después de tu visita tienes 7 días para subir tus fotos en La Herencia. Cuando la aprobamos, entra a la votación del mes y tus amigos pueden votar por ella.',x:'<b>Ganas:</b> el día 1 de cada mes hay 2 premios de <b>'+g.pf+' sellos</b>: la foto más votada por el público y la más creativa, elegida por La Herencia.',ir:'fotos',b:'Ver las fotos'},
- {i:'regalo2',e:'Gana más',t:'Regala una gift card',p:'¿Un cumpleaños o un detalle? Elige el valor, paga en caja o por transferencia y tú mismo la envías por WhatsApp a quien quieras.',x:'<b>Quien la recibe</b> la usa en La Herencia y, si es nuevo, empieza su propia libreta.',ir:'regalar',b:'Regalar una gift card'}]}
+ {i:'regalo2',e:'Gana más',t:'Regala una gift card',p:'¿Un cumpleaños o un detalle? Elige el valor, paga en caja o por transferencia y tú mismo la envías por WhatsApp a quien quieras.',x:'<b>Quien la recibe</b> la usa en La Herencia y, si es nuevo, empieza su propia libreta.',ir:'regalar',b:'Regalar una gift card'},
+ {i:'sello',t:'Tenla siempre a mano',p:'<b>Instala la libreta</b> en tu celular: un toque y la abres como cualquier app. Activa los <b>avisos</b> para enterarte de tus sellos, premios y sorpresas, y entra con tu <b>huella o cara</b> si cambias de celular.',x:'Todos tus avisos quedan guardados en la <b>campana 🔔</b> de arriba.'}]}
 var GPASO=0;
 function guia(){GPASO=0;abrirHoja('<div class="guia" id="guia"></div>');pintarGuia()}
 function pintarGuia(){var P=guiaPasos(),q=P[GPASO],ult=GPASO==P.length-1;
