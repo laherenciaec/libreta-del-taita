@@ -1570,7 +1570,7 @@ function rachaHTML(r){if(!r)return '';var N=r.N||4,ll=r.llenas||0,st=r.estado,bo
  else if(st=='activa'){tit='🔥 Racha: semana '+(ll+1)+' de '+N;tx=(r.ultimoDia?'<b>Hoy es el último día de la semana</b> para seguir tu racha.':'Ven esta semana (de lunes a sábado) para seguir tu racha.')+' Cuenta una factura de '+dinero(L.minimo)+' o más.'}
  else{tit='🔥 Empieza tu racha';tx='Ven <b>una vez por semana</b> durante <b>'+N+' semanas seguidas</b> y gana <b>1 sello extra</b>. Cuenta una factura de '+dinero(L.minimo)+' o más, de lunes a sábado.'}
  if(st=='pausa')com='<span class="rcom">🃏 Usando tu comodín</span>';else if(st!='nueva'||r.gano)com='<span class="rcom'+(r.comodin?'':' us')+'">'+(r.comodin?'🃏 Comodín del mes disponible':'🃏 Comodín del mes ya usado')+'</span>';
- return '<div class="clay racha"><div class="rh"><b>'+tit+'</b>'+com+'</div><div class="rbox">'+box+'</div><div class="rtx">'+tx+' Tus sellos <b>no vencen</b>.</div></div>'}
+ return '<div class="clay racha"><div class="rh"><b>'+tit+'</b>'+com+'</div><div class="rbox">'+box+'</div><div class="rtx">'+tx+'</div></div>'}
 function tipoMov(x){return x.tipo=='Racha'?'🔥 Racha de 4 semanas':x.tipo=='Compadre'?'🤝 Compadre: invitaste a '+(x.amigo||'un amigo'):x.tipo=='Sello Regalo'?'🎁 Regalaste a '+(x.amigo||'un amigo'):x.tipo=='Activación con gift card'?'✨ Activaste tu libreta':x.tipo=='Sorpresa'?'🎁 Sello sorpresa':x.tipo=='Foto del mes'?'📸 Foto del mes':x.tipo=='Primera visita (doble)'?'☕ Primera visita (+1 de regalo)':x.tipo=='Visita'?'☕ Visita':x.tipo}
 function motivoSello(){var x=(L.historial||[]).filter(function(m){return m.cantidad>0})[0];if(!x)return '';
  var t=x.tipo=='Racha'?'🔥 <b>Sello de racha:</b> viniste 4 semanas seguidas. ¡Gracias por volver siempre!':x.tipo=='Compadre'?'🤝 <b>Sello Compadre:</b> lo ganaste porque '+h(x.amigo||'tu amigo')+', a quien invitaste, ya vino a La Herencia. ¡Gracias por recomendarnos!':x.tipo=='Sello Regalo'?'🎁 <b>Sello por regalar:</b> '+h(x.amigo||'Tu amigo')+' ya usó la gift card que le regalaste. ¡Gracias por compartir La Herencia!':x.tipo=='Activación con gift card'?'✨ <b>Sello de bienvenida:</b> activaste tu libreta con tu gift card de regalo.':x.tipo=='Sorpresa'?'🎁 <b>Sello sorpresa:</b> por resolver un juego del nivel 3 sin pistas.':x.tipo=='Foto del mes'?'📸 <b>Premio de la Foto del mes.</b> ¡Felicidades!':x.tipo=='Primera visita (doble)'?'☕ <b>Tu primera visita:</b> sellos por tu consumo + 1 de regalo. ¡Bienvenido!':'';
@@ -2206,7 +2206,7 @@ function activarAvisos(modo){var b=$(modo=='admin'?'bAvA':'bAv');
  }).catch(function(e){fin('No se pudo activar los avisos. Revisa tu conexión e intenta de nuevo.')})}
 
 /* ===== actualización casi en vivo: si publicamos una versión nueva, el celular la carga solo ===== */
-var APP_VER='1796923069';
+var APP_VER='1796924000';
 function revisarVersion(){if(CONFIG.gas||APP_VER.indexOf('@')==0||APP_VER.indexOf('%')==0)return;
  fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(!v||v==APP_VER)return;
   var ocupado=($('hoja')&&$('hoja').className.indexOf(' on')>=0)||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
