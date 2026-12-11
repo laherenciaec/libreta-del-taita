@@ -120,6 +120,7 @@ html.shell #v-libreta{position:fixed;inset:0;overflow-y:auto;-webkit-overflow-sc
 .top{max-width:480px;margin:0 auto;padding:16px 18px 0}
 .top .row{display:flex;justify-content:space-between;align-items:center}
 .top img.l{height:42px;filter:brightness(0) saturate(100%) invert(18%) sepia(12%) saturate(900%) hue-rotate(350deg)}
+button.av{border:0;padding:0;cursor:pointer}.salirB{display:flex!important;width:fit-content!important;padding:12px 28px;margin:0 auto!important}.cuentaAv{width:64px;height:64px;margin:0 auto 8px;font-size:26px}
 .av{width:46px;height:46px;border-radius:50%;background:var(--peach);color:var(--c2);font:800 17px Montserrat;display:flex;align-items:center;justify-content:center;box-shadow:var(--shs)}
 .hi{margin:16px 2px 4px}.hi small{display:block;font:600 14px Montserrat;color:var(--mu);margin-bottom:4px}
 .hi h1{font:800 30px/1.1 Montserrat;margin:0;letter-spacing:-.6px}.hi h1 span{color:var(--c2)}
@@ -751,7 +752,7 @@ button.peligro{color:#a3341b}
 
 <!-- ===================== MI LIBRETA ===================== -->
 <div id="v-libreta" class="oculto">
- <div class="top"><div class="row"><img class="l" data-img="logo" alt="La Herencia"><div class="der"><button class="ayuda campana" onclick="abrirAvisos()" aria-label="Mis avisos">🔔<span id="avN" class="oculto"></span></button><button class="ayuda" onclick="guia()" aria-label="¿Cómo funciona?">?</button><a id="waHd" class="wahd" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.9-1.7l-.4-.3-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.9-3.9-1.9-6.1C4.9 9.8 9.9 4.9 16 4.9s11.1 4.9 11.1 10.9S22.1 26.4 16 26.4zm6.1-8.1c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.7-1.7-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1.1-2.5c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 .8.3 1.4.5 1.9.7.8.3 1.6.2 2.2.1.7-.1 2-.8 2.3-1.6.3-.8.3-1.5.2-1.6-.1-.2-.3-.3-.7-.4z"/></svg><span>WhatsApp</span></a><div class="av" id="av"></div></div></div></div>
+ <div class="top"><div class="row"><img class="l" data-img="logo" alt="La Herencia"><div class="der"><button class="ayuda campana" onclick="abrirAvisos()" aria-label="Mis avisos">🔔<span id="avN" class="oculto"></span></button><button class="ayuda" onclick="guia()" aria-label="¿Cómo funciona?">?</button><a id="waHd" class="wahd" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.9-1.7l-.4-.3-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.9-3.9-1.9-6.1C4.9 9.8 9.9 4.9 16 4.9s11.1 4.9 11.1 10.9S22.1 26.4 16 26.4zm6.1-8.1c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.7-1.7-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1.1-2.5c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 .8.3 1.4.5 1.9.7.8.3 1.6.2 2.2.1.7-.1 2-.8 2.3-1.6.3-.8.3-1.5.2-1.6-.1-.2-.3-.3-.7-.4z"/></svg><span>WhatsApp</span></a><button class="av" id="av" onclick="hojaCuenta()" aria-label="Mi cuenta" title="Mi cuenta"></button></div></div></div>
  <div class="cuerpo"><div class="hi" id="hola"></div></div>
 
  <div id="t-libreta" class="cuerpo">
@@ -874,7 +875,7 @@ button.peligro{color:#a3341b}
    <p>• Si usas un código, los demás códigos que tengas se anulan.</p>
    <p>• Cada sello trae un juego corto de Loja (crucigrama, sopa de letras o palabra revuelta), solo si te animas.</p>
   </details>
-  <p style="text-align:center;margin-top:18px"><a href="#" id="instLink" onclick="instalarApp();return false" class="hint oculto">📲 Instalar la app en mi celular</a><br><br><a href="#" onclick="salirLibreta();return false" class="hint">¿Esta cuenta no es tuya? Salir de la libreta</a></p>
+  <p style="text-align:center;margin-top:18px"><a href="#" id="instLink" onclick="instalarApp();return false" class="hint oculto">📲 Instalar la app en mi celular</a><br><br><button class="btn sec peq salirB" onclick="hojaSalir()">🚪 Cerrar sesión</button></p>
   <div class="pie">La Herencia · Sucre entre Juan de Salinas y José Félix, Loja<br>099 746 6476 · 096 850 3419 · Lunes a sábado 9:00–22:00</div>
  </div>
 
@@ -1365,6 +1366,24 @@ function registrar(){
 }
 function entrar(){var b=$('bEntrar');msg('msgE','');cargando(b,true);llamar('entrar',{celular:$('eCel').value,nacimiento:$('eNac').value}).then(function(r){cargando(b,false);if(!r.ok){msg('msgE',r.error);return}guardarLS('taita_t',r.t);if(P.p=='regalo'&&P.c){reclamarAqui();return}abrirLibreta(r.t,false)})}
 function salirLibreta(){guardarLS('taita_t',null);location.href=location.href.split('?')[0]}
+/* ===== cerrar sesion: solo borra el acceso de ESTE celular; los sellos quedan guardados en el servidor ===== */
+function hojaCuenta(){if(!L)return;var nom=L.nombre||'';
+ abrirHoja('<div class="sh-simple" style="text-align:center"><div class="av cuentaAv">'+h(nom.slice(0,1).toUpperCase())+'</div><h2 style="margin:4px 0 2px">'+h(nom)+'</h2><p class="hint" style="margin:0 0 14px">Mi cuenta · '+L.sellos+(L.sellos==1?' sello':' sellos')+'</p>'+
+  '<button class="btn sec" onclick="cerrarHoja();setTimeout(verHistorial,250)">📜 Ver mi historial</button>'+
+  '<button class="btn sec" style="margin-top:8px" onclick="hojaSalir()">🚪 Cerrar sesión</button></div>')}
+function hojaSalir(){
+ abrirHoja('<div class="sh-simple"><div style="text-align:center;font-size:44px">🚪</div><h2 style="margin-top:6px;text-align:center">¿Cerrar sesión en este celular?</h2>'+
+  '<ul class="avl av2"><li><b>Tus sellos y premios quedan guardados</b>No pierdes nada: todo sigue en tu libreta.</li>'+
+  '<li><b>Para volver a entrar</b>usa tu número de celular y tu fecha de nacimiento'+(leerLS('taita_huella')=='1'?', o tu huella o rostro':'')+'.</li>'+
+  '<li><b>Este celular deja de recibir tus avisos</b>hasta que vuelvas a entrar y los actives.</li></ul>'+
+  '<button class="btn cobre" id="bSalir" onclick="cerrarSesion()">Sí, cerrar sesión</button><button class="btn sec" style="margin-top:8px" onclick="cerrarHoja()">Cancelar</button></div>')}
+function cerrarSesion(){var b=$('bSalir');if(b)cargando(b,true);
+ var fin=function(){['taita_t','taita_avisos','taita_huella'].forEach(function(k){guardarLS(k,null)});salirLibreta()};
+ if(leerLS('taita_avisos')!='1'||!avisosPosibles()){fin();return}
+ var V='10.12.2',listo=false,go=function(){if(!listo){listo=true;fin()}};setTimeout(go,4000);
+ (window.firebase?Promise.resolve():cargarJS('https://www.gstatic.com/firebasejs/'+V+'/firebase-app-compat.js').then(function(){return cargarJS('https://www.gstatic.com/firebasejs/'+V+'/firebase-messaging-compat.js')}))
+  .then(function(){if(!firebase.apps.length)firebase.initializeApp(FCM);return navigator.serviceWorker.getRegistration().then(function(reg){return reg?firebase.messaging().getToken({vapidKey:FCM_VAPID,serviceWorkerRegistration:reg}).then(function(){return firebase.messaging().deleteToken()}):null})})
+  .then(go,go)}
 function recuperar(){var b=$('bRec');cargando(b,true);llamar('reenviarEnlace',{celular:$('celRec').value}).then(function(r){cargando(b,false);msg('msgR',r.ok?r.mensaje:r.error,r.ok?'ok':'err')})}
 
 /* ===== MI LIBRETA ===== */
@@ -2252,7 +2271,7 @@ function activarAvisos(modo){var b=$(modo=='admin'?'bAvA':'bAv');
  }).catch(function(e){fin('No se pudo activar los avisos. Revisa tu conexión e intenta de nuevo.')})}
 
 /* ===== actualización casi en vivo: si publicamos una versión nueva, el celular la carga solo ===== */
-var APP_VER='1796924000';
+var APP_VER='1797011000';
 function revisarVersion(){if(CONFIG.gas||APP_VER.indexOf('@')==0||APP_VER.indexOf('%')==0)return;
  fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(!v||v==APP_VER)return;
   var ocupado=($('hoja')&&$('hoja').className.indexOf(' on')>=0)||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
