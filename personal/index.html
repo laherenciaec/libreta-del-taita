@@ -528,6 +528,8 @@ textarea:focus{outline:none;box-shadow:var(--in),0 0 0 3px rgba(186,130,74,.35)}
 .gtag{display:inline-block;align-self:flex-start;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:#F3E6CF;color:#8A5A2B}
 .gtag.lh{background:#E4EADC;color:#3F4F2E}
 .pkBtn{margin-top:10px}
+.etq .rbox i{height:42px}.etqU{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;padding:12px 14px;font:600 13.5px Montserrat}.etqU .lnk{margin:0;font-size:12.5px}.etqR{margin:6px 0 0;padding-left:18px;font-size:13.5px;line-height:1.5;color:var(--tx)}.etqR li{margin:4px 0}.etqL{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid rgba(0,0,0,.06);font-size:13.5px}.etqL:last-child{border:0}.etqL small{display:block;color:var(--mu);font-size:12px;margin-top:2px}.etqE{font:700 11px Montserrat;border-radius:20px;padding:4px 9px;white-space:nowrap}.etqE.CONTADA{background:#5D6E48;color:#fff}.etqE.ESPERA{background:#EFDFAB;color:#6b4e1e}.etqE.NO{background:#efe6d3;color:var(--mu)}.fnd{display:flex;align-items:flex-start;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 10px;margin:10px -2px 0}.fnd button{flex:0 0 104px;border:0;padding:0;background:none;cursor:pointer;scroll-snap-align:start;text-align:center;font:700 11px/1.25 Montserrat;color:var(--tx)}.fnd img{width:104px;height:185px;object-fit:cover;border-radius:16px;display:block;margin-bottom:6px;box-shadow:var(--shs)}.etqO{margin-top:12px}.etqO h3{margin:0;font:800 15px Montserrat}.etqO .hint{margin:6px 0 0}
+.etqCod{font:800 34px Montserrat;letter-spacing:3px;text-align:center;color:#5D6E48;background:#eef1e6;border:2px dashed #5D6E48;border-radius:18px;padding:14px;margin:10px 0}
 .fsel{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 16px}
 .fsel button{border:0;border-radius:20px;padding:14px 10px 12px;background:#fbf4e6;box-shadow:var(--shs);font:inherit;text-align:center;cursor:pointer;color:var(--tx)}
 .fsel button .em{font-size:26px;display:block;margin-bottom:4px}
@@ -787,7 +789,7 @@ button.peligro{color:#a3341b}
  <div id="t-fotos" class="cuerpo oculto">
   <div class="fsel">
    <button class="on" id="fsA" onclick="fSec('A')"><span class="em">🏆</span><b>Concurso del mes</b><small>Gana +<span id="fPremio">3</span> sellos con tu foto</small></button>
-   <button id="fsB" onclick="fSec('B')"><span class="em">✨</span><b>Tu historia de regalo</b><small>Tu foto convertida con IA</small></button>
+   <button id="fsC" onclick="fSec('C')"><span class="em">📲</span><b>Tu historia y gana</b><small>Con IA o la tuya · cada <span id="fEtqN">5</span> etiquetas, 1 sello</small></button>
   </div>
   <div id="fsecA">
   <div class="clay fconc">
@@ -825,22 +827,7 @@ button.peligro{color:#a3341b}
    <p>• Las 2 ganadoras son de personas distintas. Si La Herencia elige la foto que más votos tiene, el premio del público pasa a la siguiente más votada.</p>
   </details>
    </div>
-  <div id="fsecB" class="oculto">
-   <div class="clay fconc">
-    <div class="fk">✨ Tu historia de regalo · <b>Muy pronto</b></div>
-    <div class="ft" style="margin-top:6px">Tu foto convertida en una obra de La Herencia</div>
-    <div class="fsub">Elige un modelo, sube tu foto y la IA crea tu historia. Publícala etiquetando a <b>@laherenciacafe</b>, desbloquea tu foto premium y, cada 5 etiquetas, gana 1 sello.</div>
-   </div>
-   <div class="sec"><h3>Así serán los modelos</h3></div>
-   <div class="mods car">
-    <div class="mod"><div class="mt m1"><span class="mtag">⭐ Modelo del mes</span><em>Tarde en<br>La Herencia</em></div><b>Tarde en La Herencia</b><small>Luz cálida del salón</small></div>
-    <div class="mod"><div class="mt m2"><em>El Taita<br>y yo</em></div><b>El Taita y yo</b><small>Con nuestro Taita</small></div>
-    <div class="mod"><div class="mt m3"><span class="mtag n">Nuevo</span><em>Postal<br>de Loja</em></div><b>Postal de Loja</b><small>Estilo postal antigua</small></div>
-    <div class="mod"><div class="mt m4"><em>Cine<br>clásico</em></div><b>Cine clásico</b><small>Como en una película</small></div>
-   </div>
-   <p class="hint" style="text-align:center">⟵ Desliza para ver más ⟶ · Ejemplos de muestra</p>
-   <button class="btn" disabled style="opacity:.6">✨ Muy pronto en tu libreta</button>
-  </div>
+  <div id="fsecC" class="oculto"><div id="etqBox"></div></div>
 </div>
 
  <div id="t-regalar" class="cuerpo oculto">
@@ -997,7 +984,7 @@ button.peligro{color:#a3341b}
   <div id="aApp" class="oculto">
    <div class="barra2"><div class="quien"><small>La Herencia</small><b>Panel del administrador</b></div><div class="der"><button class="ayuda campana" onclick="abrirAvisosEq('admin')" aria-label="Notificaciones">🔔<span id="avNadmin" class="oculto"></span></button><button class="ayuda" onclick="guiaAdmin()" aria-label="Ayuda">?</button></div></div><div class="barraL"><a href="#" onclick="location.reload();return false">Salir</a></div>
    <button class="btn cobre bValidar" onclick="verValidar()">🎟️ Validar gift card o premio</button>
-   <div class="menu menu6"><button data-s="inicio" class="on">🏠<span>Inicio</span></button><button data-s="clientes">👥<span>Clientes</span></button><button data-s="cobros,premios">🏆<span>Premios y reglas</span></button><button data-s="insignias">✨<span>Sello sorpresa</span></button><button data-s="fotos">📸<span>Concurso de fotos</span></button><button data-s="regalos">🎁<span>Gift cards</span></button><button data-s="personal,clave,enlaces">🔐<span>Equipo y seguridad</span></button></div>
+   <div class="menu menu6"><button data-s="inicio" class="on">🏠<span>Inicio</span></button><button data-s="clientes">👥<span>Clientes</span></button><button data-s="cobros,premios">🏆<span>Premios y reglas</span></button><button data-s="insignias">✨<span>Sello sorpresa</span></button><button data-s="fotos">📸<span>Concurso de fotos</span></button><button data-s="etiq">📲<span>Etiquetas Instagram</span></button><button data-s="regalos">🎁<span>Gift cards</span></button><button data-s="personal,clave,enlaces">🔐<span>Equipo y seguridad</span></button></div>
    <div id="msgA" class="msg"></div>
    <div id="barGuardar" class="barG"><span>✏️ Tienes cambios sin guardar</span><button class="btn sec peq" onclick="ajDeshacer()">Deshacer</button><button class="btn peq" onclick="guardarAj()">Guardar</button></div>
    <div id="s-validar" class="secA card">
@@ -1050,6 +1037,8 @@ button.peligro{color:#a3341b}
     <div class="fila"><div><label>Semanas seguidas para el sello de racha</label><input id="racha_semanas" inputmode="numeric"></div><div><label>Días sin venir para el recordatorio</label><input id="dias_extranamos" inputmode="numeric"></div></div><p class="hint">Los sellos no vencen. Racha: 1 visita por semana (lunes a sábado) con 1 comodín al mes; al completar las semanas el cliente gana 1 sello. El recordatorio no regala nada: le muestra sus sellos y lo que le falta.</p>
     <details class="masop"><summary>Avanzado</summary>
     <div class="fila"><div><label>Días para usar un premio</label><input id="dias_codigo" inputmode="numeric"></div><div><label>Postre de cumpleaños</label><div class="hint" style="margin-top:12px">Solo el día del cumpleaños, con consumo.</div><input id="dias_postre" type="hidden"></div></div>
+        <div class="fila"><div><label>Etiquetas en Instagram para 1 sello</label><input id="etiquetas_sello" inputmode="numeric"></div><div><label>Etiquetas que cuentan por día</label><input id="etiquetas_dia" inputmode="numeric"></div></div>
+        <label>Las etiquetas cuentan en los días después de una visita</label><input id="etiquetas_dias_visita" inputmode="numeric">
         <div class="fila"><div><label>Sellos de premio por la Foto del mes</label><input id="premio_foto" inputmode="numeric"></div><div><label>Fotos que cada cliente sube por semana</label><input id="fotos_semana" inputmode="numeric"></div></div>
     <div class="fila"><div><label>Gift card mínima ($)</label><input id="regalo_min" inputmode="decimal"></div><div><label>Días para usar una gift card</label><input id="regalo_dias" inputmode="numeric"></div></div>
     <label>Datos para transferencias (los ve el cliente)</label><textarea id="datos_transferencia" rows="4" maxlength="400" placeholder="Banco, tipo de cuenta, número, titular, cédula"></textarea>
@@ -1082,6 +1071,13 @@ button.peligro{color:#a3341b}
     <div id="aFotosL"></div>
     <p class="hint">Revisa las fotos en "Por revisar": aprueba las buenas y no apruebes las demás (el cliente recibe el motivo).</p>
     <details class="masop"><summary>ⓘ ¿Cómo funciona?</summary><p class="hint">• Las aprobadas entran a la votación del mes.<br>• En "Aprobadas" elige cada mes la más creativa con ⭐ (el 25 te recordamos).<br>• El día 1 se premian solas 2 fotos: la elegida por La Herencia y la más votada.<br>• "Banco de contenido": fotos que el cliente autorizó para redes.<br>• Si un cliente pide eliminar su foto, aparece marcada: toca "Eliminar ya".</p></details>
+   </div>
+   <div id="s-etiq" class="secA card">
+    <h2 style="margin-top:0">📲 Etiquetas en Instagram</h2>
+    <div id="etqEstado"></div>
+    <div class="tabs"><button id="ea-todas" class="on" onclick="aEtq('todas')">Todas</button><button id="ea-contadas" onclick="aEtq('contadas')">Contaron</button><button id="ea-no" onclick="aEtq('no')">No contaron</button><button id="ea-unidos" onclick="aEtq('unidos')">Cuentas unidas</button></div>
+    <div id="aEtqL"></div>
+    <details class="masop"><summary>ⓘ ¿Cómo funciona?</summary><p class="hint">• Cada 10 minutos la libreta revisa Instagram: menciones en historias (llegan a los mensajes de @laherenciacafe) y publicaciones o reels donde nos etiquetan.<br>• El cliente une su cuenta enviando por mensaje el código TAITA-XXXX que le da la app.<br>• Cuenta 1 por día, solo en los días después de una visita con sello. Las publicaciones cuentan si siguen 24 horas.<br>• No hace falta aprobar nada. Si ves trampa (por ejemplo, una historia sin nada de La Herencia), toca <b>Anular</b>: si ya había dado sello, se lo quita.<br>• Las reglas se cambian en Premios y reglas › Avanzado.</p></details>
    </div>
    <div id="s-regalos" class="secA card">
     <h2 style="margin-top:0">🎁 Gift cards</h2>
@@ -1571,9 +1567,9 @@ function rachaHTML(r){if(!r)return '';var N=r.N||4,ll=r.llenas||0,st=r.estado,bo
  else{tit='🔥 Empieza tu racha';tx='Ven <b>una vez por semana</b> durante <b>'+N+' semanas seguidas</b> y gana <b>1 sello extra</b>. Cuenta una factura de '+dinero(L.minimo)+' o más, de lunes a sábado.'}
  if(st=='pausa')com='<span class="rcom">🃏 Usando tu comodín</span>';else if(st!='nueva'||r.gano)com='<span class="rcom'+(r.comodin?'':' us')+'">'+(r.comodin?'🃏 Comodín del mes disponible':'🃏 Comodín del mes ya usado')+'</span>';
  return '<div class="clay racha"><div class="rh"><b>'+tit+'</b>'+com+'</div><div class="rbox">'+box+'</div><div class="rtx">'+tx+'</div></div>'}
-function tipoMov(x){return x.tipo=='Racha'?'🔥 Racha de 4 semanas':x.tipo=='Compadre'?'🤝 Compadre: invitaste a '+(x.amigo||'un amigo'):x.tipo=='Sello Regalo'?'🎁 Regalaste a '+(x.amigo||'un amigo'):x.tipo=='Activación con gift card'?'✨ Activaste tu libreta':x.tipo=='Sorpresa'?'🎁 Sello sorpresa':x.tipo=='Foto del mes'?'📸 Foto del mes':x.tipo=='Primera visita (doble)'?'☕ Primera visita (+1 de regalo)':x.tipo=='Visita'?'☕ Visita':x.tipo}
+function tipoMov(x){return x.tipo=='Etiqueta'?'📲 Etiquetas en Instagram':x.tipo=='Racha'?'🔥 Racha de 4 semanas':x.tipo=='Compadre'?'🤝 Compadre: invitaste a '+(x.amigo||'un amigo'):x.tipo=='Sello Regalo'?'🎁 Regalaste a '+(x.amigo||'un amigo'):x.tipo=='Activación con gift card'?'✨ Activaste tu libreta':x.tipo=='Sorpresa'?'🎁 Sello sorpresa':x.tipo=='Foto del mes'?'📸 Foto del mes':x.tipo=='Primera visita (doble)'?'☕ Primera visita (+1 de regalo)':x.tipo=='Visita'?'☕ Visita':x.tipo}
 function motivoSello(){var x=(L.historial||[]).filter(function(m){return m.cantidad>0})[0];if(!x)return '';
- var t=x.tipo=='Racha'?'🔥 <b>Sello de racha:</b> viniste 4 semanas seguidas. ¡Gracias por volver siempre!':x.tipo=='Compadre'?'🤝 <b>Sello Compadre:</b> lo ganaste porque '+h(x.amigo||'tu amigo')+', a quien invitaste, ya vino a La Herencia. ¡Gracias por recomendarnos!':x.tipo=='Sello Regalo'?'🎁 <b>Sello por regalar:</b> '+h(x.amigo||'Tu amigo')+' ya usó la gift card que le regalaste. ¡Gracias por compartir La Herencia!':x.tipo=='Activación con gift card'?'✨ <b>Sello de bienvenida:</b> activaste tu libreta con tu gift card de regalo.':x.tipo=='Sorpresa'?'🎁 <b>Sello sorpresa:</b> por resolver un juego del nivel 3 sin pistas.':x.tipo=='Foto del mes'?'📸 <b>Premio de la Foto del mes.</b> ¡Felicidades!':x.tipo=='Primera visita (doble)'?'☕ <b>Tu primera visita:</b> sellos por tu consumo + 1 de regalo. ¡Bienvenido!':'';
+ var t=x.tipo=='Etiqueta'?'📲 <b>Sello por etiquetas:</b> nos etiquetaste en Instagram. ¡Gracias por compartir La Herencia!':x.tipo=='Racha'?'🔥 <b>Sello de racha:</b> viniste 4 semanas seguidas. ¡Gracias por volver siempre!':x.tipo=='Compadre'?'🤝 <b>Sello Compadre:</b> lo ganaste porque '+h(x.amigo||'tu amigo')+', a quien invitaste, ya vino a La Herencia. ¡Gracias por recomendarnos!':x.tipo=='Sello Regalo'?'🎁 <b>Sello por regalar:</b> '+h(x.amigo||'Tu amigo')+' ya usó la gift card que le regalaste. ¡Gracias por compartir La Herencia!':x.tipo=='Activación con gift card'?'✨ <b>Sello de bienvenida:</b> activaste tu libreta con tu gift card de regalo.':x.tipo=='Sorpresa'?'🎁 <b>Sello sorpresa:</b> por resolver un juego del nivel 3 sin pistas.':x.tipo=='Foto del mes'?'📸 <b>Premio de la Foto del mes.</b> ¡Felicidades!':x.tipo=='Primera visita (doble)'?'☕ <b>Tu primera visita:</b> sellos por tu consumo + 1 de regalo. ¡Bienvenido!':'';
  return t?'<p class="revM">'+t+'</p>':''}
 function revelar(k){var n=Math.floor(k/10),r=cruciK(k);
  var d=document.createElement('div');d.id='rev';d.className='rev L'+n;
@@ -1639,7 +1635,27 @@ function carrPuntos(){var c=$('carr');if(!c)return;var w=c.firstChild?c.firstChi
 function votar(id,b){b.disabled=true;llamar('votar',{t:T,foto:id}).then(function(r){if(!r.ok){msg('msgFo',r.error);b.disabled=false;$('msgFo').scrollIntoView({block:'center'});return}pintarGaleria(r)})}
 function verFoto(src,n){abrirHoja('<div class="sh-simple"><img src="'+src+'" style="width:100%;border-radius:20px;display:block" alt=""><p style="text-align:center;font-weight:700">Foto de '+h(n)+'</p><button class="btn sec peq" onclick="cerrarHoja()">Cerrar</button></div>')}
 
-function fSec(x){$('fsecA').className=x=='A'?'':'oculto';$('fsecB').className=x=='B'?'':'oculto';$('fsA').className=x=='A'?'on':'';$('fsB').className=x=='B'?'on':''}
+function fSec(x){['A','C'].forEach(function(k){$('fsec'+k).className=x==k?'':'oculto';$('fs'+k).className=x==k?'on':''})}
+/* ===== etiquetas en Instagram (Fabricio 10-dic-2026): cada N etiquetas = 1 sello, se cuentan solas ===== */
+function pintarEtiquetas(){var e=L&&L.etiquetas,b=$('etqBox');if(!b)return;if(!e){b.innerHTML='';return}$('fEtqN').textContent=e.N;
+ var N=e.N,ll=e.llenas,box='',cu=h(e.cuenta);for(var k=0;k<N;k++)box+='<i class="'+(k<ll?'ok':k==ll&&e.instagram?'act':'')+'">'+(k<ll?'✓':k+1)+'</i>';
+ var g='<div class="clay racha etq"><div class="rh"><b>📲 Tu historia y gana</b><span class="rcom">'+ll+' de '+N+'</span></div><div class="rbox">'+box+'</div><div class="rtx">Publica tu historia mencionando a <b>@'+cu+'</b>: cada <b>'+N+' etiquetas</b> ganas <b>1 sello</b>. La libreta las cuenta sola.'+(e.sellos?' Ya ganaste <b>'+e.sellos+(e.sellos==1?' sello':' sellos')+'</b> así. ¡Gracias!':'')+(e.activo?'':'<br><b>El conteo de etiquetas empieza muy pronto.</b>')+'</div></div>';
+ if(e.activo&&!e.instagram)g+='<div class="card" style="margin-top:12px"><b>Primero, une tu Instagram</b><p class="hint" style="margin:6px 0 10px">Te damos un código, lo envías por mensaje a @'+cu+' y listo. Así sabemos que la cuenta es tuya.</p><div id="msgEt" class="msg"></div><button class="btn" onclick="etqUnir(this)">📲 Unir mi Instagram</button>'+(e.codigo?'<p class="hint" style="text-align:center;margin:8px 0 0">Tu código: <b>'+h(e.codigo)+'</b> (todavía no nos llega)</p>':'')+'</div>';
+ g+='<div class="card etqO"><h3>1. Elige uno de nuestros modelos</h3><p class="hint">Sube tu foto, elige un modelo y la IA crea tu historia. La compartes en Instagram mencionando a <b>@'+cu+'</b>.</p>'+'<div class="mods car"><div class="mod"><div class="mt m1"><span class="mtag">⭐ Modelo del mes</span><em>Tarde en<br>La Herencia</em></div><b>Tarde en La Herencia</b><small>Luz cálida del salón</small></div><div class="mod"><div class="mt m2"><em>El Taita<br>y yo</em></div><b>El Taita y yo</b><small>Con nuestro Taita</small></div><div class="mod"><div class="mt m3"><span class="mtag n">Nuevo</span><em>Postal<br>de Loja</em></div><b>Postal de Loja</b><small>Estilo postal antigua</small></div><div class="mod"><div class="mt m4"><em>Cine<br>clásico</em></div><b>Cine clásico</b><small>Como en una película</small></div></div>'+'<p class="hint" style="text-align:center">⟵ Desliza para ver más ⟶ · Ejemplos de muestra</p><button class="btn" disabled style="opacity:.6;margin-top:6px">✨ Muy pronto en tu libreta</button></div>';
+ g+='<div class="card etqO"><h3>2. O tómate una foto en La Herencia</h3><p class="hint">Tu plato, tu café, tu mesa o tú con tu familia. Súbela a tu historia (o en una publicación o reel) mencionando a <b>@'+cu+'</b> y cuenta igual.</p><button class="btn sec peq" style="margin-top:10px" onclick="etqAbrirIG(this)">Copiar @'+cu+' y abrir Instagram</button></div>';
+ if(e.activo&&e.instagram)g+='<div class="card etqU"><span>✅ Tu Instagram: <b>'+h(e.instagram)+'</b></span><button class="lnk" onclick="etqUnir(this)">Cambiar cuenta</button></div>';
+ g+='<div class="card" style="margin-top:12px"><b>Cómo cuenta</b><ul class="etqR"><li>Menciona a <b>@'+cu+'</b> en tu <b>historia</b> (sticker de Mención o escribiendo @'+cu+'), o etiquétanos en una <b>publicación o reel</b>.</li><li>Cuenta <b>'+(e.porDia==1?'1 etiqueta por día':e.porDia+' etiquetas por día')+'</b>, en los <b>'+e.diasVisita+' días después de tu visita</b> con sello.</li><li>Si tu cuenta es privada, tus historias solo nos llegan si sigues a @'+cu+'. Las publicaciones cuentan si tu cuenta es pública y siguen publicadas 24 horas.</li><li>Te avisamos en la campana 🔔 cada vez que una etiqueta cuenta.</li></ul></div>';
+ var EST={CONTADA:'✓ Contó',ESPERA:'⏳ En espera','NO CUENTA':'No contó'};
+ if(e.lista&&e.lista.length)g+='<div class="sec"><h3>Tus últimas etiquetas</h3></div><div class="card">'+e.lista.map(function(x){return '<div class="etqL"><div><b>'+(x.tipo=='Historia'?'📱 Historia':'🖼️ Publicación')+'</b> · '+h(x.fecha)+(x.motivo&&x.estado!='CONTADA'?'<small>'+h(x.motivo)+'</small>':'')+'</div><span class="etqE '+(x.estado=='NO CUENTA'?'NO':x.estado)+'">'+(EST[x.estado]||h(x.estado))+'</span></div>'}).join('')+'</div>';
+ b.innerHTML=g}
+function copiarCuenta(){var cu='@'+((L&&L.etiquetas&&L.etiquetas.cuenta)||'laherenciacafe');try{navigator.clipboard&&navigator.clipboard.writeText(cu)}catch(e){}}
+function etqAbrirIG(b){copiarCuenta();b.textContent='✓ Copiado. Abriendo Instagram…';setTimeout(function(){window.open('https://www.instagram.com/','_blank')},350)}
+function etqUnir(b){cargando(b,true);llamar('igCodigo',{t:T}).then(function(r){cargando(b,false);if(!r.ok){msg('msgEt',r.error);return}
+ abrirHoja('<div class="sh-simple"><h2 style="margin-top:0">📲 Une tu Instagram</h2><p>Envía este código por mensaje a <b>@'+h(r.cuenta)+'</b> desde tu cuenta de Instagram:</p><div class="etqCod">'+h(r.codigo)+'</div>'+
+  '<button class="btn cobre" onclick="etqCopiarAbrir(\''+h(r.codigo)+'\',\''+h(r.enlace)+'\',this)">Copiar código y abrir Instagram</button>'+
+  '<ol class="pasos"><li><span>Toca el botón: se copia el código y se abre el chat con @'+h(r.cuenta)+'.</span></li><li><span><b>Pega</b> el código y envíalo.</span></li><li><span>En unos 10 minutos tu cuenta queda unida y te avisamos en la campana 🔔.</span></li></ol>'+
+  '<p class="hint" style="text-align:center">El código vale 48 horas. Cada cuenta de Instagram se une a una sola libreta.</p><button class="btn sec" onclick="cerrarHoja()">Cerrar</button></div>')})}
+function etqCopiarAbrir(c,u,b){try{navigator.clipboard&&navigator.clipboard.writeText(c)}catch(e){}b.textContent='¡Código copiado! Pégalo en el chat';setTimeout(function(){window.open(u,'_blank')},350)}
 
 
 function pintarTeaser(){var e=$('sorpTeaser');if(!e||!L)return;
@@ -1658,7 +1674,7 @@ function abrirAvisos(todos){var a=(L&&L.avisos)||{recordatorios:[],lista:[],noLe
  if(a.noLeidos){llamar('avisosLeidos',{t:T});a.lista.forEach(function(x){x.leido=true});a.noLeidos=0;pintarCampana()}}
 /* fotos del cliente */
 var FOTO=null;
-function pintarFotos(){var f=L.fotos||{puede:false,motivo:'',lista:[]};$('fPremio').textContent=$('fPremio2').textContent=$('fPremio3').textContent=L.premioFoto||3;
+function pintarFotos(){try{pintarEtiquetas()}catch(e){}var f=L.fotos||{puede:false,motivo:'',lista:[]};$('fPremio').textContent=$('fPremio2').textContent=$('fPremio3').textContent=L.premioFoto||3;
  var hoy=new Date(),fin=new Date(hoy.getFullYear(),hoy.getMonth()+1,1),ms=fin-hoy,dd=Math.floor(ms/864e5),hh=Math.floor(ms%864e5/36e5),mm=Math.floor(ms%36e5/6e4);$('fCierra').textContent='La votación de '+['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'][hoy.getMonth()]+' cierra en';$('fCuenta').textContent=dd>0?dd+(dd==1?' día ':' días ')+hh+' h':hh+' h '+mm+' min';
  if(f.puede){$('fNo').className='msg err oculto';$('fForm').className=''}else{$('fNo').textContent=f.motivo;$('fNo').className='msg err';$('fForm').className='oculto'}
  var est={PENDIENTE:'En revisión',APROBADA:'En votación',RECHAZADA:'No seleccionada',GANADORA:'¡Ganó!'};
@@ -1766,7 +1782,7 @@ function pReenviar(cel){llamar('reenviarBienvenida',{s:S,celular:cel}).then(func
 /* ===== ADMINISTRADOR ===== */
 var AS=null, DAT=null, CREAR=false;
 function aIniciar(){
- todos('.menu button',function(b){b.onclick=function(){todos('.menu button',function(x){x.className=''});b.className='on';todos('.secA',function(x){x.className=x.className.replace(' on','')});var G=b.dataset.s.split(',');G.forEach(function(k){$('s-'+k).className+=' on'});msg('msgA','');if(G.indexOf('fotos')>=0)aFotos();if(G.indexOf('regalos')>=0)aRegalos();if(G.indexOf('insignias')>=0)aInsignias()}});
+ todos('.menu button',function(b){b.onclick=function(){todos('.menu button',function(x){x.className=''});b.className='on';todos('.secA',function(x){x.className=x.className.replace(' on','')});var G=b.dataset.s.split(',');G.forEach(function(k){$('s-'+k).className+=' on'});msg('msgA','');if(G.indexOf('fotos')>=0)aFotos();if(G.indexOf('regalos')>=0)aRegalos();if(G.indexOf('insignias')>=0)aInsignias();if(G.indexOf('etiq')>=0)aEtq()}});
  llamar('adminEstado').then(function(r){if(r.ok&&r.totp){$('aCodBox').className='';$('rTotpBox').className=''}if(r.ok&&!r.creada&&r.abierta){CREAR=true;$('crear').className='';$('crear2').className='';$('bAL').textContent='Crear clave y entrar'}else if(r.ok&&!r.creada){msg('msgAL','No hay clave de administrador. Ejecuta resetearClaveAdmin() en el editor de Apps Script.')}});
 }
 function aEntrar(){var b=$('bAL');msg('msgAL','');if(CREAR&&$('aClave').value!==$('aClave2').value){msg('msgAL','Las claves no coinciden.');return}
@@ -1779,7 +1795,7 @@ function aCanjear(){var b=$('bCA');$('rCA').className='res';msg('msgA','');carga
   else{$('rCA').innerHTML='NO VÁLIDO<div style="margin-top:6px">'+h(r.motivo)+'</div>';$('rCA').className='res no'}}).catch(function(e){cargando(b,false);$('rCA').innerHTML=h(e.message||'No se pudo validar.');$('rCA').className='res no'})}
 function accion(a,d,despues){d.s=AS;msg('msgA','');llamar(a,d).then(function(r){if(!chk(r))return;msg('msgA',r.ok?(r.mensaje||'Listo.'):r.error,r.ok?'ok':'err');arriba();if(r.ok){if(despues)despues(r);cargar()}})}
 function cargar(){llamar('adminDatos',{s:AS}).then(function(r){if(!chk(r))return;if(!r.ok){msg('msgA',r.error);return}DAT=r;AVEQ.admin=r.avisosEq||[];pintarCampEq('admin');aPintar();pintarPremios();pintarBurbujasA();pintarControl();refrescoAdmin()})}
-var CAMPOS=['escalones','tope_sellos_pct','sorpresa_modo','sorpresa_pct','sorpresa_cupo_mes','sorpresa_prob','valor_n1','valor_n2','valor_n3','minimo_factura','racha_semanas','dias_extranamos','dias_codigo','dias_postre','margen_por_10','costo_pct','premio_foto','fotos_semana','regalo_min','regalo_dias','datos_transferencia','correo_admin'];
+var CAMPOS=['escalones','tope_sellos_pct','sorpresa_modo','sorpresa_pct','sorpresa_cupo_mes','sorpresa_prob','valor_n1','valor_n2','valor_n3','minimo_factura','racha_semanas','dias_extranamos','dias_codigo','dias_postre','margen_por_10','costo_pct','premio_foto','fotos_semana','regalo_min','regalo_dias','datos_transferencia','correo_admin','etiquetas_sello','etiquetas_dia','etiquetas_dias_visita'];
 function aPintar(){var s=DAT.stats,A=DAT.ajustes;
  pintarHoy();$('kpi').innerHTML=[[s.clientes,'clientes ('+s.nuevos7+' nuevos esta semana)'],[s.sellosHoy,'sellos hoy'],[s.sellos7,'sellos esta semana'],[dinero(s.totalMes),'premios canjeados este mes ('+s.canjesMes+')']].map(function(k){return '<div><b>'+k[0]+'</b><span>'+k[1]+'</span></div>'}).join('');
  if(!AJSUCIO){CAMPOS.forEach(function(k){$(k).value=A[k]});var ev=String(A.escalones||'25,45,70,100').split(',');[2,3,4,5].forEach(function(n,i){$('esc'+n).value=ev[i]||''})}pct();['valor_n1','valor_n2','valor_n3','margen_por_10','costo_pct'].forEach(function(k){$(k).oninput=pct});
@@ -1795,7 +1811,7 @@ function pintarControl(v){if(v)CPV=v;var C=DAT&&DAT.control;if(!C||!$('ctrlRes')
  var o=C.periodos[CPV],ok=o.pct<=C.tope,og=o.origen;
  $('ctrlRes').innerHTML='<div class="ctrlG"><div><small>Facturas con sello</small><b>'+o.facturas+'</b></div><div><small>Vendido</small><b>'+dinero(o.ventas)+'</b></div><div><small>Tu ganancia ≈</small><b>'+dinero(o.ganancia)+'</b></div><div><small>Sellos entregados</small><b>'+o.sellos+'</b></div><div><small>Te costaron ≈</small><b>'+dinero(o.costo)+'</b></div><div class="'+(ok?'okc':'malc')+'"><small>De tu ganancia</small><b>'+o.pct+'%</b></div></div>'+
   '<p class="hint" style="margin:8px 0 4px">'+(o.sellos?(ok?'✅ Dentro de tu tope de '+C.tope+'%.':'⚠️ Pasa tu tope de '+C.tope+'%: revisa los escalones o las sorpresas.'):'Todavía no hay sellos en este periodo.')+'</p>'+
-  (o.sellos?'<div class="ctrlO">De dónde salen: <span>🧾 Compras <b>'+og.compras+'</b></span><span>☕ 1ª visita <b>'+og.primera+'</b></span><span>🤝 Compadre <b>'+og.compadre+'</b></span><span>🔥 Rachas <b>'+(og.racha||0)+'</b></span><span>✨ Sorpresas <b>'+og.sorpresa+'</b></span><span>📸 Fotos <b>'+og.foto+'</b></span><span>🎁 Regalos <b>'+og.regalo+'</b></span></div>':'')+
+  (o.sellos?'<div class="ctrlO">De dónde salen: <span>🧾 Compras <b>'+og.compras+'</b></span><span>☕ 1ª visita <b>'+og.primera+'</b></span><span>🤝 Compadre <b>'+og.compadre+'</b></span><span>🔥 Rachas <b>'+(og.racha||0)+'</b></span><span>✨ Sorpresas <b>'+og.sorpresa+'</b></span><span>📸 Fotos <b>'+og.foto+'</b></span><span>📲 Etiquetas <b>'+(og.etiqueta||0)+'</b></span><span>🎁 Regalos <b>'+og.regalo+'</b></span></div>':'')+
   '<p class="hint" style="font-size:11.5px">Costo promedio de 1 sello ≈ '+dinero(C.costoSello)+' (según tus premios y tu ganancia de '+dinero(C.margen)+' por cada $10).</p>';
  $('ctrlUlt').innerHTML=C.ultimas.length?'<table class="t escT"><tr><th>Fecha</th><th>Cliente</th><th>Monto</th><th>Sellos</th><th>Costo</th><th>%</th></tr>'+C.ultimas.map(function(x){return '<tr><td>'+h(String(x.fecha).replace(/ de ([a-záéíóú]{3})[a-záéíóú]*/i,' $1'))+'</td><td>'+h(x.cliente)+'</td><td>'+dinero(x.monto)+'</td><td><b>'+x.sellos+'</b></td><td>'+dinero(x.costo)+'</td><td style="font-weight:800;color:'+(x.pct>C.tope?'#a3341b':'#3f6b2e')+'">'+x.pct+'%</td></tr>'}).join('')+'</table>':'<p class="hint">Sin facturas en los últimos 7 días.</p>'}
 function calcFactura(){var e=$('calcRes'),C=DAT&&DAT.control,A=DAT&&DAT.ajustes;if(!e||!C)return;var v=Number(String($('calcMonto').value).replace(',','.'))||0;if(!v){e.innerHTML='';return}
@@ -1823,14 +1839,14 @@ function pct(){var m=Number(String($('margen_por_10').value).replace(',','.')),c
   $('p'+n).textContent=s+' sellos dejan ≈ '+dinero(Math.round(g*100)/100)+' de ganancia; el premio cuesta ≈ '+dinero(Math.round(costo*100)/100)+' = '+(g?Math.round(costo/g*100):0)+'% de esa ganancia.'})}
 /* ===== guardar con revisión (Fabricio 3-dic): barra fija + errores que frenan + advertencias que explican ===== */
 var AJSUCIO=false,AJF=CAMPOS.concat(['esc2','esc3','esc4','esc5']);
-var NOMA={valor_n1:'Premio de 10 sellos',valor_n2:'Premio de 20 sellos',valor_n3:'Premio de 30 sellos',minimo_factura:'Monto para 1 sello',esc2:'Monto para 2 sellos',esc3:'Monto para 3 sellos',esc4:'Monto para 4 sellos',esc5:'Monto para 5 sellos',racha_semanas:'Semanas de la racha',dias_extranamos:'Días para el recordatorio',dias_codigo:'Días para usar un premio',margen_por_10:'Ganancia por cada $10',tope_sellos_pct:'Tope de costo de los sellos',sorpresa_pct:'% de la ganancia para sorpresas',sorpresa_cupo_mes:'Sellos sorpresa por mes',sorpresa_prob:'Probabilidad de ganar la sorpresa',premio_foto:'Sellos por la Foto del mes',fotos_semana:'Fotos por semana',regalo_min:'Gift card mínima',regalo_dias:'Días para usar una gift card',dias_postre:'Postre de cumpleaños'};
+var NOMA={valor_n1:'Premio de 10 sellos',valor_n2:'Premio de 20 sellos',valor_n3:'Premio de 30 sellos',minimo_factura:'Monto para 1 sello',esc2:'Monto para 2 sellos',esc3:'Monto para 3 sellos',esc4:'Monto para 4 sellos',esc5:'Monto para 5 sellos',racha_semanas:'Semanas de la racha',dias_extranamos:'Días para el recordatorio',dias_codigo:'Días para usar un premio',margen_por_10:'Ganancia por cada $10',tope_sellos_pct:'Tope de costo de los sellos',sorpresa_pct:'% de la ganancia para sorpresas',sorpresa_cupo_mes:'Sellos sorpresa por mes',sorpresa_prob:'Probabilidad de ganar la sorpresa',premio_foto:'Sellos por la Foto del mes',fotos_semana:'Fotos por semana',regalo_min:'Gift card mínima',regalo_dias:'Días para usar una gift card',dias_postre:'Postre de cumpleaños',etiquetas_sello:'Etiquetas para 1 sello',etiquetas_dia:'Etiquetas por día',etiquetas_dias_visita:'Días después de la visita'};
 function ajVal(k){var e=$(k);return e?String(e.value).trim():''}
 function ajNum(k){var v=ajVal(k).replace(',','.');return v===''?NaN:Number(v)}
 function ajCambio(){var A=DAT&&DAT.ajustes;if(!A)return;var ev=String(A.escalones||'').split(',');
  AJSUCIO=AJF.some(function(k){if(!$(k)||k=='escalones'||k=='costo_pct')return false;var o=/^esc\d$/.test(k)?ev[Number(k.slice(3))-2]:A[k];var a=ajVal(k),b=String(o==null?'':o).trim();return a!==b&&!(a!==''&&!isNaN(Number(a.replace(',','.')))&&Number(a.replace(',','.'))===Number(b))});
  $('barGuardar').className='barG'+(AJSUCIO?' on':'')}
 function ajDeshacer(){AJSUCIO=false;aPintar();pintarSorpA&&pintarSorpA();$('barGuardar').className='barG'}
-function revisarAj(){var A=DAT.ajustes,E=[],W=[],n=ajNum,num=['valor_n1','valor_n2','valor_n3','minimo_factura','esc2','esc3','esc4','esc5','racha_semanas','dias_extranamos','dias_codigo','margen_por_10','tope_sellos_pct','sorpresa_prob','premio_foto','fotos_semana','regalo_min','regalo_dias'];
+function revisarAj(){var A=DAT.ajustes,E=[],W=[],n=ajNum,num=['valor_n1','valor_n2','valor_n3','minimo_factura','esc2','esc3','esc4','esc5','racha_semanas','dias_extranamos','dias_codigo','margen_por_10','tope_sellos_pct','sorpresa_prob','premio_foto','fotos_semana','regalo_min','regalo_dias','etiquetas_sello','etiquetas_dia','etiquetas_dias_visita'];
  num.concat($('sorpresa_modo').value=='manual'?['sorpresa_cupo_mes']:['sorpresa_pct']).forEach(function(k){var v=n(k);if(isNaN(v)||!(v>0))E.push(['“'+NOMA[k]+'” está vacío o no es un número válido','Escribe un número mayor que 0 (usa punto o coma para los centavos).'])});
  if(E.length)return {E:E,W:W};
  var m=n('margen_por_10'),v1=n('valor_n1'),v2=n('valor_n2'),v3=n('valor_n3');
@@ -1963,6 +1979,20 @@ function pRegalo(conf){var p=$('rPed').value;if(!p)return;msg('msgPR','');var b=
   if(r.pagado){msg('msgPR',r.mensaje,'ok');$('rPed').value='';$('rFac').value='';$('rInfo').className='cli'}})}
 /* admin */
 var REST='REVISION';
+var EFIL='todas';
+function aEtq(f){EFIL=f||EFIL;['todas','contadas','no','unidos'].forEach(function(x){$('ea-'+x).className=x==EFIL?'on':''});
+ llamar('adminEtiquetas',{s:AS}).then(function(r){if(!chk(r))return;if(!r.ok){msg('msgA',r.error,'err');return}
+  $('etqEstado').innerHTML='<div class="reloj" style="margin:10px 0">'+(r.conectado&&!r.error?'🟢':'🔴')+'<div>'+(r.conectado?'Instagram conectado: <b>@'+h(r.cuenta)+'</b>'+(r.revisado?'<br>Última revisión: '+h(r.revisado):''):'<b>Instagram todavía no está conectado</b><br>Las etiquetas aún no se cuentan.')+'</div></div>'+(r.error?'<p class="msg err" style="display:block">⚠️ '+h(r.error)+'</p>':'')+
+   '<p class="hint">Reglas: '+r.reglas.N+' etiquetas = 1 sello · máximo '+r.reglas.porDia+' por día · en los '+r.reglas.diasVisita+' días después de una visita.</p>'+(r.conectado?'<button class="btn sec peq" onclick="accion(\'adminRevisarInstagram\',{},function(){aEtq()})">🔄 Revisar Instagram ahora</button>':'');
+  if(EFIL=='unidos'){$('aEtqL').innerHTML=r.unidos.length?r.unidos.map(function(u){return '<div class="afo" style="display:block"><b>'+h(u.instagram)+'</b> · '+h(u.nombre)+'<br><span class="hint">Unida el '+h(u.desde)+' · lleva '+u.llevan+' de '+r.reglas.N+'</span><div class="acc"><button onclick="aEtqOp(\'desunir\',{cliente_id:\''+u.id+'\'},\'¿Por qué separas esta cuenta?\')">Separar cuenta</button></div></div>'}).join(''):'<p class="hint">Todavía nadie unió su Instagram.</p>';return}
+  var L2=r.lista.filter(function(x){return EFIL=='todas'||(EFIL=='contadas'?x.estado=='CONTADA':(x.estado=='NO CUENTA'||x.estado=='ANULADA'))});
+  var EC={CONTADA:'✓ Contó','NO CUENTA':'No contó',ESPERA:'⏳ En espera','SIN LIBRETA':'Sin libreta',ANULADA:'Anulada'};
+  $('aEtqL').innerHTML=L2.length?L2.map(function(x){return '<div class="afo" style="display:block"><b>@'+h(x.usuario)+'</b>'+(x.cliente?' · '+h(x.cliente):'')+' · '+(x.tipo=='Historia'?'📱 Historia':'🖼️ Publicación')+'<br><span class="hint">'+h(x.fecha)+' · <b>'+(EC[x.estado]||h(x.estado))+'</b>'+(x.sello?' · ya dio sello':'')+(x.motivo?' · '+h(x.motivo):'')+(x.nota?' · '+h(x.nota):'')+'</span><div class="acc">'+
+   (x.enlace?'<a href="'+h(x.enlace)+'" target="_blank" rel="noopener"><button>Ver publicación</button></a>':'')+
+   (x.estado=='CONTADA'?'<button onclick="aEtqOp(\'anular\',{id:\''+x.id+'\'},\'¿Por qué no cuenta? (queda registrado)\')">Anular</button>':'')+
+   (x.estado=='NO CUENTA'&&x.cliente?'<button onclick="aEtqOp(\'contar\',{id:\''+x.id+'\'},\'¿Por qué la cuentas igual?\')">Contar igual</button>':'')+'</div></div>'}).join(''):'<p class="hint">No hay etiquetas aquí.</p>'})}
+function aEtqOp(op,d,preg){abrirHoja('<div class="sh-simple"><h2 style="margin-top:0">'+preg+'</h2><input id="etqMot" maxlength="120" placeholder="Motivo"><button class="btn" id="bEtqOp">Confirmar</button><button class="btn sec" onclick="cerrarHoja()">Cancelar</button></div>');
+ $('bEtqOp').onclick=function(){d.op=op;d.motivo=$('etqMot').value;cerrarHoja();accion('adminEtiqueta',d,function(){aEtq()})}}
 function aRegalos(e){REST=e||REST;['REVISION','ESPERA_PAGO','TODOS'].forEach(function(x){$('ra-'+x).className=x==REST?'on':''});
  llamar('adminRegalos',{s:AS,estado:REST}).then(function(r){if(!chk(r))return;
   $('aRegL').innerHTML=r.regalos.length?r.regalos.map(function(g){return '<div class="afo" style="display:block"><b>'+dinero(g.valor)+'</b> · '+h(g.de)+' ('+h(g.cel)+') → '+h(g.para)+'<br><span class="hint">'+h(g.fecha)+' · '+h(g.metodo)+' · '+h(g.estado)+(g.pedido?' · pedido '+h(g.pedido):'')+(g.codigo?' · código '+h(g.codigo):'')+(g.pagadoPor?' · confirmó '+h(g.pagadoPor):'')+'</span><div class="acc">'+
@@ -2243,7 +2273,7 @@ var GI={caja:'<rect x="10" y="22" width="44" height="30" rx="4"/><path d="M18 22
  camara:'<rect x="8" y="18" width="48" height="34" rx="5"/><circle cx="32" cy="35" r="10"/><path d="M22 18l4-7h12l4 7"/>',
  regalo2:'<rect x="10" y="26" width="44" height="28" rx="3"/><path d="M8 18h48v8H8zM32 18v36M32 18c-4-10-16-10-14-2 1 3 8 2 14 2 6 0 13 1 14-2 2-8-10-8-14 2"/>'};
 function guiaDatos(){var n=(typeof L!='undefined'&&L&&L.niveles)?L.niveles.map(function(l){return [l.n,l.s,l.v]}):NIVR;
- var hayL=(typeof L!='undefined'&&L&&L.niveles),m=(hayL&&L.minimo)||MINR||10,d=(hayL&&L.diasReloj)||15,rs=(hayL&&L.racha&&L.racha.N)||4;return {n:n,m:m,d:d,rs:rs,pf:(hayL&&L.premioFoto)||3,fs:(hayL&&L.fotos&&L.fotos.semana)||3,dc:(hayL&&L.diasCodigo)||7,enL:!!hayL}}
+ var hayL=(typeof L!='undefined'&&L&&L.niveles),m=(hayL&&L.minimo)||MINR||10,d=(hayL&&L.diasReloj)||15,rs=(hayL&&L.racha&&L.racha.N)||4;return {n:n,m:m,d:d,rs:rs,pf:(hayL&&L.premioFoto)||3,fs:(hayL&&L.fotos&&L.fotos.semana)||3,dc:(hayL&&L.diasCodigo)||7,enL:!!hayL,etq:hayL&&L.etiquetas&&L.etiquetas.activo?L.etiquetas:null}}
 var NIVR=[[1,10,5],[2,20,12],[3,30,20]],MINR=10;
 function guiaPasos(){var g=guiaDatos();return [
  {i:'caja',t:'Al pagar, comparte tu celular',p:'Da tu número de celular al facturar. Mientras más consumes, más sellos:'+escTabla(),x:'Se cuenta el total de una sola factura (dos facturas separadas no se suman). Tu primera visita te regala <b>1 sello extra</b>.'},
@@ -2253,8 +2283,9 @@ function guiaPasos(){var g=guiaDatos();return [
  {i:'pastel',e:'Gana más',t:'Tu cumpleaños',p:'El día de tu cumpleaños te regalamos un <b>postre</b> con tu consumo. Ese día te llega un aviso para recordártelo.',x:'<b>Ganas:</b> un postre de regalo. Si tu cumpleaños cae domingo (cerramos), vale el lunes.'},
  {i:'amigo',e:'Gana más',t:'Invita a tus amigos',p:'Comparte tu enlace por WhatsApp. Cuando tu amigo se registra y paga su propia cuenta de <b>'+dinero(g.m)+' o más</b>, los dos ganan.',x:'<b>Tú ganas:</b> 1 sello extra (sello Compadre) por cada amigo.<br><b>Tu amigo gana:</b> 1 sello extra en su primera visita.',ir:'invitar',b:'Invitar a un amigo'},
  {i:'camara',e:'Gana más',t:'La Foto del mes',p:'Después de tu visita tienes 7 días para subir tus fotos en La Herencia. Cuando la aprobamos, entra a la votación del mes y tus amigos pueden votar por ella.',x:'<b>Ganas:</b> el día 1 de cada mes hay 2 premios de <b>'+g.pf+' sellos</b>: la foto más votada por el público y la más creativa, elegida por La Herencia.',ir:'fotos',b:'Ver las fotos'},
+ (g.etq?{i:'camara',e:'Gana más',t:'Etiquétanos en Instagram',p:'Une tu Instagram en <b>Fotos</b> y menciónanos (<b>@'+g.etq.cuenta+'</b>) en tus historias o publicaciones en los días después de tu visita. Se cuenta solo.',x:'<b>Ganas:</b> 1 sello por cada <b>'+g.etq.N+' etiquetas</b> (máximo '+g.etq.porDia+' por día).',ir:'fotos',b:'Unir mi Instagram'}:null),
  {i:'regalo2',e:'Gana más',t:'Regala una gift card',p:'¿Un cumpleaños o un detalle? Elige el valor, paga en caja o por transferencia y tú mismo la envías por WhatsApp a quien quieras.',x:'<b>Quien la recibe</b> muestra el código en caja; si quiere, ahí mismo activa su libreta y gana 1 sello de bienvenida.<br><b>Tú ganas:</b> 1 sello cuando tu gift card se usa.',ir:'regalar',b:'Regalar una gift card'},
- {i:'sello',t:'Tenla siempre a mano',p:'<b>Instala la libreta</b> en tu celular: un toque y la abres como cualquier app. Activa los <b>avisos</b> para enterarte de tus sellos, premios y sorpresas, y entra con tu <b>biometría (huella o rostro)</b> si cambias de celular.',x:'Todos tus avisos quedan guardados en la <b>campana 🔔</b> de arriba.'}]}
+ {i:'sello',t:'Tenla siempre a mano',p:'<b>Instala la libreta</b> en tu celular: un toque y la abres como cualquier app. Activa los <b>avisos</b> para enterarte de tus sellos, premios y sorpresas, y entra con tu <b>biometría (huella o rostro)</b> si cambias de celular.',x:'Todos tus avisos quedan guardados en la <b>campana 🔔</b> de arriba.'}].filter(Boolean)}
 var GPASO=0;
 function guia(){GPASO=0;abrirHoja('<div class="guia" id="guia"></div>');pintarGuia()}
 function pintarGuia(){var P=guiaPasos(),q=P[GPASO],ult=GPASO==P.length-1;
