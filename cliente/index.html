@@ -914,12 +914,11 @@ button.peligro{color:#a3341b}
    <div class="tabs" style="margin-top:12px"><button id="tS" class="on" onclick="pTab('S')">Atender cliente</button><button id="tN" onclick="pTab('N')">Registrar cliente</button></div>
    <div id="pS" class="card">
     <div id="cumpHoy" class="oculto"></div>
-    <div class="hint" style="margin-top:0;background:#dfe7d2;border-radius:12px;padding:8px 10px;color:#3f4d2e">🧾 Los sellos se suman <b>solos</b> al facturar. Tú solo atiendes premios, gift cards y cumpleaños.</div>
+    <div id="pAuto" class="hint" style="margin-top:0;background:#dfe7d2;border-radius:12px;padding:8px 10px;color:#3f4d2e">🧾 Para sumar sellos: busca al cliente con su celular y escribe abajo el número de factura y el total pagado.</div>
     <h3 style="margin:14px 0 4px">1. Busca al cliente</h3>
     <label for="sCel">Su celular</label><input id="sCel" inputmode="numeric" placeholder="09xxxxxxxx" maxlength="13" onblur="pBuscar()">
     <div id="sCli" class="cli"></div>
-    <details style="margin-top:14px"><summary>Sello manual (solo si la factura no sumó el sello)</summary>
-     <p class="hint">Úsalo solo si la facturación falló. Se avisa al administrador.</p>
+    <details id="pManual" open style="margin-top:14px"><summary id="pManualT">Sumar sello</summary>      <p id="pManualH" class="hint oculto">Úsalo solo si la facturación falló. Se avisa al administrador.</p>
      <label for="sFac">N.º de factura</label><input id="sFac" inputmode="numeric" placeholder="Ej. 12345">
      <label for="sMon">Total pagado en la factura ($, después del código si usó uno)</label><input id="sMon" inputmode="decimal" placeholder="Ej. 18,50">
      <div id="msgS" class="msg"></div>
@@ -1787,7 +1786,7 @@ function pBuscar(){var cel=$('sCel').value;if(cel.replace(/\D/g,'').length<9){$(
  llamar('buscarCliente',{s:S,celular:cel}).then(function(r){if(!pRev(r))return;var e=$('sCli');e.className='cli on';if(!r.ok){e.textContent=r.error;return}e.innerHTML=r.existe?ficha(r.cliente):'⚠ Este celular no está registrado. Que se registre con el QR de la mesa.'})}
 function pSumar(){var b=$('bS');msg('msgS','');$('rS').className='res';var mo=Number(String($('sMon').value).replace(',','.'))||0;if(mo>=100&&!confirm('¿Seguro? La factura es de '+dinero(mo)+' y suma 5 sellos. Revisa que el monto esté bien escrito.'))return;cargando(b,true);
  llamar('staffSelloManual',{s:S,celular:$('sCel').value,factura:$('sFac').value,monto:$('sMon').value}).then(function(r){cargando(b,false);if(!pRev(r))return;if(!r.ok){msg('msgS',r.error);return}
-  var t='✔ Sello sumado'+(r.primera?' (primera visita: +2)':'')+'<b>'+h(r.mensaje)+'</b>';
+  var t='✔ '+(r.sumados>1?r.sumados+' sellos sumados':'Sello sumado')+(r.primera?' (incluye 1 de regalo por su primera visita)':'')+'<b>'+h(r.mensaje)+'</b>';
   if(r.nivel)t+='<div style="margin-top:6px">¡Completó el nivel '+r.nivel+' ('+dinero(r.valorNivel)+')! Le llegará un correo para usarlo o seguir.</div>';
   if(r.lleno)t+='<div style="margin-top:6px">Su libreta está llena: que use su premio desde su libreta.</div>';
   if(r.compadre)t+='<div style="margin-top:6px">'+h(r.compadre)+' ganó un sello Compadre por invitarlo.</div>';
@@ -2225,7 +2224,8 @@ var AREF=null;function refrescoAdmin(){if(!AREF)AREF=setInterval(function(){if(A
 var AVEQ={admin:[],personal:[]};
 function pintarCampEq(rol){var e=$('avN'+rol);if(!e)return;var v=Number(leerLS('taita_avv_'+rol))||0,n=AVEQ[rol].filter(function(x){return x.f>v}).length;e.textContent=n>9?'9+':n;e.className=n?'':'oculto'}
 var AVP_T=null;
-function cargarAvisosP(){if(!S)return;llamar('staffAvisos',{s:S}).then(function(r){if(r&&r.ok){AVEQ.personal=r.avisos||[];pintarCampEq('personal');BP={n:r.porCobrar||0,u:r.urgentes||0};pintarBurbujasP();CUMP=r.cumples||[];pintarCumples()}}).catch(function(){});
+function pModo(auto){var a=$('pAuto'),m=$('pManual'),t=$('pManualT'),hh=$('pManualH');if(!a||!m)return;var bs=$('bS');if(bs&&!bs.disabled)bs.textContent=auto?'Sumar sello manual':'Sumar sello';if(auto){a.innerHTML='🧾 Los sellos se suman <b>solos</b> al facturar. Tú solo atiendes premios, gift cards y cumpleaños.';t.textContent='Sello manual (solo si la factura no sumó el sello)';hh.className='hint';if(!m.dataset.toc)m.open=false}else{a.innerHTML='🧾 Para sumar sellos: busca al cliente con su celular y escribe abajo el número de factura y el total pagado.';t.textContent='Sumar sello';hh.className='hint oculto';m.open=true}}
+function cargarAvisosP(){if(!S)return;llamar('staffAvisos',{s:S}).then(function(r){if(r&&r.ok){pModo(!!r.integracion);AVEQ.personal=r.avisos||[];pintarCampEq('personal');BP={n:r.porCobrar||0,u:r.urgentes||0};pintarBurbujasP();CUMP=r.cumples||[];pintarCumples()}}).catch(function(){});
  if(!AVP_T)AVP_T=setInterval(function(){if(S&&document.visibilityState=='visible')cargarAvisosP()},120000)}
 function abrirAvisosEq(rol,todos){var a=AVEQ[rol]||[],ver=todos?a:a.slice(0,10),v=Number(leerLS('taita_avv_'+rol))||0;
  var CUL=rol=='admin'?((DAT&&DAT.cumples)||[]):CUMP;var li=(CUL.length?'<li class="nv"><span class="avf">Hoy</span><b>🎂 Cumpleañeros de hoy</b>'+CUL.map(function(c){return h(c.nombre)+' ('+h(c.celular)+')'}).join(', ')+'. Ofréceles su postre de regalo.</li>':'')+ver.map(function(x){return '<li class="'+(x.f>v?'nv':'lei')+'"><span class="avf">'+(x.f>v?'<i class="avNew">● Nuevo</i>':'')+h(x.fecha)+'</span><b>'+h(x.titulo)+'</b>'+h(x.cuerpo||'')+'</li>'}).join('');
@@ -2271,7 +2271,7 @@ function activarAvisos(modo){var b=$(modo=='admin'?'bAvA':'bAv');
  }).catch(function(e){fin('No se pudo activar los avisos. Revisa tu conexión e intenta de nuevo.')})}
 
 /* ===== actualización casi en vivo: si publicamos una versión nueva, el celular la carga solo ===== */
-var APP_VER='1797011000';
+var APP_VER='1798056113';
 function revisarVersion(){if(CONFIG.gas||APP_VER.indexOf('@')==0||APP_VER.indexOf('%')==0)return;
  fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(!v||v==APP_VER)return;
   var ocupado=($('hoja')&&$('hoja').className.indexOf(' on')>=0)||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
